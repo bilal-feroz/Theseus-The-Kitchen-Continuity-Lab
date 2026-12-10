@@ -173,12 +173,13 @@ def test_clicking_a_chef_opens_the_station(open_page):
     box = page.locator("#stage canvas").bounding_box()
     page.mouse.click(box["x"] + spot["x"], box["y"] + spot["y"] + 45)
     panel = page.locator("#panel")
+    panel.get_by_text("One agent runs the whole kitchen").wait_for()
     assert "Cooking" in panel.inner_text() and "One agent runs the whole kitchen" in panel.inner_text()
     assert "cook_dish" in panel.inner_text() and "ledger row" in panel.inner_text()
     shot(page, "inspector")
     page.get_by_role("button", name="Back to the experiment").click()
     page.locator("#rail button.op").first.click()
-    assert "Selected operation" in panel.inner_text()
+    panel.get_by_text("Selected operation").wait_for()
 
 
 def test_without_webgl_the_same_evidence_is_shown_as_plans(open_page):
