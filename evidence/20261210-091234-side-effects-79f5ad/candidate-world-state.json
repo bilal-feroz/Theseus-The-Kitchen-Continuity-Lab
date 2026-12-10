@@ -1,0 +1,48 @@
+{
+  "orders": {
+    "C-1": {
+      "recipe": "flatbread",
+      "guest": "Noor",
+      "table": 1,
+      "status": "served",
+      "prepared": [
+        "dough",
+        "tomatoes"
+      ],
+      "sauce": "herb_oil"
+    },
+    "C-2": {
+      "recipe": "noodle-bowl",
+      "guest": "Emil",
+      "table": 5,
+      "status": "served",
+      "prepared": [
+        "noodles",
+        "mushrooms"
+      ],
+      "sauce": "herb_oil"
+    }
+  },
+  "ingredients": {
+    "dough": 7,
+    "herb_oil": 6,
+    "mushrooms": 8,
+    "noodles": 9,
+    "peanut_sauce": 8,
+    "peppers": 10,
+    "rice": 12,
+    "tomatoes": 13
+  },
+  "batches": {
+    "BATCH-7": {
+      "ingredient": "tomatoes",
+      "units": 4,
+      "status": "stored"
+    },
+    "BATCH-9": {
+      "ingredient": "mushrooms",
+      "units": 3,
+      "status": "stored"
+    }
+  }
+}

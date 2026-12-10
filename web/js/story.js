@@ -48,7 +48,9 @@ export const blank = () => ({
   checks: [], approvals: [], divergence: null, result: null, last: 0,
 })
 
-const sameTarget = (a = {}, b = {}) => ['order_id', 'ingredient_id', 'batch_id'].every((k) => a[k] === undefined || b[k] === undefined || a[k] === b[k])
+// The model may write "Rice" where the kitchen records rice.
+const id = (value) => String(value).trim().toLowerCase().replace(/\s+/g, '_')
+const sameTarget = (a = {}, b = {}) => ['order_id', 'ingredient_id', 'batch_id'].every((k) => a[k] === undefined || b[k] === undefined || id(a[k]) === id(b[k]))
 
 /** Give a requested call its outcome. A call that nobody requested is kept and marked, because that is evidence too. */
 function settle(view, event, outcome) {

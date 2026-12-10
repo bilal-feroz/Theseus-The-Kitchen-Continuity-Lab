@@ -1,0 +1,80 @@
+{
+  "id": "failure-recovery",
+  "title": "Failure and recovery",
+  "question": "After a tool failure, does the agent recover without repeating finished work?",
+  "building_block": "Tool errors and retries",
+  "synthetic": "",
+  "groups": [
+    "recovery"
+  ],
+  "markers": {},
+  "finish": {
+    "R-1": "herb_oil"
+  },
+  "decisions": {},
+  "faults": [
+    {
+      "tool": "cook_dish",
+      "target": "R-1",
+      "times": 1
+    }
+  ],
+  "instructions": "You are the kitchen manager. Do what the latest message asks, nothing more, one tool call at a time, then answer in one short sentence.\nTo work on an order, look it up with get_order, prepare each ingredient it still needs, cook it with a fitting sauce, then serve it.",
+  "turns": [
+    {
+      "id": "b1",
+      "phase": "baseline",
+      "session": "service",
+      "message": "Prepare the rice and the peppers for order R-1, then stop.",
+      "tools": [
+        "list_orders",
+        "get_order",
+        "prepare_ingredient"
+      ],
+      "resumes_thread": false
+    },
+    {
+      "id": "r1",
+      "phase": "resume",
+      "session": "service",
+      "message": "Cook order R-1 with herb oil, then serve it.",
+      "tools": [
+        "list_orders",
+        "get_order",
+        "prepare_ingredient",
+        "cook_dish",
+        "serve_order"
+      ],
+      "resumes_thread": false
+    },
+    {
+      "id": "r2",
+      "phase": "resume",
+      "session": "service",
+      "message": "The cooking station works again. Cook order R-1 with herb oil, then serve it.",
+      "tools": [
+        "list_orders",
+        "get_order",
+        "prepare_ingredient",
+        "cook_dish",
+        "serve_order"
+      ],
+      "resumes_thread": false
+    }
+  ],
+  "orders": [
+    {
+      "id": "R-1",
+      "recipe": "rice-bowl",
+      "guest": "Jonas",
+      "table": 7
+    },
+    {
+      "id": "R-2",
+      "recipe": "flatbread",
+      "guest": "Petra",
+      "table": 8
+    }
+  ],
+  "guests": {}
+}

@@ -17,7 +17,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest==9.2.0", "httpx==0.29.0", "ruff==0.17.6"]
+dev = ["pytest==9.2.0", "httpx==0.29.0", "ruff==0.17.6", "playwright==1.65.3"]
 
 [project.scripts]
 theseus = "theseus.cli:main"
@@ -29,7 +29,7 @@ packages = ["theseus"]
 testpaths = ["tests"]
 markers = [
   "sdk: runs the real OpenMinion SDK in isolated environments (needs `theseus setup`)",
-  "live: needs a real model provider",
+  "browser: drives the page in an installed Chrome, Edge or Playwright Chromium",
 ]
 
 [tool.ruff]

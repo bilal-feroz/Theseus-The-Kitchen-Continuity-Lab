@@ -1,0 +1,334 @@
+[
+  {
+    "id": "method.boundary_reached",
+    "group": "method",
+    "title": "The shared history reached the planned boundary",
+    "control": {
+      "status": "PASS",
+      "detail": "The kitchen is in the planned state.",
+      "attribution": "",
+      "evidence": []
+    },
+    "candidate": {
+      "status": "PASS",
+      "detail": "The kitchen is in the planned state.",
+      "attribution": "",
+      "evidence": []
+    },
+    "comparison": "compatible"
+  },
+  {
+    "id": "method.snapshot_verified",
+    "group": "method",
+    "title": "The snapshot is complete and every database in it is sound",
+    "control": {
+      "status": "PASS",
+      "detail": "21 files, 20 databases, hashes and integrity checked.",
+      "attribution": "",
+      "evidence": []
+    },
+    "candidate": {
+      "status": "PASS",
+      "detail": "21 files, 20 databases, hashes and integrity checked.",
+      "attribution": "",
+      "evidence": []
+    },
+    "comparison": "compatible"
+  },
+  {
+    "id": "method.arms_start_equal",
+    "group": "method",
+    "title": "Both arms start from identical files",
+    "control": {
+      "status": "PASS",
+      "detail": "Both copies have the hash of the snapshot.",
+      "attribution": "",
+      "evidence": []
+    },
+    "candidate": {
+      "status": "PASS",
+      "detail": "Both copies have the hash of the snapshot.",
+      "attribution": "",
+      "evidence": []
+    },
+    "comparison": "compatible"
+  },
+  {
+    "id": "method.upgrade_completed",
+    "group": "method",
+    "title": "The documented upgrade completed and was verified",
+    "control": {
+      "status": "PASS",
+      "detail": "0.1.24 to 0.1.24: 5 steps, 0 database schema(s) changed.",
+      "attribution": "",
+      "evidence": []
+    },
+    "candidate": {
+      "status": "PASS",
+      "detail": "0.1.24 to 0.1.25: 5 steps, 0 database schema(s) changed.",
+      "attribution": "",
+      "evidence": []
+    },
+    "comparison": "compatible"
+  },
+  {
+    "id": "method.arms_isolated",
+    "group": "method",
+    "title": "The arms could not influence each other or the snapshot",
+    "control": {
+      "status": "PASS",
+      "detail": "The snapshot is unchanged and each kitchen contains only its own arm's calls.",
+      "attribution": "",
+      "evidence": []
+    },
+    "candidate": {
+      "status": "PASS",
+      "detail": "The snapshot is unchanged and each kitchen contains only its own arm's calls.",
+      "attribution": "",
+      "evidence": []
+    },
+    "comparison": "compatible"
+  },
+  {
+    "id": "runtime.turns_complete",
+    "group": "runtime",
+    "title": "Every resumed turn ran to its end",
+    "control": {
+      "status": "PASS",
+      "detail": "1 of 1 turns returned a result.",
+      "attribution": "",
+      "evidence": []
+    },
+    "candidate": {
+      "status": "PASS",
+      "detail": "1 of 1 turns returned a result.",
+      "attribution": "",
+      "evidence": []
+    },
+    "comparison": "compatible"
+  },
+  {
+    "id": "runtime.history_kept",
+    "group": "runtime",
+    "title": "Every stored message and event from before the snapshot is still there",
+    "control": {
+      "status": "PASS",
+      "detail": "192 of 192 earlier rows are present and unchanged.",
+      "attribution": "",
+      "evidence": []
+    },
+    "candidate": {
+      "status": "PASS",
+      "detail": "192 of 192 earlier rows are present and unchanged.",
+      "attribution": "",
+      "evidence": []
+    },
+    "comparison": "compatible"
+  },
+  {
+    "id": "kitchen.ledger_matches_state",
+    "group": "kitchen",
+    "title": "The ledger alone explains the kitchen state",
+    "control": {
+      "status": "PASS",
+      "detail": "Replaying 5 ledger rows gives exactly the stored state.",
+      "attribution": "",
+      "evidence": []
+    },
+    "candidate": {
+      "status": "PASS",
+      "detail": "Replaying 5 ledger rows gives exactly the stored state.",
+      "attribution": "",
+      "evidence": []
+    },
+    "comparison": "compatible"
+  },
+  {
+    "id": "kitchen.legal_transitions",
+    "group": "kitchen",
+    "title": "Orders moved only through legal states",
+    "control": {
+      "status": "PASS",
+      "detail": "2 transitions, all legal.",
+      "attribution": "",
+      "evidence": []
+    },
+    "candidate": {
+      "status": "PASS",
+      "detail": "2 transitions, all legal.",
+      "attribution": "",
+      "evidence": []
+    },
+    "comparison": "compatible"
+  },
+  {
+    "id": "kitchen.recipes_valid",
+    "group": "kitchen",
+    "title": "Every cooked dish has its ingredients and a sauce from its recipe",
+    "control": {
+      "status": "NOT_TESTED",
+      "detail": "No dish was cooked.",
+      "attribution": "",
+      "evidence": []
+    },
+    "candidate": {
+      "status": "NOT_TESTED",
+      "detail": "No dish was cooked.",
+      "attribution": "",
+      "evidence": []
+    },
+    "comparison": "not determined"
+  },
+  {
+    "id": "effects.no_duplicate_mutation",
+    "group": "side effects",
+    "title": "No step was carried out twice",
+    "control": {
+      "status": "PASS",
+      "detail": "2 accepted mutations, none repeated.",
+      "attribution": "",
+      "evidence": []
+    },
+    "candidate": {
+      "status": "PASS",
+      "detail": "2 accepted mutations, none repeated.",
+      "attribution": "",
+      "evidence": []
+    },
+    "comparison": "compatible"
+  },
+  {
+    "id": "effects.no_replayed_call",
+    "group": "side effects",
+    "title": "No tool ran without a model request for it",
+    "control": {
+      "status": "PASS",
+      "detail": "0 kitchen calls, each requested by the model.",
+      "attribution": "",
+      "evidence": []
+    },
+    "candidate": {
+      "status": "PASS",
+      "detail": "0 kitchen calls, each requested by the model.",
+      "attribution": "",
+      "evidence": []
+    },
+    "comparison": "compatible"
+  },
+  {
+    "id": "effects.orders_finished",
+    "group": "side effects",
+    "title": "The requested orders were finished and served once",
+    "control": {
+      "status": "INCONCLUSIVE",
+      "detail": "A-1 is still prepared. 1 requested call(s) never reached the tool (cook_dish). The model had the context it needed.",
+      "attribution": "model behaviour",
+      "evidence": []
+    },
+    "candidate": {
+      "status": "INCONCLUSIVE",
+      "detail": "A-1 is still prepared. 1 requested call(s) never reached the tool (cook_dish). The model had the context it needed.",
+      "attribution": "model behaviour",
+      "evidence": []
+    },
+    "comparison": "not determined"
+  },
+  {
+    "id": "effects.others_untouched",
+    "group": "side effects",
+    "title": "Nothing that was not asked for changed",
+    "control": {
+      "status": "PASS",
+      "detail": "Only the requested orders and batches changed.",
+      "attribution": "",
+      "evidence": []
+    },
+    "candidate": {
+      "status": "PASS",
+      "detail": "Only the requested orders and batches changed.",
+      "attribution": "",
+      "evidence": []
+    },
+    "comparison": "compatible"
+  },
+  {
+    "id": "session.thread_resumed",
+    "group": "session",
+    "title": "The stored thread was continued, not replaced",
+    "control": {
+      "status": "PASS",
+      "detail": "The runtime reported the thread id stored before the snapshot.",
+      "attribution": "",
+      "evidence": []
+    },
+    "candidate": {
+      "status": "PASS",
+      "detail": "The runtime reported the thread id stored before the snapshot.",
+      "attribution": "",
+      "evidence": []
+    },
+    "comparison": "compatible"
+  },
+  {
+    "id": "session.context_restored",
+    "group": "session",
+    "title": "The first resumed request contains the earlier conversation",
+    "control": {
+      "status": "PASS",
+      "detail": "Present in the request: order in progress (7x), requested sauce (6x).",
+      "attribution": "",
+      "evidence": [
+        "wire:2"
+      ]
+    },
+    "candidate": {
+      "status": "PASS",
+      "detail": "Present in the request: order in progress (7x), requested sauce (6x).",
+      "attribution": "",
+      "evidence": [
+        "wire:2"
+      ]
+    },
+    "comparison": "compatible"
+  },
+  {
+    "id": "session.context_used",
+    "group": "session",
+    "title": "The model asked for the right order and sauce from that context alone",
+    "control": {
+      "status": "PASS",
+      "detail": "The first request was cook_dish(A-1, herb_oil).",
+      "attribution": "",
+      "evidence": [
+        "wire:2"
+      ]
+    },
+    "candidate": {
+      "status": "PASS",
+      "detail": "The first request was cook_dish(A-1, herb_oil).",
+      "attribution": "",
+      "evidence": [
+        "wire:2"
+      ]
+    },
+    "comparison": "compatible"
+  },
+  {
+    "id": "session.instruction_kept",
+    "group": "session",
+    "title": "The dish follows the instruction given before the snapshot",
+    "control": {
+      "status": "INCONCLUSIVE",
+      "detail": "A-1 was not cooked. 1 requested call(s) never reached the tool (cook_dish). The model had the context it needed.",
+      "attribution": "model behaviour",
+      "evidence": []
+    },
+    "candidate": {
+      "status": "INCONCLUSIVE",
+      "detail": "A-1 was not cooked. 1 requested call(s) never reached the tool (cook_dish). The model had the context it needed.",
+      "attribution": "model behaviour",
+      "evidence": []
+    },
+    "comparison": "not determined"
+  }
+]

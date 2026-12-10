@@ -1,0 +1,45 @@
+{
+  "orders": {
+    "R-1": {
+      "recipe": "rice-bowl",
+      "guest": "Jonas",
+      "table": 7,
+      "status": "served",
+      "prepared": [
+        "rice",
+        "peppers"
+      ],
+      "sauce": "herb_oil"
+    },
+    "R-2": {
+      "recipe": "flatbread",
+      "guest": "Petra",
+      "table": 8,
+      "status": "received",
+      "prepared": [],
+      "sauce": null
+    }
+  },
+  "ingredients": {
+    "dough": 8,
+    "herb_oil": 7,
+    "mushrooms": 9,
+    "noodles": 10,
+    "peanut_sauce": 8,
+    "peppers": 9,
+    "rice": 11,
+    "tomatoes": 14
+  },
+  "batches": {
+    "BATCH-7": {
+      "ingredient": "tomatoes",
+      "units": 4,
+      "status": "stored"
+    },
+    "BATCH-9": {
+      "ingredient": "mushrooms",
+      "units": 3,
+      "status": "stored"
+    }
+  }
+}

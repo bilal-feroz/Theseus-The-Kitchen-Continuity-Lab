@@ -1,0 +1,241 @@
+{
+  "format": 1,
+  "method": "sqlite online backup; byte copy for other files",
+  "files": [
+    {
+      "path": "home/.openminion/agents.json",
+      "kind": "file",
+      "bytes": 10169,
+      "sha256": "234ead7c39dbd9cd76352dcaf45949a8ba2db953eb345f992e75d125987f739e"
+    },
+    {
+      "path": "home/.openminion/artifact/index.db",
+      "kind": "sqlite",
+      "integrity": "ok",
+      "tables": 6,
+      "schema": {
+        "schema_head": "0002_session_images"
+      },
+      "definition_sha256": "e041509ea0816e69f1b3fa407ec6218ecafa8f68b415cd2409d8b9b4b9439e5b",
+      "bytes": 131072,
+      "sha256": "c186fb9c506770f874156d791a53d5dd4e34f4e0613600130caa4a6fabaa847f"
+    },
+    {
+      "path": "home/.openminion/authored_tools/store.sqlite",
+      "kind": "sqlite",
+      "integrity": "ok",
+      "tables": 5,
+      "schema": {
+        "alembic": "0001_baseline",
+        "schema_head": "0001_baseline"
+      },
+      "definition_sha256": "4fcb856cf2b67d7a27027a9da3d6ef1244f6a4dd37cf504d8822a4738c084773",
+      "bytes": 61440,
+      "sha256": "41f7362b183a3fd7559e5174df165dbb172eb4588b1a857358cc5635b4679b77"
+    },
+    {
+      "path": "home/.openminion/authored_tools/store.sqlite.bak/20261210T090258189668Z-0-none.sqlite",
+      "kind": "sqlite",
+      "integrity": "ok",
+      "tables": 0,
+      "schema": {},
+      "definition_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 4096,
+      "sha256": "ac7fbf4732ec6b1a11c3af81cea48005c158e39d9043800a4d7895506a32b5b5"
+    },
+    {
+      "path": "home/.openminion/identity/identity.db",
+      "kind": "sqlite",
+      "integrity": "ok",
+      "tables": 3,
+      "schema": {
+        "schema_head": "0001_baseline"
+      },
+      "definition_sha256": "1cecf919f8f55c5a2003cfce554fc62258efb519199cb286dec52a38ab56586d",
+      "bytes": 36864,
+      "sha256": "97d37c86d5141dcb1325c91422c1093ba408b3261b70657fe96f806034ef087e"
+    },
+    {
+      "path": "home/.openminion/memory/memory.audit.db",
+      "kind": "sqlite",
+      "integrity": "ok",
+      "tables": 1,
+      "schema": {},
+      "definition_sha256": "55ad136bf674da2135385c899f5300539700c2ddf918c8985b517a205a4a7a90",
+      "bytes": 16384,
+      "sha256": "ccdd00b97becbde8b1898e20b9c4625ca9a79f46458c24c53e5e22e4ade34bc2"
+    },
+    {
+      "path": "home/.openminion/memory/memory.db",
+      "kind": "sqlite",
+      "integrity": "ok",
+      "tables": 14,
+      "schema": {
+        "migrations": "10 v10_capture_bundle_receipts",
+        "schema_head": "0004_namespace"
+      },
+      "definition_sha256": "b5c31d92f9d5826dccee4e3ee00026611a295f90d3bb6551f7ae87042474e3ab",
+      "bytes": 151552,
+      "sha256": "004f5a34d7947fa01cc329a33d51f7c1cacf1225a5530929ac820acd87bccb4f"
+    },
+    {
+      "path": "home/.openminion/ops/evidence.db",
+      "kind": "sqlite",
+      "integrity": "ok",
+      "tables": 1,
+      "schema": {},
+      "definition_sha256": "55af82586ddd1cad2995959bbc8137dda184631436e9a9390dd90f4b50186262",
+      "bytes": 12288,
+      "sha256": "d30db3610f10b87eed8c33dea2751df4bc6796023be4cc17548ddb109fe9b990"
+    },
+    {
+      "path": "home/.openminion/ops/jobs.db",
+      "kind": "sqlite",
+      "integrity": "ok",
+      "tables": 1,
+      "schema": {},
+      "definition_sha256": "747cbfd63ef642462e8c9f6e3d63b12aeeb7b49cc91fcc7f2bf37956468013f4",
+      "bytes": 16384,
+      "sha256": "c5891410baf35390a3a00c64facca726b541be60b1e0fbc75d818a5e4559ebca"
+    },
+    {
+      "path": "home/.openminion/ops/plans.db",
+      "kind": "sqlite",
+      "integrity": "ok",
+      "tables": 1,
+      "schema": {},
+      "definition_sha256": "82de26d5ae4c4a06ad54cb9023aea8d05ed95bac371641bcd8083d82293aa248",
+      "bytes": 12288,
+      "sha256": "6ac5b4f8b4e14349d8dd762de6b926cb867a893cbe004cbe67a92a2cced056c0"
+    },
+    {
+      "path": "home/.openminion/policy/policy.db",
+      "kind": "sqlite",
+      "integrity": "ok",
+      "tables": 6,
+      "schema": {
+        "alembic": "0002_blockchain_confirmations",
+        "schema_head": "0002_blockchain_confirmations"
+      },
+      "definition_sha256": "a58856a70066829d5515fe290d1a1eee69c593b2521281a2158d426b8311ce5a",
+      "bytes": 77824,
+      "sha256": "9093f2488caed5cc0522037f8d418cd99a27f1e226d3b4997cd80f3e748c8d87"
+    },
+    {
+      "path": "home/.openminion/policy/policy.db.bak/20261210T090257284908Z-0-none.sqlite",
+      "kind": "sqlite",
+      "integrity": "ok",
+      "tables": 0,
+      "schema": {},
+      "definition_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 4096,
+      "sha256": "ac7fbf4732ec6b1a11c3af81cea48005c158e39d9043800a4d7895506a32b5b5"
+    },
+    {
+      "path": "home/.openminion/retrieve/retrieve.db",
+      "kind": "sqlite",
+      "integrity": "ok",
+      "tables": 11,
+      "schema": {
+        "schema_head": "0002_index"
+      },
+      "definition_sha256": "bc0bfd5945dba6ba1ea38125d79695d1d12874dc4bb8b847e9bdc077e02b5a63",
+      "bytes": 106496,
+      "sha256": "0fe96609016379e85a77a5a7592bc07661934fbf12571dd2352506c352c0bd9b"
+    },
+    {
+      "path": "home/.openminion/skill/skills.db",
+      "kind": "sqlite",
+      "integrity": "ok",
+      "tables": 13,
+      "schema": {
+        "schema_head": "0007_workflow_observations"
+      },
+      "definition_sha256": "191b71aac7ec778e143674df243044e456230c074f1bd24c95a8fd1fa47100aa",
+      "bytes": 212992,
+      "sha256": "eb1989e668cdc7fbec1981f413e499c42340562d7042e5c245082884a8a83114"
+    },
+    {
+      "path": "home/.openminion/state/brain/brain.db",
+      "kind": "sqlite",
+      "integrity": "ok",
+      "tables": 6,
+      "schema": {
+        "schema_head": "0001_mission_state_records"
+      },
+      "definition_sha256": "0daf245eea3845c31e907c3a8d2281ed7390d1499b12ccbbfce89436a509c06e",
+      "bytes": 73728,
+      "sha256": "c8f13d389c84749d46108c55bbb8137e7c8fdfde3c2d774f1c9475982353a3f6"
+    },
+    {
+      "path": "home/.openminion/state/brain/memory.db",
+      "kind": "sqlite",
+      "integrity": "ok",
+      "tables": 14,
+      "schema": {
+        "migrations": "10 v10_capture_bundle_receipts",
+        "schema_head": "0004_namespace"
+      },
+      "definition_sha256": "b5c31d92f9d5826dccee4e3ee00026611a295f90d3bb6551f7ae87042474e3ab",
+      "bytes": 151552,
+      "sha256": "c7dacc77d6ed735b862749c8c6f7f3c69955128e7c10f43150789c84692f1d99"
+    },
+    {
+      "path": "home/.openminion/state/brain/sessions.db",
+      "kind": "sqlite",
+      "integrity": "ok",
+      "tables": 26,
+      "schema": {
+        "migrations": "7 session_retention_v1",
+        "schema_head": "0005_cron_scheduler_control"
+      },
+      "definition_sha256": "ab69d9a427ca3aaf113e9150214e69de6ee3874bac8da7adf70863c2211263de",
+      "bytes": 729088,
+      "sha256": "c7aeb4f025d632d59aeee6fa187c3f833de7005105f2e7c09ab8f4f3db9b2eea"
+    },
+    {
+      "path": "home/.openminion/state/openminion.db",
+      "kind": "sqlite",
+      "integrity": "ok",
+      "tables": 20,
+      "schema": {
+        "migrations": "16 session_image_generation"
+      },
+      "definition_sha256": "0ab00aee7b8ff0e92cfb536ba78b0f08ecf3ac2e5c59d9de7a624601f9a66bec",
+      "bytes": 335872,
+      "sha256": "6eefb4f326a73b685d3aa5c5ac4ee1ccf08109d267adc141ca7850a5c242664f"
+    },
+    {
+      "path": "home/.openminion/task/task.db",
+      "kind": "sqlite",
+      "integrity": "ok",
+      "tables": 3,
+      "schema": {},
+      "definition_sha256": "0ed0ff04968fbe69829f8749cae5b3e5888324bfffbf56f9d7ab68d7d28e325c",
+      "bytes": 40960,
+      "sha256": "02c077302e9380d8de27e62311fb818fdc5925faafb7ac66a84e156b98db3fda"
+    },
+    {
+      "path": "home/.openminion/telemetry/telemetry.db",
+      "kind": "sqlite",
+      "integrity": "ok",
+      "tables": 3,
+      "schema": {
+        "schema_head": "0003_debug_query_indexes"
+      },
+      "definition_sha256": "706aeb49de4a4c2adc2cf7beb3e2250e2083c51120b7987b22cd22a244aa64bd",
+      "bytes": 466944,
+      "sha256": "572ecda68edf633b9e5891109a1cf311e8f31740722f69288de1145439890dc1"
+    },
+    {
+      "path": "world.db",
+      "kind": "sqlite",
+      "integrity": "ok",
+      "tables": 8,
+      "schema": {},
+      "definition_sha256": "0a68ec8d7772e9a7ccbc9511bf44ec9864ff57d4c9b6b74c688d16abfd95f313",
+      "bytes": 57344,
+      "sha256": "007d2f6e25e40ac7061d74da480283af58056bc520cd8ed4f1491a8232993932"
+    }
+  ]
+}

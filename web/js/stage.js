@@ -33,9 +33,9 @@ export class Stage {
     const { clientWidth: w, clientHeight: h } = this.canvas.parentElement
     if (!w || !h) return
     this.stacked = w / h < 1.2
-    const apart = this.stacked ? [[0, -6.9], [0, 6.9]] : [[-6.7, 0], [6.7, 0]]
+    const apart = this.stacked ? [[0, -9], [0, 9]] : [[-6.7, 0], [6.7, 0]]
     Object.values(this.kitchens).forEach((kitchen, i) => kitchen.group.position.set(apart[i][0], 0, apart[i][1]))
-    const reach = this.stacked ? { x0: -7, x1: 7, z0: -14, z1: 14 } : { x0: -14, x1: 14, z0: -7, z1: 7 }
+    const reach = this.stacked ? { x0: -7, x1: 7, z0: -16, z1: 16 } : { x0: -14, x1: 14, z0: -7, z1: 7 }
     this.look.fitSun(reach, [0.42, 1, 0.5])
     this.look.setSize(w, h)
     this.look.setTilt({ focusY: 0.47, band: this.stacked ? 0.4 : 0.27, amount: 8 })
@@ -68,6 +68,7 @@ export class Stage {
 
   #place(distance, { turn, lift, zoom }) {
     const elevation = 0.66 + lift
+    document.body.classList.toggle('is-close', zoom > 1.15 || Math.abs(turn) > 0.12)
     const d = distance / zoom
     const camera = this.look.camera
     camera.position.set(Math.sin(turn) * Math.cos(elevation) * d, Math.sin(elevation) * d + 0.8, Math.cos(turn) * Math.cos(elevation) * d)

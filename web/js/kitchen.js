@@ -328,6 +328,23 @@ export class Kitchen {
     plant(g, -3.75, 0, 3.75, 2.2, 21)
     plant(g, 3.8, 0, -3.8, 2.0, 17)
 
+    // mats where people stand, sacks and crates along the open edge of the left wall, a blackboard, jars
+    for (const [x, z, w, d] of [[0.3, -2.62, 2.6, 0.75], [0.35, -0.95, 2.3, 0.7], [2.65, -0.65, 0.7, 2.6]]) K.box(g, w, 0.015, d, matte('#4c5a5c'), x, 0, z, { r: 0.006 })
+    for (const [x, z, s, color] of [[-3.8, 0.75, 1, '#e8dabb'], [-3.45, 0.95, 0.85, '#dcc79c']]) {
+      const sack = K.mesh(g, new T.SphereGeometry(0.3 * s, 18, 12), matte(color), x, 0.27 * s, z)
+      sack.scale.set(1, 1.05, 0.8)
+      K.tor(g, 0.07 * s, 0.03 * s, matte(shade(color, -0.12)), x, 0.58 * s, z, { rx: Math.PI / 2 })
+      K.sph(g, 0.085 * s, matte(color), x, 0.63 * s, z)
+    }
+    K.box(g, 0.05, 1.0, 1.35, matte('#8a5f38'), -4.27, 1.5, 0.35, { r: 0.015 })
+    K.box(g, 0.03, 0.86, 1.2, matte('#2f3a38'), -4.24, 1.57, 0.35, { r: 0.006 })
+    for (const [y, w] of [[2.25, 0.7], [2.08, 0.9], [1.93, 0.6], [1.78, 0.8]]) K.box(g, 0.012, 0.022, w, matte('#e8e2d2'), -4.222, y, 0.35 + (0.9 - w) / 2, { r: 0 })
+    K.box(g, 1.3, 0.05, 0.26, matte('#b58a5c'), -1.7, 1.45, -4.16, { r: 0.015 })
+    for (const [i, color] of ['#c4714f', '#d9b25a', '#7b8f4e', '#e8dcc0', '#8e4b34'].entries()) {
+      K.cyl(g, 0.075, 0.17, satin(color), -2.2 + i * 0.25, 1.5, -4.14, { seg: 16 })
+      K.cyl(g, 0.08, 0.03, matte('#8a5f38'), -2.2 + i * 0.25, 1.67, -4.14, { seg: 16 })
+    }
+
     // pans above the left worktop, plates on a shelf to the right
     K.cyl(g, 0.018, 2.0, steel(), -1.95, 2.3, -4.15, { axis: 'x' })
     for (const [i, r] of [0.2, 0.17, 0.22, 0.15].entries()) {

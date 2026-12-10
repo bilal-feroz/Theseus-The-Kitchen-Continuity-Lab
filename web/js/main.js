@@ -112,8 +112,14 @@ function listen(id) {
 }
 
 async function ended() {
-  if (page.source === 'live') page.source = 'finished'
-  page.runs = await call('/api/evidence').catch(() => page.runs)
+  if (page.source === 'live') page.source = 'writing'
+  const { id } = page
+  for (let tries = 0; tries < 20; tries++) {
+    page.runs = await call('/api/evidence').catch(() => page.runs)
+    if (page.runs.some((r) => r.id === id)) break
+    await new Promise((resolve) => setTimeout(resolve, 500)) // the bundle is written right after the last event
+  }
+  if (page.source === 'writing' && page.id === id) page.source = 'finished'
   page.dirty = true
 }
 
@@ -293,6 +299,6 @@ async function start() {
   requestAnimationFrame(frame)
 }
 
-// For the browser checks in web/check and for debugging.
+// For tests/test_browser.py and for debugging.
 globalThis.theseus = { page, player, get stage() { return stage } }
 start()

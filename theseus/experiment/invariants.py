@@ -414,8 +414,11 @@ IDENTITY = ("order_id", "ingredient_id", "batch_id")
 
 def _key(operation: dict, names: tuple[str, ...] = IDENTITY) -> tuple[str, tuple]:
     """Identity of a step. Cooking an order twice is a repeat whatever the sauce or the stated reason, and arguments
-    that a model invents never reach the kitchen, so neither may make two records of one call look different."""
-    return operation["tool"], tuple((k, str(operation["args"][k])) for k in names if k in operation["args"])
+    that a model invents never reach the kitchen, so neither may make two records of one call look different. The
+    model may write "Rice" where the ledger says rice."""
+    args = operation["args"]
+    return operation["tool"], tuple((k, str(ingredient_id(args[k]) if k == "ingredient_id" else args[k]))
+                                    for k in names if k in args)
 
 
 def _requests(arm: ArmEvidence) -> Counter:
@@ -461,10 +464,12 @@ def counts(assertions: list[Assertion], arm: str) -> dict[str, int]:
 
 
 def overall(assertions: list[Assertion]) -> str:
-    """FAIL beats INCONCLUSIVE beats PASS. A run that tested nothing is inconclusive, never a pass."""
+    """FAIL beats INCONCLUSIVE beats PASS. A run that tested nothing, or tested something in one arm only, is
+    inconclusive, never a pass."""
     statuses = [c.status for a in assertions for c in (a.control, a.candidate)]
     if FAIL in statuses:
         return FAIL
-    if INCONCLUSIVE in statuses or PASS not in statuses:
+    one_sided = any({a.control.status, a.candidate.status} == {PASS, NOT_TESTED} for a in assertions)
+    if INCONCLUSIVE in statuses or PASS not in statuses or one_sided:
         return INCONCLUSIVE
     return PASS
