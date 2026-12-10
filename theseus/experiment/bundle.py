@@ -62,7 +62,8 @@ def write_bundle(experiment: Experiment) -> Path:
         command += f" --model {experiment.provider.model}"
     (target / "reproduce.sh").write_text(
         "#!/usr/bin/env sh\n# Repeats this experiment from a clean checkout. Needs Python 3.11 or 3.12.\nset -eu\n"
-        "python -m venv .venv\n. .venv/bin/activate 2>/dev/null || . .venv/Scripts/activate\npip install -e .\n"
+        "python -m venv .venv\nif [ -d .venv/bin ]; then . .venv/bin/activate; else . .venv/Scripts/activate; fi\n"
+        "pip install -e .\n"
         f"theseus setup --versions {experiment.original} {experiment.candidate}"
         f"{' --model' if experiment.provider.name == 'ollama' else ''}\n{command}\n", encoding="utf-8", newline="\n")
     (target / "report.md").write_text(redact.text(report(manifest, experiment.scenario.describe(), assertions)),

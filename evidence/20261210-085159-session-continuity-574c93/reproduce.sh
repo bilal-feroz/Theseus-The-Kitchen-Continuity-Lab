@@ -2,7 +2,7 @@
 # Repeats this experiment from a clean checkout. Needs Python 3.11 or 3.12.
 set -eu
 python -m venv .venv
-. .venv/bin/activate 2>/dev/null || . .venv/Scripts/activate
+if [ -d .venv/bin ]; then . .venv/bin/activate; else . .venv/Scripts/activate; fi
 pip install -e .
 theseus setup --versions 0.1.24 0.1.25
 theseus run session-continuity --original 0.1.24 --candidate 0.1.25 --provider scripted

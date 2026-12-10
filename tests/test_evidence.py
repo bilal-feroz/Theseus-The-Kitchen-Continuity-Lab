@@ -1,6 +1,8 @@
 """What leaves the machine, and whether recorded verdicts follow from recorded evidence."""
 
 import json
+import shutil
+import subprocess
 
 import pytest
 
@@ -39,6 +41,24 @@ def test_events_are_numbered_stored_and_delivered_once(tmp_path):
 def test_a_bundle_is_only_found_by_a_plain_id():
     assert bundle.locate("../../etc") is None
     assert bundle.locate("no-such-run") is None
+
+
+@pytest.mark.skipif(not shutil.which("sh"), reason="needs a POSIX shell")
+@pytest.mark.parametrize("scripts", ["bin", "Scripts"])
+def test_reproduce_reaches_its_last_command_on_every_system(tmp_path, scripts):
+    stubs = f"""python() {{ mkdir -p .venv/{scripts}; echo 'echo activated' > .venv/{scripts}/activate; }}
+pip() {{ echo "pip $*"; }}
+theseus() {{ echo "theseus $*"; }}
+"""
+    for folder in RECORDED:
+        shutil.rmtree(tmp_path / ".venv", ignore_errors=True)
+        script = stubs + (folder / "reproduce.sh").read_text(encoding="utf-8")
+        done = subprocess.run(["sh"], input=script.encode(), cwd=tmp_path, capture_output=True)
+        scenario = json.loads((folder / "manifest.json").read_text(encoding="utf-8"))["scenario"]
+        scenario = scenario["id"] if isinstance(scenario, dict) else scenario
+        lines = done.stdout.decode().splitlines()
+        assert done.returncode == 0, (folder.name, done.stderr)
+        assert lines[0] == "activated" and lines[-1].startswith(f"theseus run {scenario} ")
 
 
 @pytest.mark.parametrize("folder", RECORDED, ids=lambda p: p.name)
