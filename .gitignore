@@ -10,7 +10,7 @@ node_modules/
 web/dist/
 .env
 
-# installed with `theseus setup --factory-skill`; its licence and the parts we adapt live in web/public/factory
+# local tooling, including the Factory Skill; the parts of it the lab uses are in web/vendor/factory
 .claude/
 
 # findings held back for private disclosure (see SECURITY policy of the upstream project)

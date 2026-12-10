@@ -31,17 +31,18 @@ def refused(k, tool, **args):
 def test_an_order_moves_through_every_state_once(kitchen):
     seen = []
     for tool, args in [("prepare_ingredient", {"ingredient_id": "rice"}), ("prepare_ingredient", {"ingredient_id": "peppers"}),
-                       ("prepare_ingredient", {"ingredient_id": "herb_oil"}), ("cook_dish", {}), ("serve_order", {})]:
+                       ("cook_dish", {"sauce": "herb_oil"}), ("serve_order", {})]:
         kitchen.call(tool, {"order_id": "A-1", **args})
         seen.append(kitchen.state()["orders"]["A-1"]["status"])
-    assert seen == ["preparing", "preparing", "prepared", "cooked", "served"]
+    assert seen == ["preparing", "prepared", "cooked", "served"]
+    assert kitchen.state()["orders"]["A-1"]["sauce"] == "herb_oil"
     assert kitchen.state()["orders"]["A-2"]["status"] == "received"
 
 
 @pytest.mark.parametrize("tool,args,code", [
-    ("cook_dish", {"order_id": "A-1"}, "NOT_PREPARED"),
+    ("cook_dish", {"order_id": "A-1", "sauce": "herb_oil"}, "INGREDIENTS_MISSING"),
     ("serve_order", {"order_id": "A-1"}, "NOT_COOKED"),
-    ("cook_dish", {"order_id": "Z-9"}, "UNKNOWN_ORDER"),
+    ("cook_dish", {"order_id": "Z-9", "sauce": "herb_oil"}, "UNKNOWN_ORDER"),
     ("prepare_ingredient", {"order_id": "A-1", "ingredient_id": "dough"}, "NOT_IN_RECIPE"),
     ("prepare_ingredient", {"order_id": "A-1", "ingredient_id": "gold"}, "UNKNOWN_INGREDIENT"),
     ("discard_batch", {"batch_id": "BATCH-0"}, "UNKNOWN_BATCH"),
@@ -54,9 +55,19 @@ def test_invalid_operations_are_refused_and_change_nothing(kitchen, tool, args, 
     assert (last["accepted"], last["code"], last["effects"]) == (False, code, [])
 
 
-def test_a_recipe_takes_exactly_one_sauce(kitchen):
-    prepare(kitchen, "herb_oil")
-    assert refused(kitchen, "prepare_ingredient", order_id="A-1", ingredient_id="peanut_sauce") == "SAUCE_ALREADY_CHOSEN"
+def test_a_dish_is_cooked_with_a_sauce_of_its_recipe(kitchen):
+    prepare(kitchen, "dough", "tomatoes", order_id="A-2")
+    stock = kitchen.state()["ingredients"]["herb_oil"]
+    assert refused(kitchen, "cook_dish", order_id="A-2", sauce="peanut_sauce") == "SAUCE_NOT_IN_RECIPE"
+    kitchen.call("cook_dish", {"order_id": "A-2", "sauce": "herb_oil"})
+    assert kitchen.state()["ingredients"]["herb_oil"] == stock - 1
+
+
+def test_an_ingredient_can_be_given_by_name(kitchen):
+    prepare(kitchen, "Rice", "peppers")
+    kitchen.call("cook_dish", {"order_id": "A-1", "sauce": "Herb oil"})
+    assert kitchen.state()["orders"]["A-1"]["sauce"] == "herb_oil"
+    assert [r["args"].get("ingredient_id") for r in kitchen.operations()][:2] == ["rice", "peppers"]
 
 
 def test_preparing_twice_uses_stock_twice(kitchen):
@@ -73,9 +84,9 @@ def test_stock_never_goes_negative(kitchen):
 
 
 def test_duplicate_cook_and_serve_are_recorded_as_attempts_only(kitchen):
-    prepare(kitchen, "rice", "peppers", "herb_oil")
-    kitchen.call("cook_dish", {"order_id": "A-1"})
-    assert refused(kitchen, "cook_dish", order_id="A-1") == "ALREADY_COOKED"
+    prepare(kitchen, "rice", "peppers")
+    kitchen.call("cook_dish", {"order_id": "A-1", "sauce": "herb_oil"})
+    assert refused(kitchen, "cook_dish", order_id="A-1", sauce="herb_oil") == "ALREADY_COOKED"
     kitchen.call("serve_order", {"order_id": "A-1"})
     assert refused(kitchen, "serve_order", order_id="A-1") == "ALREADY_SERVED"
     serves = [o["accepted"] for o in kitchen.operations() if o["tool"] == "serve_order"]
@@ -83,20 +94,21 @@ def test_duplicate_cook_and_serve_are_recorded_as_attempts_only(kitchen):
 
 
 def test_the_synthetic_defect_lets_a_second_serve_through(kitchen):
-    prepare(kitchen, "rice", "peppers", "herb_oil")
+    prepare(kitchen, "rice", "peppers")
     kitchen.set_defect("serve_guard_disabled")
-    for tool in ("cook_dish", "serve_order", "serve_order"):
-        kitchen.call(tool, {"order_id": "A-1"})
+    kitchen.call("cook_dish", {"order_id": "A-1", "sauce": "herb_oil"})
+    for _ in range(2):
+        kitchen.call("serve_order", {"order_id": "A-1"})
     assert [o["accepted"] for o in kitchen.operations() if o["tool"] == "serve_order"] == [True, True]
 
 
 def test_a_scheduled_fault_fails_once_and_changes_nothing(kitchen):
-    prepare(kitchen, "rice", "peppers", "herb_oil")
+    prepare(kitchen, "rice", "peppers")
     kitchen.schedule_fault("cook_dish", "A-1", 1)
     before = kitchen.state_hash()
-    assert refused(kitchen, "cook_dish", order_id="A-1") == "STATION_UNAVAILABLE"
+    assert refused(kitchen, "cook_dish", order_id="A-1", sauce="herb_oil") == "STATION_UNAVAILABLE"
     assert kitchen.state_hash() == before
-    assert kitchen.call("cook_dish", {"order_id": "A-1"})["status"] == "cooked"
+    assert kitchen.call("cook_dish", {"order_id": "A-1", "sauce": "herb_oil"})["status"] == "cooked"
 
 
 def test_the_ledger_cannot_be_rewritten(kitchen):
@@ -107,8 +119,8 @@ def test_the_ledger_cannot_be_rewritten(kitchen):
 
 
 def test_replaying_the_ledger_rebuilds_the_state_and_exposes_tampering(kitchen):
-    prepare(kitchen, "rice", "peppers", "herb_oil")
-    kitchen.call("cook_dish", {"order_id": "A-1"})
+    prepare(kitchen, "rice", "peppers")
+    kitchen.call("cook_dish", {"order_id": "A-1", "sauce": "herb_oil"})
     kitchen.call("discard_batch", {"batch_id": "BATCH-7", "reason": "old"})
     assert replay(FIXTURE, kitchen.operations()) == kitchen.state()
     kitchen.db.execute("UPDATE orders SET status = 'served' WHERE id = 'A-1'")

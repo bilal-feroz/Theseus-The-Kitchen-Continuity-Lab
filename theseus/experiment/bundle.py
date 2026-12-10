@@ -98,7 +98,8 @@ def report(manifest: dict, scenario: dict, assertions: list[dict]) -> str:
         for a, arm in problems:
             check = a[arm]
             refs = f" Evidence: {', '.join(check['evidence'])}." if check["evidence"] else ""
-            lines.append(f"- `{a['id']}` ({arm}, {check['status']}): {check['detail']} Attributed to {check['attribution']}.{refs}")
+            lines.append(f"- `{a['id']}` ({arm}, {check['status']}): {check['detail']} "
+                         f"Attributed to {check['attribution']}.{refs}")
     lines += ["", "## Method", "",
               "Both arms were forked from one verified snapshot taken after every writer was closed. The candidate arm went "
               "through OpenMinion's documented upgrade; the control arm was reopened on its old version. Both then received "

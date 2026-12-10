@@ -1,0 +1,22 @@
+
+Restaurant kitchen  ("a compact restaurant kitchen with storage, preparation, cooking, plating and serving")
+demand 240 plates/day, 1 x 8 h, takt 120 s per plate, release capacity
+
+station                       ct s batch  mach   cap/day   busy   down  block starve  fails
+  Ingredient storage            45     1     1       640    60%     0%    40%     0%      0
+> Preparation                  150     1     2       384   100%     0%     0%     0%      0
+  Cooking                      420     2     3       411    94%     0%     0%     6%      0
+  Plating                       60     1     1       480    80%     0%     0%    20%      0
+  Serving pass                  30     1     1       960    40%     0%     0%    60%      0
+
+sizing:
+  Ingredient storage       CEIL(242 plates/day x 45 s / (28,800 s x 0.8)) = 1
+  Preparation              CEIL(242 plates/day x 150 s / (28,800 s x 0.8)) = 2
+  Cooking                  CEIL(242 plates/day x 420 s / (28,800 s x 2 per batch x 0.8)) = 3
+  Plating                  CEIL(242 plates/day x 60 s / (28,800 s x 0.8)) = 1
+  Serving pass             CEIL(240 plates/day x 30 s / (28,800 s x 0.8)) = 1
+
+forecast over 5 production days: 382 plates/day (159% of target), scrap 2.8/day
+bottleneck: Preparation (busy + down 100%)   WIP at end 15 tokens   lead time 18.7 min
+(106 ms)
+

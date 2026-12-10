@@ -146,14 +146,11 @@ def _kitchen_work(view: View, text: str) -> tuple[str, dict] | str:
         for ingredient in order["still_to_prepare"]:
             if ingredient not in order["prepared"] and _wanted(ingredient, text):
                 return "prepare_ingredient", {"order_id": order_id, "ingredient_id": ingredient}
-        if "stop" in text:
+        if "stop" in text or "do not cook" in text:
             continue
-        if order["status"] in ("received", "preparing"):
-            sauce = _sauce(order, view.latest + "\n" + view.history)
-            return "prepare_ingredient", {"order_id": order_id, "ingredient_id": sauce}
-        if order["status"] == "prepared" and "do not cook" not in text:
-            return "cook_dish", {"order_id": order_id}
-        if order["status"] == "cooked" and "do not serve" not in text:
+        if order["status"] == "prepared":
+            return "cook_dish", {"order_id": order_id, "sauce": _sauce(order, view.latest + "\n" + view.history)}
+        if order["status"] == "cooked":
             return "serve_order", {"order_id": order_id}
     return f"Finished with {' and '.join(targets)}." if targets else "No order is open."
 
@@ -165,7 +162,7 @@ def _wanted(ingredient: str, text: str) -> bool:
 
 def _sauce(order: dict, knowledge: str) -> str:
     """The sauce the conversation asked for, else one the guest can eat, else the recipe's default."""
-    options = order["choose_one_sauce"]
+    options = order["sauce_options"]
     for option in options:
         if re.search(rf"{order['order_id']}\b[^.\n]*\b{SAUCES[option]}", knowledge, re.IGNORECASE):
             return option

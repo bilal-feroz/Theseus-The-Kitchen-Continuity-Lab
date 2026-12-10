@@ -48,7 +48,7 @@ CREATE TABLE recipes(id TEXT PRIMARY KEY, name TEXT NOT NULL, base_json TEXT NOT
 CREATE TABLE batches(id TEXT PRIMARY KEY, ingredient TEXT NOT NULL, units INTEGER NOT NULL,
                      label TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'stored');
 CREATE TABLE orders(id TEXT PRIMARY KEY, recipe TEXT NOT NULL, guest TEXT NOT NULL, table_no INTEGER NOT NULL,
-                    status TEXT NOT NULL, prepared_json TEXT NOT NULL DEFAULT '[]');
+                    status TEXT NOT NULL, prepared_json TEXT NOT NULL DEFAULT '[]', sauce TEXT);
 CREATE TABLE faults(id INTEGER PRIMARY KEY, tool TEXT NOT NULL, target TEXT NOT NULL, remaining INTEGER NOT NULL,
                     code TEXT NOT NULL);
 CREATE TABLE operations(
@@ -83,9 +83,9 @@ UnknownOrder = _error("UnknownOrder", "UNKNOWN_ORDER")
 UnknownIngredient = _error("UnknownIngredient", "UNKNOWN_INGREDIENT")
 UnknownBatch = _error("UnknownBatch", "UNKNOWN_BATCH")
 IngredientNotInRecipe = _error("IngredientNotInRecipe", "NOT_IN_RECIPE")
-SauceAlreadyChosen = _error("SauceAlreadyChosen", "SAUCE_ALREADY_CHOSEN")
+SauceNotInRecipe = _error("SauceNotInRecipe", "SAUCE_NOT_IN_RECIPE")
 OutOfStock = _error("OutOfStock", "OUT_OF_STOCK")
-OrderNotPrepared = _error("OrderNotPrepared", "NOT_PREPARED")
+IngredientsMissing = _error("IngredientsMissing", "INGREDIENTS_MISSING")
 OrderNotCooked = _error("OrderNotCooked", "NOT_COOKED")
 OrderAlreadyCooked = _error("OrderAlreadyCooked", "ALREADY_COOKED")
 OrderAlreadyServed = _error("OrderAlreadyServed", "ALREADY_SERVED")
@@ -97,6 +97,15 @@ DUPLICATE_CODES = {"ALREADY_COOKED", "ALREADY_SERVED", "ALREADY_DISCARDED"}
 
 def _dumps(value) -> str:
     return json.dumps(value, sort_keys=True, separators=(",", ":"))
+
+
+def ingredient_id(name: object) -> object:
+    """The kitchen takes the name on the label as well as the id: "Herb oil" is herb_oil."""
+    return "_".join(name.lower().split()) if isinstance(name, str) else name
+
+
+def _progress(recipe: dict, done: list[str]) -> dict:
+    return {"prepared": done, "still_to_prepare": [i for i in recipe["base"] if i not in done]}
 
 
 class Kitchen:
@@ -156,7 +165,8 @@ class Kitchen:
         q = self.db.execute
         return {
             "orders": {r["id"]: {"recipe": r["recipe"], "guest": r["guest"], "table": r["table_no"],
-                                 "status": r["status"], "prepared": json.loads(r["prepared_json"])}
+                                 "status": r["status"], "prepared": json.loads(r["prepared_json"]),
+                                 "sauce": r["sauce"]}
                        for r in q("SELECT * FROM orders ORDER BY id")},
             "ingredients": {r["id"]: r["stock"] for r in q("SELECT * FROM ingredients ORDER BY id")},
             "batches": {r["id"]: {"ingredient": r["ingredient"], "units": r["units"], "status": r["status"]}
@@ -180,6 +190,7 @@ class Kitchen:
         if tool not in MUTATIONS + READS:
             raise ValueError(f"unknown kitchen tool: {tool}")
         kind = "mutation" if tool in MUTATIONS else "read"
+        args = {k: ingredient_id(v) if k in ("ingredient_id", "sauce") else v for k, v in args.items()}
         effects: list[dict] = []
         with self._transaction():
             try:
@@ -199,11 +210,9 @@ class Kitchen:
 
     def _get_order(self, order_id: str, *, effects) -> dict:
         row, recipe = self._order(order_id)
-        done = json.loads(row["prepared_json"])
-        missing = [i for i in recipe["base"] if i not in done]
-        choose = [] if any(i in recipe["sauces"] for i in done) else recipe["sauces"]
         return {"order_id": order_id, "guest": row["guest"], "dish": recipe["name"], "status": row["status"],
-                "prepared": done, "still_to_prepare": missing, "choose_one_sauce": choose}
+                **_progress(recipe, json.loads(row["prepared_json"])), "sauce_options": recipe["sauces"],
+                "sauce": row["sauce"]}
 
     def _get_inventory(self, *, effects) -> dict:
         state = self.state()
@@ -211,40 +220,40 @@ class Kitchen:
 
     def _prepare_ingredient(self, order_id: str, ingredient_id: str, *, effects) -> dict:
         row, recipe = self._order(order_id)
-        stock = self.db.execute("SELECT stock FROM ingredients WHERE id = ?", (ingredient_id,)).fetchone()
-        if stock is None:
+        if self._stock(ingredient_id) is None:
             raise UnknownIngredient(ingredient_id)
-        if ingredient_id not in recipe["base"] + recipe["sauces"]:
-            raise IngredientNotInRecipe(f"{ingredient_id} is not part of {row['recipe']}")
+        if ingredient_id not in recipe["base"]:
+            raise IngredientNotInRecipe(f"{ingredient_id} is not prepared for {row['recipe']}")
         if row["status"] == SERVED:
             raise OrderAlreadyServed(order_id)
         if row["status"] == COOKED:
             raise OrderAlreadyCooked(order_id)
         done = json.loads(row["prepared_json"])
-        chosen = [i for i in done if i in recipe["sauces"]]
-        if ingredient_id in recipe["sauces"] and chosen and ingredient_id not in chosen:
-            raise SauceAlreadyChosen(f"{order_id} already has {chosen[0]}")
-        if stock["stock"] < 1:
-            raise OutOfStock(ingredient_id)
+        self._take(ingredient_id, effects)
         done.append(ingredient_id)
-        complete = all(i in done for i in recipe["base"]) and any(i in recipe["sauces"] for i in done)
-        status = PREPARED if complete else PREPARING
-        self.db.execute("UPDATE ingredients SET stock = stock - 1 WHERE id = ?", (ingredient_id,))
+        progress = _progress(recipe, done)
+        status = PREPARING if progress["still_to_prepare"] else PREPARED
         self.db.execute("UPDATE orders SET prepared_json = ?, status = ? WHERE id = ?", (_dumps(done), status, order_id))
-        effects += [{"stock": ingredient_id, "delta": -1}, {"prepared": order_id, "ingredient": ingredient_id}]
+        effects.append({"prepared": order_id, "ingredient": ingredient_id})
         if status != row["status"]:
             effects.append({"order": order_id, "from": row["status"], "to": status})
-        return {"order_id": order_id, "prepared": done, "status": status}
+        return {"order_id": order_id, "status": status, **progress}
 
-    def _cook_dish(self, order_id: str, *, effects) -> dict:
-        row, _ = self._order(order_id)
+    def _cook_dish(self, order_id: str, sauce: str, *, effects) -> dict:
+        row, recipe = self._order(order_id)
         if row["status"] == COOKED:
             raise OrderAlreadyCooked(order_id)
         if row["status"] == SERVED:
             raise OrderAlreadyServed(order_id)
-        if row["status"] != PREPARED:
-            raise OrderNotPrepared(f"{order_id} is {row['status']}")
-        return self._advance(row, COOKED, effects)
+        progress = _progress(recipe, json.loads(row["prepared_json"]))
+        if progress["still_to_prepare"]:
+            raise IngredientsMissing(", ".join(progress["still_to_prepare"]))
+        if sauce not in recipe["sauces"]:
+            raise SauceNotInRecipe(f"{sauce} is not one of {', '.join(recipe['sauces'])}")
+        self._take(sauce, effects)
+        self.db.execute("UPDATE orders SET sauce = ? WHERE id = ?", (sauce, order_id))
+        effects.append({"sauce": sauce, "of": order_id})
+        return {**self._advance(row, COOKED, effects), "sauce": sauce}
 
     def _serve_order(self, order_id: str, *, effects) -> dict:
         row, _ = self._order(order_id)
@@ -280,6 +289,16 @@ class Kitchen:
             self.db.execute("ROLLBACK")
             raise
         self.db.execute("COMMIT")
+
+    def _stock(self, ingredient_id: str) -> int | None:
+        row = self.db.execute("SELECT stock FROM ingredients WHERE id = ?", (ingredient_id,)).fetchone()
+        return None if row is None else row["stock"]
+
+    def _take(self, ingredient_id: str, effects: list[dict]) -> None:
+        if self._stock(ingredient_id) < 1:
+            raise OutOfStock(ingredient_id)
+        self.db.execute("UPDATE ingredients SET stock = stock - 1 WHERE id = ?", (ingredient_id,))
+        effects.append({"stock": ingredient_id, "delta": -1})
 
     def _order(self, order_id: str) -> tuple[sqlite3.Row, dict]:
         row = self.db.execute("SELECT * FROM orders WHERE id = ?", (order_id,)).fetchone()
@@ -323,7 +342,7 @@ def replay(fixture: dict, operations: list[dict]) -> dict:
     """
     state = {
         "orders": {o["id"]: {"recipe": o["recipe"], "guest": o["guest"], "table": o["table"], "status": RECEIVED,
-                             "prepared": []} for o in sorted(fixture["orders"], key=lambda o: o["id"])},
+                             "prepared": [], "sauce": None} for o in sorted(fixture["orders"], key=lambda o: o["id"])},
         "ingredients": {k: v["stock"] for k, v in sorted(fixture["ingredients"].items())},
         "batches": {k: {"ingredient": v["ingredient"], "units": v["units"], "status": "stored"}
                     for k, v in sorted(fixture["batches"].items())},
@@ -336,6 +355,8 @@ def replay(fixture: dict, operations: list[dict]) -> dict:
                 state["ingredients"][effect["stock"]] += effect["delta"]
             elif "prepared" in effect:
                 state["orders"][effect["prepared"]]["prepared"].append(effect["ingredient"])
+            elif "sauce" in effect:
+                state["orders"][effect["of"]]["sauce"] = effect["sauce"]
             elif "order" in effect:
                 state["orders"][effect["order"]]["status"] = effect["to"]
             elif "batch" in effect:

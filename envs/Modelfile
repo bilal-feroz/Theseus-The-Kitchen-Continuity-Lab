@@ -1,4 +1,7 @@
+# The sampling settings live here because OpenMinion does not forward them to Ollama (docs/findings.md, T-04).
+# num_predict stops a reply that has started to repeat itself.
 FROM qwen2.5:3b
 PARAMETER temperature 0
 PARAMETER seed 7
 PARAMETER num_ctx 8192
+PARAMETER num_predict 1024

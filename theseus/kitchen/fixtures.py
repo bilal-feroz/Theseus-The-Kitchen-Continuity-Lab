@@ -17,7 +17,7 @@ INGREDIENTS: dict[str, dict] = {
     "herb_oil": {"name": "Herb oil", "stock": 8, "allergens": []},
 }
 
-# Every recipe needs its `base` ingredients plus exactly one of `sauces`.
+# Every recipe needs its `base` ingredients prepared, and one of `sauces` when it is cooked.
 # The default sauce is listed first: an agent that has lost its context and
 # falls back to the default makes a visibly different dish.
 RECIPES: dict[str, dict] = {

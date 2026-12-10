@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THESEUS: can the agent survive the upgrade?</title>
+<meta name="description" content="Behavioural compatibility tests for persistent OpenMinion agents, shown as two kitchens.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='15' height='32' fill='%234f8a84'/%3E%3Crect x='17' width='15' height='32' fill='%23c4714f'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Theseus <span>Kitchen continuity lab</span></h1>
+  <form id="setup">
+    <label>Experiment <select id="scenario" name="scenario"></select></label>
+    <label>Original <select id="original" name="original"></select></label>
+    <label>Upgrade to <select id="candidate" name="candidate"></select></label>
+    <label>Model <select id="provider" name="provider"></select></label>
+    <button id="go" class="primary">Run experiment</button>
+  </form>
+  <div class="after">
+    <button id="reset" type="button" class="quiet" disabled>Reset</button>
+    <a id="export" class="quiet" download aria-disabled="true">Export evidence</a>
+  </div>
+</header>
+
+<p id="problem" role="alert" hidden><strong></strong> <span></span> <button type="button" class="quiet">Dismiss</button></p>
+
+<main>
+  <section id="stage" aria-label="The two kitchens">
+    <canvas aria-label="Two miniature kitchens side by side. The ticket rail below lists every operation as text."></canvas>
+    <div class="arm" data-arm="control"></div>
+    <div class="arm" data-arm="candidate"></div>
+    <p id="banner" role="status" hidden></p>
+    <div class="callout" data-arm="control" hidden></div>
+    <div class="callout" data-arm="candidate" hidden></div>
+    <p id="tags"></p>
+    <div id="approval" role="alertdialog" aria-label="Approval" hidden></div>
+  </section>
+  <aside id="panel" aria-label="Details"></aside>
+</main>
+
+<footer>
+  <div id="playback" hidden>
+    <button id="pause" type="button" class="quiet">Pause</button>
+    <input id="position" type="range" min="0" value="0" step="1" aria-label="Position in the recorded events">
+    <output id="count"></output>
+    <fieldset id="speed">
+      <legend class="sr">Animation speed. It does not change the experiment.</legend>
+      <label><input type="radio" name="speed" value="1" checked><span>1×</span></label>
+      <label><input type="radio" name="speed" value="2"><span>2×</span></label>
+      <label><input type="radio" name="speed" value="5"><span>5×</span></label>
+    </fieldset>
+  </div>
+  <ol id="rail" aria-label="Operations of both runtimes, aligned by message" tabindex="0"></ol>
+</footer>
+
+<script src="vendor/factory/three.bundle.js"></script>
+<script src="vendor/factory/look.js"></script>
+<script src="vendor/factory/kit.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

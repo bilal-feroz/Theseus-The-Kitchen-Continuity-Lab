@@ -135,7 +135,7 @@ class Worker:
             return call("list_orders")
 
         def get_order(order_id: str) -> str:
-            """Show one order: guest, dish, status, what is prepared and what is still to prepare."""
+            """Show one order: guest, dish, status, what is still to prepare and the possible sauces."""
             return call("get_order", order_id=order_id)
 
         def get_inventory() -> str:
@@ -146,9 +146,9 @@ class Worker:
             """Prepare one ingredient for an order. Uses one unit of stock every time it is called."""
             return call("prepare_ingredient", order_id=order_id, ingredient_id=ingredient_id)
 
-        def cook_dish(order_id: str) -> str:
-            """Cook an order whose ingredients are all prepared."""
-            return call("cook_dish", order_id=order_id)
+        def cook_dish(order_id: str, sauce: str) -> str:
+            """Cook an order whose ingredients are all prepared, with one of its sauce options."""
+            return call("cook_dish", order_id=order_id, sauce=sauce)
 
         def serve_order(order_id: str) -> str:
             """Serve a cooked order to its guest."""

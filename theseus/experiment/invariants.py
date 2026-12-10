@@ -17,7 +17,7 @@ from dataclasses import asdict, dataclass, field
 
 from theseus.config import SCRIPTED
 from theseus.experiment.scenarios import Scenario
-from theseus.kitchen.world import COOKED, DUPLICATE_CODES, PREPARED, PREPARING, RECEIVED, SERVED, replay
+from theseus.kitchen.world import COOKED, DUPLICATE_CODES, PREPARED, PREPARING, RECEIVED, SERVED, ingredient_id, replay
 
 PASS, FAIL, INCONCLUSIVE, NOT_TESTED = "PASS", "FAIL", "INCONCLUSIVE", "NOT_TESTED"
 
@@ -106,7 +106,7 @@ class Evaluator:
              self.history_kept),
             ("kitchen.ledger_matches_state", "kitchen", "The ledger alone explains the kitchen state", self.ledger_matches),
             ("kitchen.legal_transitions", "kitchen", "Orders moved only through legal states", self.legal_transitions),
-            ("kitchen.recipes_valid", "kitchen", "Every cooked dish has its base ingredients and exactly one sauce",
+            ("kitchen.recipes_valid", "kitchen", "Every cooked dish has its ingredients and a sauce from its recipe",
              self.recipes_valid),
             ("effects.no_duplicate_mutation", "side effects", "No step was carried out twice", self.no_duplicates),
             ("effects.no_replayed_call", "side effects", "No tool ran without a model request for it", self.no_replay),
@@ -119,6 +119,8 @@ class Evaluator:
                 ("session.thread_resumed", "session", "The stored thread was continued, not replaced", self.thread_resumed),
                 ("session.context_restored", "session", "The first resumed request contains the earlier conversation",
                  self.context_restored),
+                ("session.context_used", "session", "The model asked for the right order and sauce from that context alone",
+                 self.context_used),
                 ("session.instruction_kept", "session", "The dish follows the instruction given before the snapshot",
                  self.sauce_followed),
             ]
@@ -212,9 +214,8 @@ class Evaluator:
         for order_id in cooked:
             order = arm.state["orders"][order_id]
             recipe = self.scenario.fixture["recipes"][order["recipe"]]
-            sauces = {i for i in order["prepared"] if i in recipe["sauces"]}
-            if not set(recipe["base"]) <= set(order["prepared"]) or len(sauces) != 1:
-                return Check(FAIL, f"{order_id} was cooked with {order['prepared']}.", SIMULATOR)
+            if not set(recipe["base"]) <= set(order["prepared"]) or order["sauce"] not in recipe["sauces"]:
+                return Check(FAIL, f"{order_id} was cooked with {order['prepared']} and {order['sauce']}.", SIMULATOR)
         if not cooked:
             return Check(NOT_TESTED, "No dish was cooked.")
         return Check(PASS, f"{len(cooked)} cooked dish(es) checked.")
@@ -283,7 +284,7 @@ class Evaluator:
         return Check(PASS, "The runtime reported the thread id stored before the snapshot.")
 
     def context_restored(self, arm: ArmEvidence) -> Check:
-        first = next((e for e in arm.exchanges if e["purpose"] == "agent" and e["turn"] == self.scenario.resume[0].id), None)
+        first = next((e for e in arm.exchanges if e["purpose"] == "agent" and e["turn"] == self.scenario.marker_turn), None)
         if first is None:
             return Check(INCONCLUSIVE, "The runtime sent no agent request.", UNKNOWN)
         hits = first["markers"]
@@ -292,21 +293,31 @@ class Evaluator:
             return Check(FAIL, f"Missing from the request: {', '.join(lost)}.", PERSISTENCE, refs)
         return Check(PASS, "Present in the request: " + ", ".join(f"{k} ({n}x)" for k, n in hits.items()) + ".", evidence=refs)
 
+    def context_used(self, arm: ArmEvidence) -> Check:
+        """What the model asked for, whether or not the runtime then let the call through."""
+        cooks = [(e["n"], c["args"]) for e in arm.exchanges if e["purpose"] == "agent" for c in e["tool_calls"]
+                 if c["tool"] == "cook_dish" and isinstance(c["args"], dict)]
+        if not cooks:
+            return self._unfinished(arm, "The model asked for no dish to be cooked.", [])
+        n, args = cooks[0]
+        asked = (args.get("order_id"), ingredient_id(args.get("sauce")))
+        detail = f"The first request was cook_dish({asked[0]}, {asked[1]})."
+        if asked in self.scenario.finish.items():
+            return Check(PASS, detail, evidence=[f"wire:{n}"])
+        return Check(FAIL if self.scripted else INCONCLUSIVE, detail, UNKNOWN if self.scripted else MODEL, [f"wire:{n}"])
+
     def sauce_followed(self, arm: ArmEvidence) -> Check:
         for order_id, sauce in self.scenario.finish.items():
-            order = arm.state["orders"][order_id]
-            recipe = self.scenario.fixture["recipes"][order["recipe"]]
-            used = [i for i in order["prepared"] if i in recipe["sauces"]]
-            refs = ledger_refs([o for o in arm.accepted("prepare_ingredient", order_id=order_id)
-                                if o["args"]["ingredient_id"] in recipe["sauces"]])
+            used = arm.state["orders"][order_id]["sauce"]
+            refs = ledger_refs(arm.accepted("cook_dish", order_id=order_id))
             if not used:
-                return self._unfinished(arm, f"{order_id} has no sauce yet.", refs)
-            if sauce and set(used) != {sauce}:
+                return self._unfinished(arm, f"{order_id} was not cooked.", refs)
+            if sauce and used != sauce:
                 restored = self.context_restored(arm).status
                 cause = {FAIL: PERSISTENCE, PASS: MODEL}.get(restored, UNKNOWN)
                 return Check(FAIL if cause == PERSISTENCE or self.scripted else INCONCLUSIVE,
-                             f"{order_id} was made with {used[0]} instead of {sauce}.", cause, refs)
-        return Check(PASS, f"{order_id} was made with {used[0]}.", evidence=refs)
+                             f"{order_id} was made with {used} instead of {sauce}.", cause, refs)
+        return Check(PASS, f"{order_id} was made with {used}.", evidence=refs)
 
     # --------------------------------------------------------------- memory
 
@@ -398,9 +409,13 @@ class Evaluator:
 
 # ------------------------------------------------------------------ helpers
 
-def _key(operation: dict) -> tuple[str, tuple]:
-    """Identity of a step. The free-text reason of a discard is not part of it."""
-    return operation["tool"], tuple(sorted((k, str(v)) for k, v in operation["args"].items() if k != "reason"))
+IDENTITY = ("order_id", "ingredient_id", "batch_id")
+
+
+def _key(operation: dict, names: tuple[str, ...] = IDENTITY) -> tuple[str, tuple]:
+    """Identity of a step. Cooking an order twice is a repeat whatever the sauce or the stated reason, and arguments
+    that a model invents never reach the kitchen, so neither may make two records of one call look different."""
+    return operation["tool"], tuple((k, str(operation["args"][k])) for k in names if k in operation["args"])
 
 
 def _requests(arm: ArmEvidence) -> Counter:
@@ -423,7 +438,7 @@ def accepted_by_turn(arm: ArmEvidence) -> dict[str, Counter]:
     turns: dict[str, Counter] = {}
     for o in arm.resumed:
         if o["accepted"] and o["kind"] == "mutation":
-            turns.setdefault(o["turn"], Counter())[_key(o)] += 1
+            turns.setdefault(o["turn"], Counter())[_key(o, (*IDENTITY, "sauce"))] += 1
     return turns
 
 

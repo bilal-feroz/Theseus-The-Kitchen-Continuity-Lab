@@ -45,6 +45,12 @@ def installed_version(version: str) -> str | None:
     return _ask(version, "from importlib.metadata import version; print(version('openminion'))")
 
 
+def installed() -> list[str]:
+    """Versions with an environment on this machine. `require` checks what is inside before a run."""
+    names = (p.name.removeprefix("openminion-") for p in ENVS.glob("openminion-*"))
+    return sorted((n for n in names if python(n).exists()), key=lambda v: [int(x) for x in v.split(".")[:3] if x.isdigit()])
+
+
 def require(version: str) -> None:
     found = installed_version(version)
     if found is None:
