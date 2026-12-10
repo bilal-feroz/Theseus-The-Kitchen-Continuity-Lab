@@ -1,6 +1,6 @@
 # Hackathon #5 submission
 
-Text for the pull request, and where each item of the checklist is.
+Submitted as [cortensor/community-projects#162](https://github.com/cortensor/community-projects/pull/162). This page shows where each item of the checklist is.
 
 ## THESEUS: The Kitchen
 
