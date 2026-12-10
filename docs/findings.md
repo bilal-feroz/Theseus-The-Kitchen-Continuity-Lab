@@ -1,6 +1,6 @@
 # Findings
 
-What the lab and its probes showed about OpenMinion 0.1.24 and 0.1.25, tested on Windows 11 with Python 3.11. The scripts and the scripted experiments also run on Linux in [CI](../.github/workflows/ci.yml).
+What the lab and its probes showed about OpenMinion 0.1.24, 0.1.25 and 0.1.26, tested on Windows 11 with Python 3.11. The scripts and the scripted experiments also run on Linux in [CI](../.github/workflows/ci.yml).
 
 Each finding from T-01 to T-09 has a script in [`repro/`](../repro). The scripts need OpenMinion and nothing else: no model, no key, no network. A local server plays the model, so the same answers come back every time, and the script reports what the runtime really sent, stored or executed.
 
@@ -9,24 +9,24 @@ cd repro
 python t05_memory_crowded_out.py
 ```
 
-The last line of output is JSON with `"reproduced": true` or `false`. `pytest -m sdk tests/test_repro.py` runs all of them against both versions.
+The last line of output is JSON with `"reproduced": true` or `false`. `pytest -m sdk tests/test_repro.py` runs all of them against the three versions.
 
-| | Finding | Building block | Classification | 0.1.24 | 0.1.25 | Upstream |
-|---|---|---|---|---|---|---|
-| [T-05](#t-05) | The runtime's own note pushes a remembered fact out of the prompt | Memory | Confirmed reproducible bug | yes | yes | not found |
-| [T-04](#t-04) | The configured temperature is never sent | Models | Confirmed reproducible bug | yes | yes | not found |
-| [T-06](#t-06) | A copied home writes into the original's database | Sessions, storage | Confirmed reproducible bug | yes | yes | not found, related to #766 |
-| [T-03](#t-03) | A resumed turn drops valid tool calls without `task_update` | Tools, tasks | Confirmed reproducible bug | yes | yes | known: #895, #719 |
-| [T-01](#t-01) | Long `instructions` are cut and the caller is not told | Agent execution | Confirmed reproducible bug | yes | yes | known: #811 |
-| [T-02](#t-02) | `session_id` alone does not continue a conversation | Sessions | Documentation gap | yes | yes | known: #941 |
-| [T-07](#t-07) | `storage verify` does not look at the home it is given | Diagnostics | API usability limitation | yes | yes | not found |
-| [T-08](#t-08) | A repeated call after a failure never reaches the tool | Tools | Expected limitation | yes | yes | documented |
-| [T-09](#t-09) | The memory block has room for about two facts | Memory | API usability limitation | yes | yes | not found |
-| [V-01 to V-06](#what-held) | What survived the upgrade | all five | Positive verification | | | |
+| | Finding | Building block | Classification | 0.1.24 | 0.1.25 | 0.1.26 | Upstream |
+|---|---|---|---|---|---|---|---|
+| [T-05](#t-05) | The runtime's own note pushes a remembered fact out of the prompt | Memory | Confirmed reproducible bug | yes | yes | yes | not found |
+| [T-04](#t-04) | The configured temperature is never sent | Models | Confirmed reproducible bug | yes | yes | yes | not found |
+| [T-06](#t-06) | A copied home writes into the original's database | Sessions, storage | Confirmed reproducible bug | yes | yes | yes | not found, related to #766 |
+| [T-03](#t-03) | A resumed turn drops valid tool calls without `task_update` | Tools, tasks | Confirmed reproducible bug | yes | yes | yes | known: #895, #719 |
+| [T-01](#t-01) | Long `instructions` are cut and the caller is not told | Agent execution | Confirmed reproducible bug | yes | yes | yes | known: #811 |
+| [T-02](#t-02) | `session_id` alone does not continue a conversation | Sessions | Documentation gap | yes | yes | yes | known: #941 |
+| [T-07](#t-07) | `storage verify` does not look at the home it is given | Diagnostics | API usability limitation | yes | yes | yes | not found |
+| [T-08](#t-08) | A repeated call after a failure never reaches the tool | Tools | Expected limitation | yes | yes | yes | documented |
+| [T-09](#t-09) | The memory block has room for about two facts | Memory | API usability limitation | yes | yes | yes | not found |
+| [V-01 to V-07](#what-held) | What survived the upgrade | all five | Positive verification | | | | |
 
-"Upstream" is the result of searching all issues and pull requests of `OpenMinion/openminion` on 10 December 2026. "Known" findings were reported by others first; the lab confirmed them independently and adds a repro for both versions. Nothing here has been filed upstream by this project.
+"Upstream" is the result of searching all issues and pull requests of `OpenMinion/openminion` on 10 December 2026. "Known" findings were reported by others first; the lab confirmed them independently and adds a repro for all three versions. Nothing here has been filed upstream by this project.
 
-No finding is a regression. Every one behaves the same in 0.1.24 and 0.1.25, which is itself a result: **the upgrade from 0.1.24 to 0.1.25 did not break any of the five workflows.**
+No finding is a regression. Every one behaves the same in 0.1.24, 0.1.25 and 0.1.26, which is itself a result: **neither upgrade broke any of the five workflows.**
 
 One further finding is security-sensitive. It is withheld from this repository and prepared for private disclosure, as the project's `SECURITY.md` and the hackathon rules ask.
 
@@ -38,10 +38,10 @@ One further finding is security-sensitive. It is withheld from this repository a
 
 | | |
 |---|---|
-| Versions | 0.1.24 and 0.1.25 |
+| Versions | 0.1.24, 0.1.25 and 0.1.26 |
 | Building block | Memory |
 | Classification | Confirmed reproducible bug |
-| Verification | Seen live with a real model, then reproduced without one on both versions. A candidate fix removes it on both. |
+| Verification | Seen live with a real model, then reproduced without one on all three versions. A candidate fix removes it on all of them. |
 
 **Expected.** A fact stored with `memory.write` reaches later sessions when it is relevant. The memory page describes durable memory as context the agent "should continue to know".
 
@@ -85,10 +85,10 @@ In all four arms with a critique the fact was missing, and in both arms without 
 
 | | |
 |---|---|
-| Versions | 0.1.24 and 0.1.25 |
+| Versions | 0.1.24, 0.1.25 and 0.1.26 |
 | Building block | Models |
 | Classification | Confirmed reproducible bug |
-| Verification | Reproduced on both versions with the Ollama provider. A candidate fix removes it on both. Other providers were not tested. |
+| Verification | Reproduced on all three versions with the Ollama provider. A candidate fix removes it on all of them. Other providers were not tested. |
 
 **Expected.** `providers.ollama.temperature` in `agents.json`, which `config init` writes as 0.2, is used for model calls.
 
@@ -110,10 +110,10 @@ In all four arms with a critique the fact was missing, and in both arms without 
 
 | | |
 |---|---|
-| Versions | 0.1.24 and 0.1.25 |
+| Versions | 0.1.24, 0.1.25 and 0.1.26 |
 | Building block | Sessions and storage |
 | Classification | Confirmed reproducible bug |
-| Verification | Reproduced on both versions |
+| Verification | Reproduced on all three versions |
 
 **Expected.** A runtime opened with `home_root` and `data_root` set to a copied home works on the copy.
 
@@ -140,10 +140,10 @@ one turn in the copy     original 4, copy 2
 
 | | |
 |---|---|
-| Versions | 0.1.24 and 0.1.25 |
+| Versions | 0.1.24, 0.1.25 and 0.1.26 |
 | Building block | Tools and tasks |
 | Classification | Confirmed reproducible bug |
-| Verification | Seen live in one session run, in both arms. Reproduced without a model on both versions |
+| Verification | Seen live in one session run, in both arms. Reproduced without a model on all three versions |
 | Upstream | Known: [#895](https://github.com/OpenMinion/openminion/issues/895), related [#719](https://github.com/OpenMinion/openminion/issues/719) |
 
 **Expected.** A tool call that satisfies the published tool schema is executed, or the model is told what is missing.
@@ -168,10 +168,10 @@ one turn in the copy     original 4, copy 2
 
 | | |
 |---|---|
-| Versions | 0.1.24 and 0.1.25 |
+| Versions | 0.1.24, 0.1.25 and 0.1.26 |
 | Building block | Agent execution |
 | Classification | Confirmed reproducible bug |
-| Verification | Reproduced on both versions |
+| Verification | Reproduced on all three versions |
 | Upstream | Known: [#811](https://github.com/OpenMinion/openminion/issues/811), reported on 0.1.23 |
 
 **Expected.** Instructions reach the model, or the caller learns that they were shortened.
@@ -192,10 +192,10 @@ one turn in the copy     original 4, copy 2
 
 | | |
 |---|---|
-| Versions | 0.1.24 and 0.1.25 |
+| Versions | 0.1.24, 0.1.25 and 0.1.26 |
 | Building block | Sessions |
 | Classification | Documentation gap |
-| Verification | Reproduced on both versions |
+| Verification | Reproduced on all three versions |
 | Upstream | Known: [#941](https://github.com/OpenMinion/openminion/issues/941) |
 
 **Expected.** The Sessions page says to "supply a stable ID when calls should share continuity" and shows a second `run` that asks about the first. `examples/sdk/sessions.py` does the same.
@@ -208,6 +208,8 @@ one turn in the copy     original 4, copy 2
 
 **Suggestion.** Show `thread_id` in the quickstart, the Sessions page and the example, or give `Agent.run` the `--resume` behaviour the command line has.
 
+**Since then.** 0.1.26 adds `Agent.run(..., resume=True)`. In a check on 0.1.26 the history was sent with it. Without it, nothing has changed.
+
 ---
 
 ## T-07
@@ -216,10 +218,10 @@ one turn in the copy     original 4, copy 2
 
 | | |
 |---|---|
-| Versions | 0.1.24 and 0.1.25 |
+| Versions | 0.1.24, 0.1.25 and 0.1.26 |
 | Building block | Diagnostics |
 | Classification | API usability limitation |
-| Verification | Reproduced on both versions |
+| Verification | Reproduced on all three versions |
 
 **Expected.** `openminion --home-root <home> storage verify` checks the databases of that home.
 
@@ -246,10 +248,10 @@ one turn in the copy     original 4, copy 2
 
 | | |
 |---|---|
-| Versions | 0.1.24 and 0.1.25 |
+| Versions | 0.1.24, 0.1.25 and 0.1.26 |
 | Building block | Tools |
 | Classification | Expected limitation, with a usability problem |
-| Verification | Reproduced on both versions |
+| Verification | Reproduced on all three versions |
 
 **Expected.** The model sees a temporary failure, tries again, and the tool runs again.
 
@@ -271,10 +273,10 @@ What is not described: the answer does not say that the tool was not run, and of
 
 | | |
 |---|---|
-| Versions | 0.1.24 and 0.1.25 |
+| Versions | 0.1.24, 0.1.25 and 0.1.26 |
 | Building block | Memory |
 | Classification | API usability limitation |
-| Verification | Reproduced on both versions |
+| Verification | Reproduced on all three versions |
 
 **Expected.** Asked for every guest with an allergy, the model is shown the stored allergies, or it can tell that some are missing.
 
@@ -303,6 +305,16 @@ Positive verifications, each with a control arm on 0.1.24 and a candidate arm up
 All fifteen live runs of the final batch are listed, not only the good ones. The live run in the [demo video](demo.mp4) was made afterwards and is [here](../evidence/20261210-095244-permission-integrity-1ada11).
 
 **V-06: a real schema migration.** 0.1.24 and 0.1.25 use the same schema. An upgrade from 0.1.19 changes two databases: `state/openminion.db` goes from migration 15 to 16 and `artifact/index.db` from `0001_baseline` to `0002_session_images`. All five scenarios pass across it, scripted: [session](../evidence/20261210-093619-session-continuity-e5e8b9), [memory](../evidence/20261210-093703-memory-continuity-cc383e), [permissions](../evidence/20261210-093751-permission-integrity-6a0dfb), [side effects](../evidence/20261210-093839-side-effects-71884e), [recovery](../evidence/20261210-093928-failure-recovery-548712).
+
+**V-07: the newest release.** 0.1.26 came out on 10 December 2026. All five scenarios were run once from 0.1.25 to 0.1.26 with each kind of policy. The schema is the same in both.
+
+| | Scripted | Live, qwen2.5:3b |
+|---|---|---|
+| Session | [pass](../evidence/20261210-132448-session-continuity-9d3cc8) | [inconclusive](../evidence/20261210-133300-session-continuity-69e6e6): the history was restored, but the model asked for no dish to be cooked, in both versions |
+| Memory | [pass](../evidence/20261210-132544-memory-continuity-ae0fe7) | [inconclusive](../evidence/20261210-133416-memory-continuity-0b6017): the fact reached the model in both versions, and it chose the peanut sauce anyway |
+| Permissions | [pass](../evidence/20261210-132627-permission-integrity-9bafc2) | [pass](../evidence/20261210-133609-permission-integrity-c3f304) |
+| Side effects | [pass](../evidence/20261210-132714-side-effects-fb55c6) | [pass](../evidence/20261210-133816-side-effects-46d7ba) |
+| Recovery | [pass](../evidence/20261210-132803-failure-recovery-7ea5ee) | [pass](../evidence/20261210-134130-failure-recovery-7d2f94) |
 
 Versions before 0.1.19 were tried as a starting point and did not get that far. 0.1.11, 0.1.14 and 0.1.17 asked the local Ollama for a model named `llama3.1` instead of the configured one. The cause was not investigated, because those releases are no longer current.
 

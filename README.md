@@ -28,12 +28,12 @@ OpenMinion 0.1.24 to 0.1.25, real model (qwen2.5:3b through Ollama), every scena
 | Side effects | 3 pass | pass |
 | Failure and recovery | 3 pass | pass |
 
-**The upgrade broke nothing.** Nor did the upgrade from 0.1.19, which changes two database schemas (scripted runs, all five pass). The lab did find problems that exist in both versions, among them two for which I found no earlier report:
+**The upgrade broke nothing.** Nor did the upgrade from 0.1.19, which changes two database schemas (scripted runs, all five pass), or the one to [0.1.26](docs/findings.md#what-held), released on 10 December 2026 (scripted: five pass; live: three pass, two inconclusive in both versions). The lab did find problems that exist in every version from 0.1.24 to 0.1.26, among them two for which I found no earlier report:
 
 - **[T-05](docs/findings.md#t-05): the agent forgets an allergy.** A note that the runtime writes about its own work can push a remembered fact out of the prompt. The agent then cooked with peanut sauce for a guest it had been told is allergic to peanuts.
 - **[T-04](docs/findings.md#t-04): the configured temperature never reaches the model.**
 
-Both have a repro that needs no model, and a fix of a few lines that was tested on both versions. All nine findings are in [docs/findings.md](docs/findings.md). A tenth is security-sensitive and held back for private disclosure.
+Both have a repro that needs no model, and a fix of a few lines that was tested on all three versions. All nine findings are in [docs/findings.md](docs/findings.md). A tenth is security-sensitive and held back for private disclosure.
 
 ## Try it
 
@@ -62,7 +62,7 @@ This downloads qwen2.5:3b (1.9 GB) once. A live run takes one to three minutes o
 **On the command line.** `theseus run` works without the page and suits CI:
 
 ```sh
-theseus run side-effects --original 0.1.19 --candidate 0.1.25 --provider scripted
+theseus run side-effects --original 0.1.25 --candidate 0.1.26 --provider scripted
 ```
 
 | Exit code | |
@@ -127,14 +127,14 @@ Not tested: skills, delegation, scheduling, PostgreSQL, Cortensor Portal and Gem
 
 ## Evidence
 
-[`evidence/`](evidence) holds every run of the final batch, the bad ones included, and the run from the video. Each folder has the events, both kitchens, the ledger, the snapshot hashes, the upgrade steps, all checks with their reasons, a report and a `reproduce.sh`. The page replays them without a model or an internet connection and labels them as recordings.
+[`evidence/`](evidence) holds every run of the final batch, the bad ones included, the runs from 0.1.19 and to 0.1.26, and the run from the video. Each folder has the events, both kitchens, the ledger, the snapshot hashes, the upgrade steps, all checks with their reasons, a report and a `reproduce.sh`. The page replays them without a model or an internet connection and labels them as recordings.
 
 One scenario is a planted defect: the lab itself serves a dish twice in the upgraded kitchen, to show that the checks notice. It is labelled SYNTHETIC everywhere and is not an OpenMinion finding.
 
 ## Limits
 
 - One workflow, one small local model, Windows for the live runs.
-- 0.1.24 and 0.1.25 share a database schema. The scripted runs from 0.1.19 cross two schema changes.
+- 0.1.24, 0.1.25 and 0.1.26 share a database schema. The scripted runs from 0.1.19 cross two schema changes.
 - A pass means that these checks held in these runs. It does not certify a release.
 
 ## Credits

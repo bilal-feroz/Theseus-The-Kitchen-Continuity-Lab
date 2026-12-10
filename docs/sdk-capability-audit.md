@@ -4,7 +4,7 @@ What OpenMinion offers for persistent agents, what this lab verified, and where 
 
 | | |
 |---|---|
-| Runtime | `openminion` 0.1.24 and 0.1.25 from PyPI, also 0.1.19 as a starting point |
+| Runtime | `openminion` 0.1.24, 0.1.25 and 0.1.26 from PyPI, also 0.1.19 as a starting point |
 | Python | 3.11.9 |
 | System | Windows 11 for everything. Linux for the tests, the repro scripts and scripted experiments, in CI. |
 | Dependencies | pinned per version in [`envs/`](../envs), recorded in every `manifest.json` |

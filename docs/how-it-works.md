@@ -98,5 +98,5 @@ The scene is built with the kit of the [Factory Skill](https://github.com/Airsup
 ## Limits
 
 - One workflow, one small local model, one operating system for the live runs.
-- 0.1.24 and 0.1.25 use the same database schema, so that pair tests the code and not the migration. The runs from 0.1.19 cover two schema changes, scripted only.
+- 0.1.24, 0.1.25 and 0.1.26 use the same database schema, so those upgrades test the code and not the migration. The runs from 0.1.19 cover two schema changes, scripted only.
 - A PASS says that these checks held in this run. It does not certify a release.

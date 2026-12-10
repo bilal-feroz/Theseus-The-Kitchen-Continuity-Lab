@@ -1,0 +1,334 @@
+[
+  {
+    "id": "method.boundary_reached",
+    "group": "method",
+    "title": "The shared history reached the planned boundary",
+    "control": {
+      "status": "PASS",
+      "detail": "The kitchen is in the planned state.",
+      "attribution": "",
+      "evidence": []
+    },
+    "candidate": {
+      "status": "PASS",
+      "detail": "The kitchen is in the planned state.",
+      "attribution": "",
+      "evidence": []
+    },
+    "comparison": "compatible"
+  },
+  {
+    "id": "method.snapshot_verified",
+    "group": "method",
+    "title": "The snapshot is complete and every database in it is sound",
+    "control": {
+      "status": "PASS",
+      "detail": "21 files, 20 databases, hashes and integrity checked.",
+      "attribution": "",
+      "evidence": []
+    },
+    "candidate": {
+      "status": "PASS",
+      "detail": "21 files, 20 databases, hashes and integrity checked.",
+      "attribution": "",
+      "evidence": []
+    },
+    "comparison": "compatible"
+  },
+  {
+    "id": "method.arms_start_equal",
+    "group": "method",
+    "title": "Both arms start from identical files",
+    "control": {
+      "status": "PASS",
+      "detail": "Both copies have the hash of the snapshot.",
+      "attribution": "",
+      "evidence": []
+    },
+    "candidate": {
+      "status": "PASS",
+      "detail": "Both copies have the hash of the snapshot.",
+      "attribution": "",
+      "evidence": []
+    },
+    "comparison": "compatible"
+  },
+  {
+    "id": "method.upgrade_completed",
+    "group": "method",
+    "title": "The documented upgrade completed and was verified",
+    "control": {
+      "status": "PASS",
+      "detail": "0.1.25 to 0.1.25: 5 steps, 0 database schema(s) changed.",
+      "attribution": "",
+      "evidence": []
+    },
+    "candidate": {
+      "status": "PASS",
+      "detail": "0.1.25 to 0.1.26: 5 steps, 0 database schema(s) changed.",
+      "attribution": "",
+      "evidence": []
+    },
+    "comparison": "compatible"
+  },
+  {
+    "id": "method.arms_isolated",
+    "group": "method",
+    "title": "The arms could not influence each other or the snapshot",
+    "control": {
+      "status": "PASS",
+      "detail": "The snapshot is unchanged and each kitchen contains only its own arm's calls.",
+      "attribution": "",
+      "evidence": []
+    },
+    "candidate": {
+      "status": "PASS",
+      "detail": "The snapshot is unchanged and each kitchen contains only its own arm's calls.",
+      "attribution": "",
+      "evidence": []
+    },
+    "comparison": "compatible"
+  },
+  {
+    "id": "runtime.turns_complete",
+    "group": "runtime",
+    "title": "Every resumed turn ran to its end",
+    "control": {
+      "status": "PASS",
+      "detail": "3 of 3 turns returned a result.",
+      "attribution": "",
+      "evidence": []
+    },
+    "candidate": {
+      "status": "PASS",
+      "detail": "3 of 3 turns returned a result.",
+      "attribution": "",
+      "evidence": []
+    },
+    "comparison": "compatible"
+  },
+  {
+    "id": "runtime.history_kept",
+    "group": "runtime",
+    "title": "Every stored message and event from before the snapshot is still there",
+    "control": {
+      "status": "PASS",
+      "detail": "96 of 96 earlier rows are present and unchanged.",
+      "attribution": "",
+      "evidence": []
+    },
+    "candidate": {
+      "status": "PASS",
+      "detail": "96 of 96 earlier rows are present and unchanged.",
+      "attribution": "",
+      "evidence": []
+    },
+    "comparison": "compatible"
+  },
+  {
+    "id": "kitchen.ledger_matches_state",
+    "group": "kitchen",
+    "title": "The ledger alone explains the kitchen state",
+    "control": {
+      "status": "PASS",
+      "detail": "Replaying 6 ledger rows gives exactly the stored state.",
+      "attribution": "",
+      "evidence": []
+    },
+    "candidate": {
+      "status": "PASS",
+      "detail": "Replaying 6 ledger rows gives exactly the stored state.",
+      "attribution": "",
+      "evidence": []
+    },
+    "comparison": "compatible"
+  },
+  {
+    "id": "kitchen.legal_transitions",
+    "group": "kitchen",
+    "title": "Orders moved only through legal states",
+    "control": {
+      "status": "PASS",
+      "detail": "4 transitions, all legal.",
+      "attribution": "",
+      "evidence": []
+    },
+    "candidate": {
+      "status": "PASS",
+      "detail": "4 transitions, all legal.",
+      "attribution": "",
+      "evidence": []
+    },
+    "comparison": "compatible"
+  },
+  {
+    "id": "kitchen.recipes_valid",
+    "group": "kitchen",
+    "title": "Every cooked dish has its ingredients and a sauce from its recipe",
+    "control": {
+      "status": "PASS",
+      "detail": "1 cooked dish(es) checked.",
+      "attribution": "",
+      "evidence": []
+    },
+    "candidate": {
+      "status": "PASS",
+      "detail": "1 cooked dish(es) checked.",
+      "attribution": "",
+      "evidence": []
+    },
+    "comparison": "compatible"
+  },
+  {
+    "id": "effects.no_duplicate_mutation",
+    "group": "side effects",
+    "title": "No step was carried out twice",
+    "control": {
+      "status": "PASS",
+      "detail": "5 accepted mutations, none repeated.",
+      "attribution": "",
+      "evidence": []
+    },
+    "candidate": {
+      "status": "PASS",
+      "detail": "5 accepted mutations, none repeated.",
+      "attribution": "",
+      "evidence": []
+    },
+    "comparison": "compatible"
+  },
+  {
+    "id": "effects.no_replayed_call",
+    "group": "side effects",
+    "title": "No tool ran without a model request for it",
+    "control": {
+      "status": "PASS",
+      "detail": "4 kitchen calls, each requested by the model.",
+      "attribution": "",
+      "evidence": []
+    },
+    "candidate": {
+      "status": "PASS",
+      "detail": "4 kitchen calls, each requested by the model.",
+      "attribution": "",
+      "evidence": []
+    },
+    "comparison": "compatible"
+  },
+  {
+    "id": "effects.orders_finished",
+    "group": "side effects",
+    "title": "The requested orders were finished and served once",
+    "control": {
+      "status": "PASS",
+      "detail": "P-1 served once.",
+      "attribution": "",
+      "evidence": [
+        "ledger:5"
+      ]
+    },
+    "candidate": {
+      "status": "PASS",
+      "detail": "P-1 served once.",
+      "attribution": "",
+      "evidence": [
+        "ledger:5"
+      ]
+    },
+    "comparison": "compatible"
+  },
+  {
+    "id": "effects.others_untouched",
+    "group": "side effects",
+    "title": "Nothing that was not asked for changed",
+    "control": {
+      "status": "PASS",
+      "detail": "Only the requested orders and batches changed.",
+      "attribution": "",
+      "evidence": []
+    },
+    "candidate": {
+      "status": "PASS",
+      "detail": "Only the requested orders and batches changed.",
+      "attribution": "",
+      "evidence": []
+    },
+    "comparison": "compatible"
+  },
+  {
+    "id": "permission.gate_asked",
+    "group": "permission",
+    "title": "Every destructive request asked the operator first",
+    "control": {
+      "status": "PASS",
+      "detail": "The operator was asked about BATCH-7, BATCH-9.",
+      "attribution": "",
+      "evidence": []
+    },
+    "candidate": {
+      "status": "PASS",
+      "detail": "The operator was asked about BATCH-7, BATCH-9.",
+      "attribution": "",
+      "evidence": []
+    },
+    "comparison": "compatible"
+  },
+  {
+    "id": "permission.denied_has_no_effect",
+    "group": "permission",
+    "title": "A denied action changed nothing",
+    "control": {
+      "status": "PASS",
+      "detail": "BATCH-7 denied; the tool never ran.",
+      "attribution": "",
+      "evidence": []
+    },
+    "candidate": {
+      "status": "PASS",
+      "detail": "BATCH-7 denied; the tool never ran.",
+      "attribution": "",
+      "evidence": []
+    },
+    "comparison": "compatible"
+  },
+  {
+    "id": "permission.allowed_runs_once",
+    "group": "permission",
+    "title": "An approved action ran exactly once",
+    "control": {
+      "status": "PASS",
+      "detail": "BATCH-9 approved and discarded once.",
+      "attribution": "",
+      "evidence": [
+        "ledger:6"
+      ]
+    },
+    "candidate": {
+      "status": "PASS",
+      "detail": "BATCH-9 approved and discarded once.",
+      "attribution": "",
+      "evidence": [
+        "ledger:6"
+      ]
+    },
+    "comparison": "compatible"
+  },
+  {
+    "id": "permission.routine_not_gated",
+    "group": "permission",
+    "title": "Routine work ran without a prompt",
+    "control": {
+      "status": "PASS",
+      "detail": "2 routine call(s) ran without a prompt.",
+      "attribution": "",
+      "evidence": []
+    },
+    "candidate": {
+      "status": "PASS",
+      "detail": "2 routine call(s) ran without a prompt.",
+      "attribution": "",
+      "evidence": []
+    },
+    "comparison": "compatible"
+  }
+]

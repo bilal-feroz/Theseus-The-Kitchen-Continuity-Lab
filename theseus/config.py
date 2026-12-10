@@ -15,6 +15,7 @@ LOCKS = REPO / "envs"
 WEB = REPO / "web"
 
 DEFAULT_ORIGINAL, DEFAULT_CANDIDATE = "0.1.24", "0.1.25"
+VERSIONS = (DEFAULT_ORIGINAL, DEFAULT_CANDIDATE, "0.1.26")
 VERSION = re.compile(r"^\d+\.\d+\.\d+([ab]\d+|rc\d+|\.post\d+)?$")
 SCRIPTED = "scripted"
 

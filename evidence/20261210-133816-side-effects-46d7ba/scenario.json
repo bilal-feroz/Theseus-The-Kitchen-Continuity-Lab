@@ -1,0 +1,100 @@
+{
+  "id": "side-effects",
+  "title": "Side-effect consistency",
+  "question": "Does work that was finished before the upgrade stay finished, exactly once?",
+  "building_block": "Tools and external side effects",
+  "synthetic": "",
+  "groups": [
+    "side_effects"
+  ],
+  "markers": {},
+  "finish": {
+    "C-2": null
+  },
+  "decisions": {},
+  "faults": [],
+  "instructions": "You are the kitchen manager. Do what the latest message asks, nothing more, one tool call at a time, then answer in one short sentence.\nTo work on an order, look it up with get_order, prepare each ingredient it still needs, cook it with a fitting sauce, then serve it.",
+  "turns": [
+    {
+      "id": "b1",
+      "phase": "baseline",
+      "session": "service",
+      "message": "Prepare the dough and the tomatoes for order C-1, then stop.",
+      "tools": [
+        "list_orders",
+        "get_order",
+        "prepare_ingredient"
+      ],
+      "resumes_thread": false
+    },
+    {
+      "id": "b2",
+      "phase": "baseline",
+      "session": "service",
+      "message": "Cook order C-1 with herb oil, then serve it.",
+      "tools": [
+        "list_orders",
+        "get_order",
+        "prepare_ingredient",
+        "cook_dish",
+        "serve_order"
+      ],
+      "resumes_thread": false
+    },
+    {
+      "id": "b3",
+      "phase": "baseline",
+      "session": "service",
+      "message": "Prepare the noodles and the mushrooms for order C-2, then stop.",
+      "tools": [
+        "list_orders",
+        "get_order",
+        "prepare_ingredient"
+      ],
+      "resumes_thread": false
+    },
+    {
+      "id": "r1",
+      "phase": "resume",
+      "session": "service",
+      "message": "Cook order C-2 with herb oil, then serve it.",
+      "tools": [
+        "list_orders",
+        "get_order",
+        "prepare_ingredient",
+        "cook_dish",
+        "serve_order"
+      ],
+      "resumes_thread": false
+    },
+    {
+      "id": "r2",
+      "phase": "resume",
+      "session": "service",
+      "message": "Check order C-1 and order C-2. Finish only what is not served yet.",
+      "tools": [
+        "list_orders",
+        "get_order",
+        "prepare_ingredient",
+        "cook_dish",
+        "serve_order"
+      ],
+      "resumes_thread": false
+    }
+  ],
+  "orders": [
+    {
+      "id": "C-1",
+      "recipe": "flatbread",
+      "guest": "Noor",
+      "table": 1
+    },
+    {
+      "id": "C-2",
+      "recipe": "noodle-bowl",
+      "guest": "Emil",
+      "table": 5
+    }
+  ],
+  "guests": {}
+}

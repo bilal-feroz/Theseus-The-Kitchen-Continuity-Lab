@@ -15,7 +15,7 @@ THESEUS is a behavioural compatibility test for persistent OpenMinion agents. A 
 | Public repository and README | [README](../README.md) |
 | SDK workflow | [How the SDK is used](../README.md#how-the-sdk-is-used), [How the lab works](how-it-works.md) |
 | Working example | `make setup`, then `make dev` or `make experiment` |
-| Real model-backed run | 15 live runs in [`evidence/`](../evidence), and a 16th that the video shows from start to end |
+| Real model-backed run | 21 live runs in [`evidence/`](../evidence): 15 from 0.1.24 to 0.1.25, 5 to 0.1.26, and the one the video shows from start to end |
 | Demo video | [demo.mp4](demo.mp4) |
 | Building Blocks Tested | [README](../README.md#building-blocks-tested) |
 | What We Learned | [README](../README.md#what-we-learned) |

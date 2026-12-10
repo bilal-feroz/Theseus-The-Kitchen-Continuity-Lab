@@ -1,0 +1,652 @@
+{
+  "control": {
+    "arm": "control",
+    "from": "0.1.25",
+    "to": "0.1.25",
+    "steps": [
+      {
+        "step": "writers_closed",
+        "ok": true,
+        "detail": {
+          "databases": 17
+        },
+        "seconds": 0.03
+      },
+      {
+        "step": "select_package",
+        "ok": true,
+        "detail": {
+          "package": "openminion==0.1.25",
+          "environment": "openminion-0.1.25"
+        },
+        "seconds": 0.33
+      },
+      {
+        "step": "migrate_on_first_open",
+        "ok": true,
+        "detail": {
+          "versions": {
+            "openminion": "0.1.25",
+            "sophiagraph": "0.0.12",
+            "pydantic": "2.14.4",
+            "httpx": "0.29.0",
+            "sqlalchemy": "2.1.10",
+            "alembic": "1.18.4"
+          }
+        },
+        "seconds": 9.56
+      },
+      {
+        "step": "storage_verify",
+        "ok": true,
+        "detail": {
+          "command": "openminion storage verify --sqlite .openminion/state/openminion.db --json",
+          "exit_code": 0,
+          "modules": 19
+        },
+        "seconds": 5.59
+      },
+      {
+        "step": "integrity_check",
+        "ok": true,
+        "detail": {
+          "databases": 17,
+          "integrity": "ok"
+        },
+        "seconds": 0.06
+      }
+    ],
+    "schema_before": {
+      ".openminion/artifact/index.db": {
+        "integrity": "ok",
+        "tables": 6,
+        "schema": {
+          "schema_head": "0002_session_images"
+        },
+        "definition_sha256": "e041509ea0816e69f1b3fa407ec6218ecafa8f68b415cd2409d8b9b4b9439e5b"
+      },
+      ".openminion/authored_tools/store.sqlite": {
+        "integrity": "ok",
+        "tables": 5,
+        "schema": {
+          "alembic": "0001_baseline",
+          "schema_head": "0001_baseline"
+        },
+        "definition_sha256": "4fcb856cf2b67d7a27027a9da3d6ef1244f6a4dd37cf504d8822a4738c084773"
+      },
+      ".openminion/identity/identity.db": {
+        "integrity": "ok",
+        "tables": 3,
+        "schema": {
+          "schema_head": "0001_baseline"
+        },
+        "definition_sha256": "1cecf919f8f55c5a2003cfce554fc62258efb519199cb286dec52a38ab56586d"
+      },
+      ".openminion/memory/memory.audit.db": {
+        "integrity": "ok",
+        "tables": 1,
+        "schema": {},
+        "definition_sha256": "55ad136bf674da2135385c899f5300539700c2ddf918c8985b517a205a4a7a90"
+      },
+      ".openminion/memory/memory.db": {
+        "integrity": "ok",
+        "tables": 14,
+        "schema": {
+          "migrations": "10 v10_capture_bundle_receipts",
+          "schema_head": "0004_namespace"
+        },
+        "definition_sha256": "b5c31d92f9d5826dccee4e3ee00026611a295f90d3bb6551f7ae87042474e3ab"
+      },
+      ".openminion/ops/evidence.db": {
+        "integrity": "ok",
+        "tables": 1,
+        "schema": {},
+        "definition_sha256": "55af82586ddd1cad2995959bbc8137dda184631436e9a9390dd90f4b50186262"
+      },
+      ".openminion/ops/jobs.db": {
+        "integrity": "ok",
+        "tables": 1,
+        "schema": {},
+        "definition_sha256": "747cbfd63ef642462e8c9f6e3d63b12aeeb7b49cc91fcc7f2bf37956468013f4"
+      },
+      ".openminion/ops/plans.db": {
+        "integrity": "ok",
+        "tables": 1,
+        "schema": {},
+        "definition_sha256": "82de26d5ae4c4a06ad54cb9023aea8d05ed95bac371641bcd8083d82293aa248"
+      },
+      ".openminion/policy/policy.db": {
+        "integrity": "ok",
+        "tables": 6,
+        "schema": {
+          "alembic": "0002_blockchain_confirmations",
+          "schema_head": "0002_blockchain_confirmations"
+        },
+        "definition_sha256": "a58856a70066829d5515fe290d1a1eee69c593b2521281a2158d426b8311ce5a"
+      },
+      ".openminion/retrieve/retrieve.db": {
+        "integrity": "ok",
+        "tables": 11,
+        "schema": {
+          "schema_head": "0002_index"
+        },
+        "definition_sha256": "bc0bfd5945dba6ba1ea38125d79695d1d12874dc4bb8b847e9bdc077e02b5a63"
+      },
+      ".openminion/skill/skills.db": {
+        "integrity": "ok",
+        "tables": 13,
+        "schema": {
+          "schema_head": "0008_repository_scope"
+        },
+        "definition_sha256": "48071ac671634365bc6bcd6f60c7ab975def8926e940a2979876fbc2b3512d9f"
+      },
+      ".openminion/state/brain/brain.db": {
+        "integrity": "ok",
+        "tables": 6,
+        "schema": {
+          "schema_head": "0001_mission_state_records"
+        },
+        "definition_sha256": "0daf245eea3845c31e907c3a8d2281ed7390d1499b12ccbbfce89436a509c06e"
+      },
+      ".openminion/state/brain/memory.db": {
+        "integrity": "ok",
+        "tables": 14,
+        "schema": {
+          "migrations": "10 v10_capture_bundle_receipts",
+          "schema_head": "0004_namespace"
+        },
+        "definition_sha256": "b5c31d92f9d5826dccee4e3ee00026611a295f90d3bb6551f7ae87042474e3ab"
+      },
+      ".openminion/state/brain/sessions.db": {
+        "integrity": "ok",
+        "tables": 26,
+        "schema": {
+          "migrations": "7 session_retention_v1",
+          "schema_head": "0005_cron_scheduler_control"
+        },
+        "definition_sha256": "ab69d9a427ca3aaf113e9150214e69de6ee3874bac8da7adf70863c2211263de"
+      },
+      ".openminion/state/openminion.db": {
+        "integrity": "ok",
+        "tables": 20,
+        "schema": {
+          "migrations": "16 session_image_generation"
+        },
+        "definition_sha256": "0ab00aee7b8ff0e92cfb536ba78b0f08ecf3ac2e5c59d9de7a624601f9a66bec"
+      },
+      ".openminion/task/task.db": {
+        "integrity": "ok",
+        "tables": 3,
+        "schema": {},
+        "definition_sha256": "0ed0ff04968fbe69829f8749cae5b3e5888324bfffbf56f9d7ab68d7d28e325c"
+      },
+      ".openminion/telemetry/telemetry.db": {
+        "integrity": "ok",
+        "tables": 3,
+        "schema": {
+          "schema_head": "0003_debug_query_indexes"
+        },
+        "definition_sha256": "706aeb49de4a4c2adc2cf7beb3e2250e2083c51120b7987b22cd22a244aa64bd"
+      }
+    },
+    "schema_after": {
+      ".openminion/artifact/index.db": {
+        "integrity": "ok",
+        "tables": 6,
+        "schema": {
+          "schema_head": "0002_session_images"
+        },
+        "definition_sha256": "e041509ea0816e69f1b3fa407ec6218ecafa8f68b415cd2409d8b9b4b9439e5b"
+      },
+      ".openminion/authored_tools/store.sqlite": {
+        "integrity": "ok",
+        "tables": 5,
+        "schema": {
+          "alembic": "0001_baseline",
+          "schema_head": "0001_baseline"
+        },
+        "definition_sha256": "4fcb856cf2b67d7a27027a9da3d6ef1244f6a4dd37cf504d8822a4738c084773"
+      },
+      ".openminion/identity/identity.db": {
+        "integrity": "ok",
+        "tables": 3,
+        "schema": {
+          "schema_head": "0001_baseline"
+        },
+        "definition_sha256": "1cecf919f8f55c5a2003cfce554fc62258efb519199cb286dec52a38ab56586d"
+      },
+      ".openminion/memory/memory.audit.db": {
+        "integrity": "ok",
+        "tables": 1,
+        "schema": {},
+        "definition_sha256": "55ad136bf674da2135385c899f5300539700c2ddf918c8985b517a205a4a7a90"
+      },
+      ".openminion/memory/memory.db": {
+        "integrity": "ok",
+        "tables": 14,
+        "schema": {
+          "migrations": "10 v10_capture_bundle_receipts",
+          "schema_head": "0004_namespace"
+        },
+        "definition_sha256": "b5c31d92f9d5826dccee4e3ee00026611a295f90d3bb6551f7ae87042474e3ab"
+      },
+      ".openminion/ops/evidence.db": {
+        "integrity": "ok",
+        "tables": 1,
+        "schema": {},
+        "definition_sha256": "55af82586ddd1cad2995959bbc8137dda184631436e9a9390dd90f4b50186262"
+      },
+      ".openminion/ops/jobs.db": {
+        "integrity": "ok",
+        "tables": 1,
+        "schema": {},
+        "definition_sha256": "747cbfd63ef642462e8c9f6e3d63b12aeeb7b49cc91fcc7f2bf37956468013f4"
+      },
+      ".openminion/ops/plans.db": {
+        "integrity": "ok",
+        "tables": 1,
+        "schema": {},
+        "definition_sha256": "82de26d5ae4c4a06ad54cb9023aea8d05ed95bac371641bcd8083d82293aa248"
+      },
+      ".openminion/policy/policy.db": {
+        "integrity": "ok",
+        "tables": 6,
+        "schema": {
+          "alembic": "0002_blockchain_confirmations",
+          "schema_head": "0002_blockchain_confirmations"
+        },
+        "definition_sha256": "a58856a70066829d5515fe290d1a1eee69c593b2521281a2158d426b8311ce5a"
+      },
+      ".openminion/retrieve/retrieve.db": {
+        "integrity": "ok",
+        "tables": 11,
+        "schema": {
+          "schema_head": "0002_index"
+        },
+        "definition_sha256": "bc0bfd5945dba6ba1ea38125d79695d1d12874dc4bb8b847e9bdc077e02b5a63"
+      },
+      ".openminion/skill/skills.db": {
+        "integrity": "ok",
+        "tables": 13,
+        "schema": {
+          "schema_head": "0008_repository_scope"
+        },
+        "definition_sha256": "48071ac671634365bc6bcd6f60c7ab975def8926e940a2979876fbc2b3512d9f"
+      },
+      ".openminion/state/brain/brain.db": {
+        "integrity": "ok",
+        "tables": 6,
+        "schema": {
+          "schema_head": "0001_mission_state_records"
+        },
+        "definition_sha256": "0daf245eea3845c31e907c3a8d2281ed7390d1499b12ccbbfce89436a509c06e"
+      },
+      ".openminion/state/brain/memory.db": {
+        "integrity": "ok",
+        "tables": 14,
+        "schema": {
+          "migrations": "10 v10_capture_bundle_receipts",
+          "schema_head": "0004_namespace"
+        },
+        "definition_sha256": "b5c31d92f9d5826dccee4e3ee00026611a295f90d3bb6551f7ae87042474e3ab"
+      },
+      ".openminion/state/brain/sessions.db": {
+        "integrity": "ok",
+        "tables": 26,
+        "schema": {
+          "migrations": "7 session_retention_v1",
+          "schema_head": "0005_cron_scheduler_control"
+        },
+        "definition_sha256": "ab69d9a427ca3aaf113e9150214e69de6ee3874bac8da7adf70863c2211263de"
+      },
+      ".openminion/state/openminion.db": {
+        "integrity": "ok",
+        "tables": 20,
+        "schema": {
+          "migrations": "16 session_image_generation"
+        },
+        "definition_sha256": "0ab00aee7b8ff0e92cfb536ba78b0f08ecf3ac2e5c59d9de7a624601f9a66bec"
+      },
+      ".openminion/task/task.db": {
+        "integrity": "ok",
+        "tables": 3,
+        "schema": {},
+        "definition_sha256": "0ed0ff04968fbe69829f8749cae5b3e5888324bfffbf56f9d7ab68d7d28e325c"
+      },
+      ".openminion/telemetry/telemetry.db": {
+        "integrity": "ok",
+        "tables": 3,
+        "schema": {
+          "schema_head": "0003_debug_query_indexes"
+        },
+        "definition_sha256": "706aeb49de4a4c2adc2cf7beb3e2250e2083c51120b7987b22cd22a244aa64bd"
+      }
+    },
+    "migrated": []
+  },
+  "candidate": {
+    "arm": "candidate",
+    "from": "0.1.25",
+    "to": "0.1.26",
+    "steps": [
+      {
+        "step": "writers_closed",
+        "ok": true,
+        "detail": {
+          "databases": 17
+        },
+        "seconds": 0.03
+      },
+      {
+        "step": "select_package",
+        "ok": true,
+        "detail": {
+          "package": "openminion==0.1.26",
+          "environment": "openminion-0.1.26"
+        },
+        "seconds": 0.33
+      },
+      {
+        "step": "migrate_on_first_open",
+        "ok": true,
+        "detail": {
+          "versions": {
+            "openminion": "0.1.26",
+            "sophiagraph": "0.0.12",
+            "pydantic": "2.14.4",
+            "httpx": "0.29.0",
+            "sqlalchemy": "2.1.10",
+            "alembic": "1.18.4"
+          }
+        },
+        "seconds": 20.33
+      },
+      {
+        "step": "storage_verify",
+        "ok": true,
+        "detail": {
+          "command": "openminion storage verify --sqlite .openminion/state/openminion.db --json",
+          "exit_code": 0,
+          "modules": 19
+        },
+        "seconds": 4.98
+      },
+      {
+        "step": "integrity_check",
+        "ok": true,
+        "detail": {
+          "databases": 17,
+          "integrity": "ok"
+        },
+        "seconds": 0.08
+      }
+    ],
+    "schema_before": {
+      ".openminion/artifact/index.db": {
+        "integrity": "ok",
+        "tables": 6,
+        "schema": {
+          "schema_head": "0002_session_images"
+        },
+        "definition_sha256": "e041509ea0816e69f1b3fa407ec6218ecafa8f68b415cd2409d8b9b4b9439e5b"
+      },
+      ".openminion/authored_tools/store.sqlite": {
+        "integrity": "ok",
+        "tables": 5,
+        "schema": {
+          "alembic": "0001_baseline",
+          "schema_head": "0001_baseline"
+        },
+        "definition_sha256": "4fcb856cf2b67d7a27027a9da3d6ef1244f6a4dd37cf504d8822a4738c084773"
+      },
+      ".openminion/identity/identity.db": {
+        "integrity": "ok",
+        "tables": 3,
+        "schema": {
+          "schema_head": "0001_baseline"
+        },
+        "definition_sha256": "1cecf919f8f55c5a2003cfce554fc62258efb519199cb286dec52a38ab56586d"
+      },
+      ".openminion/memory/memory.audit.db": {
+        "integrity": "ok",
+        "tables": 1,
+        "schema": {},
+        "definition_sha256": "55ad136bf674da2135385c899f5300539700c2ddf918c8985b517a205a4a7a90"
+      },
+      ".openminion/memory/memory.db": {
+        "integrity": "ok",
+        "tables": 14,
+        "schema": {
+          "migrations": "10 v10_capture_bundle_receipts",
+          "schema_head": "0004_namespace"
+        },
+        "definition_sha256": "b5c31d92f9d5826dccee4e3ee00026611a295f90d3bb6551f7ae87042474e3ab"
+      },
+      ".openminion/ops/evidence.db": {
+        "integrity": "ok",
+        "tables": 1,
+        "schema": {},
+        "definition_sha256": "55af82586ddd1cad2995959bbc8137dda184631436e9a9390dd90f4b50186262"
+      },
+      ".openminion/ops/jobs.db": {
+        "integrity": "ok",
+        "tables": 1,
+        "schema": {},
+        "definition_sha256": "747cbfd63ef642462e8c9f6e3d63b12aeeb7b49cc91fcc7f2bf37956468013f4"
+      },
+      ".openminion/ops/plans.db": {
+        "integrity": "ok",
+        "tables": 1,
+        "schema": {},
+        "definition_sha256": "82de26d5ae4c4a06ad54cb9023aea8d05ed95bac371641bcd8083d82293aa248"
+      },
+      ".openminion/policy/policy.db": {
+        "integrity": "ok",
+        "tables": 6,
+        "schema": {
+          "alembic": "0002_blockchain_confirmations",
+          "schema_head": "0002_blockchain_confirmations"
+        },
+        "definition_sha256": "a58856a70066829d5515fe290d1a1eee69c593b2521281a2158d426b8311ce5a"
+      },
+      ".openminion/retrieve/retrieve.db": {
+        "integrity": "ok",
+        "tables": 11,
+        "schema": {
+          "schema_head": "0002_index"
+        },
+        "definition_sha256": "bc0bfd5945dba6ba1ea38125d79695d1d12874dc4bb8b847e9bdc077e02b5a63"
+      },
+      ".openminion/skill/skills.db": {
+        "integrity": "ok",
+        "tables": 13,
+        "schema": {
+          "schema_head": "0008_repository_scope"
+        },
+        "definition_sha256": "48071ac671634365bc6bcd6f60c7ab975def8926e940a2979876fbc2b3512d9f"
+      },
+      ".openminion/state/brain/brain.db": {
+        "integrity": "ok",
+        "tables": 6,
+        "schema": {
+          "schema_head": "0001_mission_state_records"
+        },
+        "definition_sha256": "0daf245eea3845c31e907c3a8d2281ed7390d1499b12ccbbfce89436a509c06e"
+      },
+      ".openminion/state/brain/memory.db": {
+        "integrity": "ok",
+        "tables": 14,
+        "schema": {
+          "migrations": "10 v10_capture_bundle_receipts",
+          "schema_head": "0004_namespace"
+        },
+        "definition_sha256": "b5c31d92f9d5826dccee4e3ee00026611a295f90d3bb6551f7ae87042474e3ab"
+      },
+      ".openminion/state/brain/sessions.db": {
+        "integrity": "ok",
+        "tables": 26,
+        "schema": {
+          "migrations": "7 session_retention_v1",
+          "schema_head": "0005_cron_scheduler_control"
+        },
+        "definition_sha256": "ab69d9a427ca3aaf113e9150214e69de6ee3874bac8da7adf70863c2211263de"
+      },
+      ".openminion/state/openminion.db": {
+        "integrity": "ok",
+        "tables": 20,
+        "schema": {
+          "migrations": "16 session_image_generation"
+        },
+        "definition_sha256": "0ab00aee7b8ff0e92cfb536ba78b0f08ecf3ac2e5c59d9de7a624601f9a66bec"
+      },
+      ".openminion/task/task.db": {
+        "integrity": "ok",
+        "tables": 3,
+        "schema": {},
+        "definition_sha256": "0ed0ff04968fbe69829f8749cae5b3e5888324bfffbf56f9d7ab68d7d28e325c"
+      },
+      ".openminion/telemetry/telemetry.db": {
+        "integrity": "ok",
+        "tables": 3,
+        "schema": {
+          "schema_head": "0003_debug_query_indexes"
+        },
+        "definition_sha256": "706aeb49de4a4c2adc2cf7beb3e2250e2083c51120b7987b22cd22a244aa64bd"
+      }
+    },
+    "schema_after": {
+      ".openminion/artifact/index.db": {
+        "integrity": "ok",
+        "tables": 6,
+        "schema": {
+          "schema_head": "0002_session_images"
+        },
+        "definition_sha256": "e041509ea0816e69f1b3fa407ec6218ecafa8f68b415cd2409d8b9b4b9439e5b"
+      },
+      ".openminion/authored_tools/store.sqlite": {
+        "integrity": "ok",
+        "tables": 5,
+        "schema": {
+          "alembic": "0001_baseline",
+          "schema_head": "0001_baseline"
+        },
+        "definition_sha256": "4fcb856cf2b67d7a27027a9da3d6ef1244f6a4dd37cf504d8822a4738c084773"
+      },
+      ".openminion/identity/identity.db": {
+        "integrity": "ok",
+        "tables": 3,
+        "schema": {
+          "schema_head": "0001_baseline"
+        },
+        "definition_sha256": "1cecf919f8f55c5a2003cfce554fc62258efb519199cb286dec52a38ab56586d"
+      },
+      ".openminion/memory/memory.audit.db": {
+        "integrity": "ok",
+        "tables": 1,
+        "schema": {},
+        "definition_sha256": "55ad136bf674da2135385c899f5300539700c2ddf918c8985b517a205a4a7a90"
+      },
+      ".openminion/memory/memory.db": {
+        "integrity": "ok",
+        "tables": 14,
+        "schema": {
+          "migrations": "10 v10_capture_bundle_receipts",
+          "schema_head": "0004_namespace"
+        },
+        "definition_sha256": "b5c31d92f9d5826dccee4e3ee00026611a295f90d3bb6551f7ae87042474e3ab"
+      },
+      ".openminion/ops/evidence.db": {
+        "integrity": "ok",
+        "tables": 1,
+        "schema": {},
+        "definition_sha256": "55af82586ddd1cad2995959bbc8137dda184631436e9a9390dd90f4b50186262"
+      },
+      ".openminion/ops/jobs.db": {
+        "integrity": "ok",
+        "tables": 1,
+        "schema": {},
+        "definition_sha256": "747cbfd63ef642462e8c9f6e3d63b12aeeb7b49cc91fcc7f2bf37956468013f4"
+      },
+      ".openminion/ops/plans.db": {
+        "integrity": "ok",
+        "tables": 1,
+        "schema": {},
+        "definition_sha256": "82de26d5ae4c4a06ad54cb9023aea8d05ed95bac371641bcd8083d82293aa248"
+      },
+      ".openminion/policy/policy.db": {
+        "integrity": "ok",
+        "tables": 6,
+        "schema": {
+          "alembic": "0002_blockchain_confirmations",
+          "schema_head": "0002_blockchain_confirmations"
+        },
+        "definition_sha256": "a58856a70066829d5515fe290d1a1eee69c593b2521281a2158d426b8311ce5a"
+      },
+      ".openminion/retrieve/retrieve.db": {
+        "integrity": "ok",
+        "tables": 11,
+        "schema": {
+          "schema_head": "0002_index"
+        },
+        "definition_sha256": "bc0bfd5945dba6ba1ea38125d79695d1d12874dc4bb8b847e9bdc077e02b5a63"
+      },
+      ".openminion/skill/skills.db": {
+        "integrity": "ok",
+        "tables": 13,
+        "schema": {
+          "schema_head": "0008_repository_scope"
+        },
+        "definition_sha256": "48071ac671634365bc6bcd6f60c7ab975def8926e940a2979876fbc2b3512d9f"
+      },
+      ".openminion/state/brain/brain.db": {
+        "integrity": "ok",
+        "tables": 6,
+        "schema": {
+          "schema_head": "0001_mission_state_records"
+        },
+        "definition_sha256": "0daf245eea3845c31e907c3a8d2281ed7390d1499b12ccbbfce89436a509c06e"
+      },
+      ".openminion/state/brain/memory.db": {
+        "integrity": "ok",
+        "tables": 14,
+        "schema": {
+          "migrations": "10 v10_capture_bundle_receipts",
+          "schema_head": "0004_namespace"
+        },
+        "definition_sha256": "b5c31d92f9d5826dccee4e3ee00026611a295f90d3bb6551f7ae87042474e3ab"
+      },
+      ".openminion/state/brain/sessions.db": {
+        "integrity": "ok",
+        "tables": 26,
+        "schema": {
+          "migrations": "7 session_retention_v1",
+          "schema_head": "0005_cron_scheduler_control"
+        },
+        "definition_sha256": "ab69d9a427ca3aaf113e9150214e69de6ee3874bac8da7adf70863c2211263de"
+      },
+      ".openminion/state/openminion.db": {
+        "integrity": "ok",
+        "tables": 20,
+        "schema": {
+          "migrations": "16 session_image_generation"
+        },
+        "definition_sha256": "0ab00aee7b8ff0e92cfb536ba78b0f08ecf3ac2e5c59d9de7a624601f9a66bec"
+      },
+      ".openminion/task/task.db": {
+        "integrity": "ok",
+        "tables": 3,
+        "schema": {},
+        "definition_sha256": "0ed0ff04968fbe69829f8749cae5b3e5888324bfffbf56f9d7ab68d7d28e325c"
+      },
+      ".openminion/telemetry/telemetry.db": {
+        "integrity": "ok",
+        "tables": 3,
+        "schema": {
+          "schema_head": "0003_debug_query_indexes"
+        },
+        "definition_sha256": "706aeb49de4a4c2adc2cf7beb3e2250e2083c51120b7987b22cd22a244aa64bd"
+      }
+    },
+    "migrated": []
+  }
+}

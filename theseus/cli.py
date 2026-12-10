@@ -95,18 +95,17 @@ def list_scenarios(args: argparse.Namespace) -> int:
 def parser() -> argparse.ArgumentParser:
     top = argparse.ArgumentParser(prog="theseus", description="Behavioural compatibility tests for persistent OpenMinion agents.")
     commands = top.add_subparsers(dest="command", required=True)
-    versions = [config.DEFAULT_ORIGINAL, config.DEFAULT_CANDIDATE]
 
     p = commands.add_parser("setup", help="create one isolated environment per OpenMinion version")
-    p.add_argument("--versions", nargs="+", default=versions)
+    p.add_argument("--versions", nargs="+", default=config.VERSIONS)
     p.add_argument("--model", action="store_true", help="also build the local Ollama model for live runs")
     p.set_defaults(action=setup)
 
     p = commands.add_parser("run", help="run one scenario, or all of them", epilog=__doc__,
                             formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("scenario", help="a scenario id, or 'all' (leaves out the synthetic one)")
-    p.add_argument("--original", default=versions[0])
-    p.add_argument("--candidate", default=versions[1])
+    p.add_argument("--original", default=config.DEFAULT_ORIGINAL)
+    p.add_argument("--candidate", default=config.DEFAULT_CANDIDATE)
     p.add_argument("--provider", help=f"one of {', '.join(config.PROVIDERS)} (default: THESEUS_PROVIDER or ollama)")
     p.add_argument("--model", help="model name at that provider")
     p.add_argument("--repeat", type=int, default=1)
