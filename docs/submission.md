@@ -1,0 +1,25 @@
+# Hackathon #5 submission
+
+Text for the pull request, and where each item of the checklist is.
+
+## THESEUS: The Kitchen
+
+Same kitchen. Same orders. Different runtime. Can the agent survive the upgrade?
+
+THESEUS is a behavioural compatibility test for persistent OpenMinion agents. A kitchen manager built with the Python SDK works on one version. In the middle of the job its runtime is closed, snapshotted and forked. One copy continues on the old version, the other after the documented upgrade, with the same messages. The lab compares the two kitchens, the stored history and the model traffic, and exports the evidence.
+
+**Who it is for.** Anyone who runs an OpenMinion agent with sessions, memory or approvals and has to decide whether to upgrade. The command line returns an exit code, so it can run in CI before a release. New scenarios are Python files.
+
+| Checklist | |
+|---|---|
+| Public repository and README | [README](../README.md) |
+| SDK workflow | [How the SDK is used](../README.md#how-the-sdk-is-used), [How the lab works](how-it-works.md) |
+| Working example | `make setup`, then `make dev` or `make experiment` |
+| Real model-backed run | 15 live runs in [`evidence/`](../evidence), one of them recorded from start to end in the video |
+| Demo video | [demo.mp4](demo.mp4) |
+| Building Blocks Tested | [README](../README.md#building-blocks-tested) |
+| What We Learned | [README](../README.md#what-we-learned) |
+| Bugs with steps, expected, actual and evidence | [Findings](findings.md), [repro scripts](../repro) |
+| Security-sensitive findings | One, held back and prepared for private disclosure |
+
+**For the bonus criteria:** nine findings that reproduce without a model, two tested fixes, a reusable test harness, and a provider tap that shows what OpenMinion really sends to a model. Portal and Gemma 4 were not tested for lack of access.

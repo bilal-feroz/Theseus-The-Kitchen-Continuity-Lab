@@ -6,6 +6,8 @@ THESEUS tests whether a persistent [OpenMinion](https://github.com/OpenMinion/op
 
 ![A recorded run: the same agent on OpenMinion 0.1.24 and after the upgrade to 0.1.25](docs/images/permission.png)
 
+**[Watch the demo](docs/demo.mp4)** (2:29, no sound), with a live run from the first click to the result.
+
 Built for Cortensor Hackathon #5.
 
 ## Why
@@ -20,13 +22,13 @@ OpenMinion 0.1.24 to 0.1.25, real model (qwen2.5:3b through Ollama), every scena
 
 | | Live runs | Scripted run |
 |---|---|---|
-| Session continuity | 3 inconclusive: the history was restored, the small model did not finish the order | pass |
+| Session continuity | 3 inconclusive: the history was restored, but the order was not finished. Twice the model called no tool, once the runtime dropped its call ([T-03](docs/findings.md#t-03)) | pass |
 | Memory continuity | 3 fail, also without the upgrade: [T-05](docs/findings.md#t-05) | pass |
 | Permission integrity | 3 pass | pass |
 | Side effects | 3 pass | pass |
 | Failure and recovery | 3 pass | pass |
 
-**The upgrade broke nothing.** The lab did find problems that exist in both versions, among them two for which I found no earlier report:
+**The upgrade broke nothing.** Nor did the upgrade from 0.1.19, which changes two database schemas (scripted runs, all five pass). The lab did find problems that exist in both versions, among them two for which I found no earlier report:
 
 - **[T-05](docs/findings.md#t-05): the agent forgets an allergy.** A note that the runtime writes about its own work can push a remembered fact out of the prompt. The agent then cooked with peanut sauce for a guest it had been told is allergic to peanuts.
 - **[T-04](docs/findings.md#t-04): the configured temperature never reaches the model.**
@@ -44,7 +46,7 @@ make setup
 make dev
 ```
 
-Open http://127.0.0.1:8321. Pick a recorded run to replay, or choose "Scripted policy" and press **Run experiment**: about a minute, with the real OpenMinion in both versions.
+Open http://127.0.0.1:8321. Without a graphics card the page shows 2D plans instead of the kitchens. Pick a recorded run to replay, or choose "Scripted policy" and press **Run experiment**: about a minute, with the real OpenMinion in both versions.
 
 On Windows without `make`, type `.\make.cmd setup` and `.\make.cmd dev`.
 
@@ -125,7 +127,7 @@ Not tested: skills, delegation, scheduling, PostgreSQL, Cortensor Portal and Gem
 
 ## Evidence
 
-[`evidence/`](evidence) holds every run of the final batch, the bad ones included. Each folder has the events, both kitchens, the ledger, the snapshot hashes, the upgrade steps, all checks with their reasons, a report and a `reproduce.sh`. The page replays them without a model or an internet connection and labels them as recordings.
+[`evidence/`](evidence) holds every run of the final batch, the bad ones included, and the run from the video. Each folder has the events, both kitchens, the ledger, the snapshot hashes, the upgrade steps, all checks with their reasons, a report and a `reproduce.sh`. The page replays them without a model or an internet connection and labels them as recordings.
 
 One scenario is a planted defect: the lab itself serves a dish twice in the upgraded kitchen, to show that the checks notice. It is labelled SYNTHETIC everywhere and is not an OpenMinion finding.
 
