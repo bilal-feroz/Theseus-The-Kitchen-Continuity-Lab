@@ -75,7 +75,7 @@ In all four arms with a critique the fact was missing, and in both arms without 
 
 **Impact.** Safety-relevant facts disappear without an error. The record is still in the database and its access counter goes up, so a check of the store looks healthy.
 
-**Suggestion.** Leave `post_completion_critique` out of `_memory_records_for_context` in `modules/memory/surfacing/agent_context.py`, as `session_summary` already is. Critiques have their own section in `modules/context/retrieval/render.py`. `python repro/with_fix.py t05` applies this in memory: the fact is back on both versions.
+**Suggestion.** Leave `post_completion_critique` out of `_memory_records_for_context` in `modules/memory/surfacing/agent_context.py`, as `session_summary` already is. Critiques have their own section in `modules/context/retrieval/render.py`. `python repro/with_fix.py t05` applies this in memory: the fact is back on all three versions.
 
 ---
 
@@ -208,7 +208,7 @@ one turn in the copy     original 4, copy 2
 
 **Suggestion.** Show `thread_id` in the quickstart, the Sessions page and the example, or give `Agent.run` the `--resume` behaviour the command line has.
 
-**Since then.** 0.1.26 adds `Agent.run(..., resume=True)`. In a check on 0.1.26 the history was sent with it. Without it, nothing has changed.
+**Since then.** 0.1.26 adds `Agent.run(..., resume=True)`. In a check on 0.1.26 the history was sent with it. `examples/sdk/resume.py` shows it. `examples/sdk/sessions.py` in that release still relies on `session_id` alone.
 
 ---
 
