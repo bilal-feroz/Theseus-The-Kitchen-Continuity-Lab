@@ -115,7 +115,7 @@ More in [How the lab works](docs/how-it-works.md) and the [SDK capability audit]
 | Memory | Records survive the upgrade and reach new sessions | The runtime's own note can displace them (T-05). Room for about two facts (T-09) |
 | Diagnostics | Migration on first open, from 0.1.19 too | `storage verify` does not check the home (T-07) |
 
-Not tested: skills, delegation, scheduling, PostgreSQL, Cortensor Portal and Gemma 4. I had no access to Portal. The provider is configured in the lab but has never been run.
+Not tested: skills, delegation, scheduling, PostgreSQL, Cortensor Portal and Gemma 4. I had no access to Portal. Its provider is configured in the lab but has never been run.
 
 ## What we learned
 

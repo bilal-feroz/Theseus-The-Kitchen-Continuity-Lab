@@ -49,7 +49,8 @@ A home holds 17 SQLite databases after the first turn. All of them are snapshott
 | Delegation and handoffs | The workflow needs one agent. A second one would only add noise. |
 | Skills, cron, daemon, MCP, A2A | Not part of the workflow |
 | Downgrades | The upgrade guide asks for a restored backup instead |
-| Cortensor Portal and Gemma 4 | No access. The provider is configured in the lab but untested. |
+| Cortensor Portal | No access. The provider is configured in the lab but untested. |
+| Gemma 4 | Not run. The live runs used qwen2.5:3b. |
 | OpenAI and OpenRouter | No key. Configured but untested. |
 | macOS | Not available |
 

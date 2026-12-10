@@ -15,11 +15,11 @@ THESEUS is a behavioural compatibility test for persistent OpenMinion agents. A 
 | Public repository and README | [README](../README.md) |
 | SDK workflow | [How the SDK is used](../README.md#how-the-sdk-is-used), [How the lab works](how-it-works.md) |
 | Working example | `make setup`, then `make dev` or `make experiment` |
-| Real model-backed run | 15 live runs in [`evidence/`](../evidence), one of them recorded from start to end in the video |
+| Real model-backed run | 15 live runs in [`evidence/`](../evidence), and a 16th that the video shows from start to end |
 | Demo video | [demo.mp4](demo.mp4) |
 | Building Blocks Tested | [README](../README.md#building-blocks-tested) |
 | What We Learned | [README](../README.md#what-we-learned) |
 | Bugs with steps, expected, actual and evidence | [Findings](findings.md), [repro scripts](../repro) |
 | Security-sensitive findings | One, held back and prepared for private disclosure |
 
-**For the bonus criteria:** nine findings that reproduce without a model, two tested fixes, a reusable test harness, and a provider tap that shows what OpenMinion really sends to a model. Portal and Gemma 4 were not tested for lack of access.
+**For the bonus criteria:** nine findings that reproduce without a model, two tested fixes, a reusable test harness, and a provider tap that shows what OpenMinion really sends to a model. Cortensor Portal was not tested, because I had no access, and neither was Gemma 4.
