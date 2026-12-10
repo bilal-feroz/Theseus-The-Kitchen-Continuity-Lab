@@ -33,7 +33,7 @@ OpenMinion 0.1.24 to 0.1.25, real model (qwen2.5:3b through Ollama), every scena
 - **[T-05](docs/findings.md#t-05): the agent forgets an allergy.** A note that the runtime writes about its own work can push a remembered fact out of the prompt. The agent then cooked with peanut sauce for a guest it had been told is allergic to peanuts.
 - **[T-04](docs/findings.md#t-04): the configured temperature never reaches the model.**
 
-Both have a repro that needs no model, and a fix of a few lines that was tested on all three versions. All nine findings are in [docs/findings.md](docs/findings.md). A tenth is security-sensitive and held back for private disclosure.
+Both have a repro that needs no model, and a fix of a few lines that was tested on all three versions. They are reported as [#1080](https://github.com/openminion/openminion/issues/1080) and [#1081](https://github.com/openminion/openminion/issues/1081). All nine findings are in [docs/findings.md](docs/findings.md). A tenth is security-sensitive and held back for private disclosure.
 
 ## Try it
 

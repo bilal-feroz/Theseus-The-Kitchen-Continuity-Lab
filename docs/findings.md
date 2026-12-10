@@ -13,8 +13,8 @@ The last line of output is JSON with `"reproduced": true` or `false`. `pytest -m
 
 | | Finding | Building block | Classification | 0.1.24 | 0.1.25 | 0.1.26 | Upstream |
 |---|---|---|---|---|---|---|---|
-| [T-05](#t-05) | The runtime's own note pushes a remembered fact out of the prompt | Memory | Confirmed reproducible bug | yes | yes | yes | not found |
-| [T-04](#t-04) | The configured temperature is never sent | Models | Confirmed reproducible bug | yes | yes | yes | not found |
+| [T-05](#t-05) | The runtime's own note pushes a remembered fact out of the prompt | Memory | Confirmed reproducible bug | yes | yes | yes | reported: [#1080](https://github.com/openminion/openminion/issues/1080) |
+| [T-04](#t-04) | The configured temperature is never sent | Models | Confirmed reproducible bug | yes | yes | yes | reported: [#1081](https://github.com/openminion/openminion/issues/1081) |
 | [T-06](#t-06) | A copied home writes into the original's database | Sessions, storage | Confirmed reproducible bug | yes | yes | yes | not found, related to #766 |
 | [T-03](#t-03) | A resumed turn drops valid tool calls without `task_update` | Tools, tasks | Confirmed reproducible bug | yes | yes | yes | known: #895, #719 |
 | [T-01](#t-01) | Long `instructions` are cut and the caller is not told | Agent execution | Confirmed reproducible bug | yes | yes | yes | known: #811 |
@@ -24,7 +24,7 @@ The last line of output is JSON with `"reproduced": true` or `false`. `pytest -m
 | [T-09](#t-09) | The memory block has room for about two facts | Memory | API usability limitation | yes | yes | yes | not found |
 | [V-01 to V-07](#what-held) | What survived the upgrade | all five | Positive verification | | | | |
 
-"Upstream" is the result of searching all issues and pull requests of `OpenMinion/openminion` on 10 December 2026. "Known" findings were reported by others first; the lab confirmed them independently and adds a repro for all three versions. Nothing here has been filed upstream by this project.
+"Upstream" is the result of searching all issues and pull requests of `OpenMinion/openminion` on 10 December 2026. "Known" findings were reported by others first; the lab confirmed them independently and adds a repro for all three versions. This project reported T-05 and T-04, for which no earlier report was found. Both also occur on `dev` at 04956e1e.
 
 No finding is a regression. Every one behaves the same in 0.1.24, 0.1.25 and 0.1.26, which is itself a result: **neither upgrade broke any of the five workflows.**
 
@@ -42,6 +42,7 @@ One further finding is security-sensitive. It is withheld from this repository a
 | Building block | Memory |
 | Classification | Confirmed reproducible bug |
 | Verification | Seen live with a real model, then reproduced without one on all three versions. A candidate fix removes it on all of them. |
+| Upstream | Reported as [#1080](https://github.com/openminion/openminion/issues/1080) |
 
 **Expected.** A fact stored with `memory.write` reaches later sessions when it is relevant. The memory page describes durable memory as context the agent "should continue to know".
 
@@ -89,6 +90,7 @@ In all four arms with a critique the fact was missing, and in both arms without 
 | Building block | Models |
 | Classification | Confirmed reproducible bug |
 | Verification | Reproduced on all three versions with the Ollama provider. A candidate fix removes it on all of them. Other providers were not tested. |
+| Upstream | Reported as [#1081](https://github.com/openminion/openminion/issues/1081) |
 
 **Expected.** `providers.ollama.temperature` in `agents.json`, which `config init` writes as 0.2, is used for model calls.
 
