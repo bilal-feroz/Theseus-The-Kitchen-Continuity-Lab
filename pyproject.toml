@@ -1,0 +1,40 @@
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "theseus-lab"
+version = "0.1.0"
+description = "Behavioural compatibility testing for persistent OpenMinion agents across runtime upgrades"
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+license = "MIT"
+authors = [{ name = "Bilal Feroz" }]
+dependencies = [
+  "fastapi==0.166.0",
+  "pydantic==2.14.4",
+  "uvicorn==0.56.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0", "httpx==0.29.0", "ruff==0.17.6"]
+
+[project.scripts]
+theseus = "theseus.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["theseus"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+  "sdk: runs the real OpenMinion SDK in isolated environments (needs `theseus setup`)",
+  "live: needs a real model provider",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
