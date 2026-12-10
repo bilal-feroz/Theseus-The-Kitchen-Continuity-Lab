@@ -20,7 +20,7 @@ sync_api = pytest.importorskip("playwright.sync_api")
 pytestmark = pytest.mark.browser
 PORT = 8399
 URL = f"http://127.0.0.1:{PORT}/"
-ARGS = ["--use-angle=d3d11"] if os.name == "nt" else ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"]
+ARGS = ["--use-angle=d3d11"] if os.name == "nt" else []
 
 
 @pytest.fixture(scope="module")
@@ -65,6 +65,7 @@ def open_page(browser):
         page.wait_for_selector(".is-ready", timeout=60_000)
         return page
 
+    open_.problems = problems
     yield open_
     for page in pages:
         page.close()
@@ -89,6 +90,11 @@ def shot(page, name):
         page.screenshot(path=Path(folder) / f"{name}.png")
 
 
+def needs_3d(page):
+    if page.evaluate("document.body.classList.contains('is-flat')"):
+        pytest.skip("no graphics card, so the page shows its 2D view")
+
+
 def fits(page):
     return page.evaluate("document.documentElement.scrollWidth <= innerWidth")
 
@@ -104,6 +110,7 @@ def test_the_start_screen_fits(open_page, width, height):
 
 def test_both_kitchens_are_drawn_and_look_the_same_at_the_start(open_page):
     page = open_page()
+    needs_3d(page)
     page.wait_for_timeout(1500)
     colors = page.evaluate("""() => {
       const { renderer } = theseus.stage.look
@@ -160,6 +167,7 @@ def test_the_planted_defect_is_labelled_and_marked(open_page):
 
 def test_clicking_a_chef_opens_the_station(open_page):
     page = open_page(f"?replay={recorded(scenario='permission-integrity', mode='live')}")
+    needs_3d(page)
     seek(page, page.evaluate("theseus.player.events.at(-1).seq"))
     spot = page.evaluate("theseus.stage.locate('candidate', 'cooking')")
     box = page.locator("#stage canvas").bounding_box()
@@ -182,9 +190,40 @@ def test_without_webgl_the_same_evidence_is_shown_as_plans(open_page):
     shot(page, "flat")
 
 
+def test_a_provider_without_a_key_is_explained_and_nothing_starts(open_page, monkeypatch):
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    page = open_page()
+    page.select_option("#provider", "openai")
+    page.get_by_role("button", name="Run experiment").click()
+    page.locator("#problem").wait_for()
+    assert "OPENAI_API_KEY" in page.locator("#problem").inner_text()
+    assert page.locator("#banner").is_hidden()
+    shot(page, "problem")
+    page.get_by_role("button", name="Dismiss").click()
+    assert page.locator("#problem").is_hidden()
+    assert len(open_page.problems) == 1  # the refused request, which the browser logs by itself
+    open_page.problems.clear()
+
+
+NEEDS_SDK = pytest.mark.skipif(any(envs.installed_version(v) != v for v in (config.DEFAULT_ORIGINAL, config.DEFAULT_CANDIDATE)),
+                               reason="run `theseus setup` first")
+
+
 @pytest.mark.sdk
-@pytest.mark.skipif(any(envs.installed_version(v) != v for v in (config.DEFAULT_ORIGINAL, config.DEFAULT_CANDIDATE)),
-                    reason="run `theseus setup` first")
+@NEEDS_SDK
+def test_stopping_gives_no_verdict(open_page):
+    page = open_page()
+    page.select_option("#provider", "scripted")
+    page.get_by_role("button", name="Run experiment").click()
+    page.wait_for_function("theseus.player.events.some(e => e.type === 'TURN_STARTED')", timeout=60_000)
+    page.get_by_role("button", name="Stop").click()
+    page.locator("#banner").wait_for(timeout=120_000)
+    assert "No verdict" in page.locator("#banner").inner_text()
+    shot(page, "stopped")
+
+
+@pytest.mark.sdk
+@NEEDS_SDK
 def test_an_experiment_from_the_first_click_to_the_export(open_page):
     page = open_page()
     page.select_option("#scenario", "permission-integrity")
@@ -205,4 +244,4 @@ def test_an_experiment_from_the_first_click_to_the_export(open_page):
         page.locator("#export").click()
     assert download.value.suggested_filename.endswith(".zip")
     page.get_by_role("button", name="Reset").click()
-    assert page.locator("#banner").is_hidden()
+    page.locator("#banner").wait_for(state="hidden")

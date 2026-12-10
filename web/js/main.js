@@ -223,7 +223,7 @@ function refresh() {
   drawBanner($('#banner'), story)
   drawTags($('#tags'), story, source)
   drawRail($('#rail'), story, scenario, versions, page.selection?.op?.seq)
-  drawPanel($('#panel'), { story, scenario, selection: page.selection, lab, versions, open: page.openChecks, runs: page.runs.filter((r) => r.source === 'recorded').concat(page.runs.filter((r) => r.source === 'local').slice(0, 8)) })
+  drawPanel($('#panel'), { story, scenario, selection: page.selection, lab, versions, open: page.openChecks, runs: page.runs.filter((r) => r.source === 'recorded').sort((a, b) => (b.mode === 'live') - (a.mode === 'live')).concat(page.runs.filter((r) => r.source === 'local').slice(0, 8)) })
   drawApproval($('#approval'), story, lab, source === 'live')
   const running = source === 'live'
   $('#go').textContent = running ? 'Stop' : 'Run experiment'
@@ -260,11 +260,18 @@ function frame(now) {
   requestAnimationFrame(frame)
 }
 
+/** Without one, browsers refuse WebGL or draw it in software, at less than a frame per second. */
+function hasGraphicsCard() {
+  const gl = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true })
+  const info = gl?.getExtension('WEBGL_debug_renderer_info')
+  return Boolean(gl) && !/swiftshader|llvmpipe|softpipe|basic render/i.test(info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : '')
+}
+
 async function createStage() {
   const canvas = $('#stage canvas')
   const options = { onPick: (found) => select(found) }
   const wanted = new URLSearchParams(location.search).get('view') !== 'flat'
-  const supported = wanted && Boolean(document.createElement('canvas').getContext('webgl2'))
+  const supported = wanted && hasGraphicsCard()
   const { Stage } = supported ? await import('./stage.js') : {}
   if (Stage) {
     try {

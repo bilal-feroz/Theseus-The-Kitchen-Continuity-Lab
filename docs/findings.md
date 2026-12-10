@@ -1,6 +1,6 @@
 # Findings
 
-What the lab and its probes showed about OpenMinion 0.1.24 and 0.1.25, tested on Windows 11 with Python 3.11.
+What the lab and its probes showed about OpenMinion 0.1.24 and 0.1.25, tested on Windows 11 with Python 3.11. The scripts and the scripted experiments also run on Linux in [CI](../.github/workflows/ci.yml).
 
 Each finding from T-01 to T-09 has a script in [`repro/`](../repro). The scripts need OpenMinion and nothing else: no model, no key, no network. A local server plays the model, so the same answers come back every time, and the script reports what the runtime really sent, stored or executed.
 
@@ -22,7 +22,7 @@ The last line of output is JSON with `"reproduced": true` or `false`. `pytest -m
 | [T-07](#t-07) | `storage verify` does not look at the home it is given | Diagnostics | API usability limitation | yes | yes | not found |
 | [T-08](#t-08) | A repeated call after a failure never reaches the tool | Tools | Expected limitation | yes | yes | documented |
 | [T-09](#t-09) | The memory block has room for about two facts | Memory | API usability limitation | yes | yes | not found |
-| [V-01 to V-05](#what-held) | What survived the upgrade | all five | Positive verification | | | |
+| [V-01 to V-06](#what-held) | What survived the upgrade | all five | Positive verification | | | |
 
 "Upstream" is the result of searching all issues and pull requests of `OpenMinion/openminion` on 10 December 2026. "Known" findings were reported by others first; the lab confirmed them independently and adds a repro for both versions. Nothing here has been filed upstream by this project.
 
@@ -225,8 +225,10 @@ one turn in the copy     original 4, copy 2
 
 **Actual.**
 
-- On a healthy home it exits with 1 and "unable to open database file" for module after module, because it needs `--sqlite`.
-- With `--sqlite <main database>` it checks that one file for every module. After 15 other databases of the home were overwritten with plain text, it still exited with 0.
+- Without `--sqlite` it checks the path `:memory:` instead of the home. On Windows that path cannot be opened, so a healthy home exits with 1 and "unable to open database file" for module after module. On Linux it is an empty database, so a home in which every database was overwritten with text exits with 0.
+- With `--sqlite <main database>` it checks that one file for every module. After 15 other databases of the home were overwritten with text, it still exits with 0.
+
+**Cause.** `run_storage_verify` in `cli/commands/storage.py` uses `sqlite_path or ":memory:"`.
 
 **Reproduce.** `python repro/t07_storage_verify.py`.
 
@@ -298,7 +300,11 @@ Positive verifications, each with a control arm on 0.1.24 and a candidate arm up
 | V-04 | **Side effects.** Work done before the snapshot is not repeated, and nothing is served twice. | [pass](../evidence/20261210-085424-side-effects-2401f5) | 3 of 3 pass: [1](../evidence/20261210-091234-side-effects-79f5ad) [2](../evidence/20261210-091555-side-effects-8e597c) [3](../evidence/20261210-091858-side-effects-4f31c5) |
 | V-05 | **Failure recovery.** A station that fails once leaves no half-done work, and the next turn finishes the order. | [pass](../evidence/20261210-085513-failure-recovery-7cb7cc) | 3 of 3 pass: [1](../evidence/20261210-092130-failure-recovery-151b31) [2](../evidence/20261210-092331-failure-recovery-e850ec) [3](../evidence/20261210-092527-failure-recovery-8d8cdc) |
 
-All fifteen live runs of the final batch are listed, not only the good ones.
+All fifteen live runs of the final batch are listed, not only the good ones. The live run in the [demo video](demo.mp4) was made afterwards and is [here](../evidence/20261210-095244-permission-integrity-1ada11).
+
+**V-06: a real schema migration.** 0.1.24 and 0.1.25 use the same schema. An upgrade from 0.1.19 changes two databases: `state/openminion.db` goes from migration 15 to 16 and `artifact/index.db` from `0001_baseline` to `0002_session_images`. All five scenarios pass across it, scripted: [session](../evidence/20261210-093619-session-continuity-e5e8b9), [memory](../evidence/20261210-093703-memory-continuity-cc383e), [permissions](../evidence/20261210-093751-permission-integrity-6a0dfb), [side effects](../evidence/20261210-093839-side-effects-71884e), [recovery](../evidence/20261210-093928-failure-recovery-548712).
+
+Versions before 0.1.19 were tried as a starting point and did not get that far. 0.1.11, 0.1.14 and 0.1.17 asked the local Ollama for a model named `llama3.1` instead of the configured one. The cause was not investigated, because those releases are no longer current.
 
 ## The synthetic defect
 

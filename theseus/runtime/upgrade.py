@@ -58,7 +58,7 @@ def upgrade(home: Path, world: Path, arm: str, source: str, target: str, log: Pa
         return {"versions": opened["versions"]}
 
     def storage_verify() -> dict:
-        # Without --sqlite the command checks an in-memory path and fails on every home.
+        # Without --sqlite the command checks an empty in-memory database instead of the home (docs/findings.md, T-07).
         result = envs.run_cli(target, home, "storage", "verify", "--sqlite", str(home / MAIN_DB), "--json")
         if result.returncode != 0:
             raise ValueError(f"storage verify exited with {result.returncode}: {result.stderr.strip()[-400:]}")

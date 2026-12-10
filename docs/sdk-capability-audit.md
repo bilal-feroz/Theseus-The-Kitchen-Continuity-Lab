@@ -6,7 +6,7 @@ What OpenMinion offers for persistent agents, what this lab verified, and where 
 |---|---|
 | Runtime | `openminion` 0.1.24 and 0.1.25 from PyPI, also 0.1.19 as a starting point |
 | Python | 3.11.9 |
-| System | Windows 11 |
+| System | Windows 11 for everything. Linux for the tests, the repro scripts and scripted experiments, in CI. |
 | Dependencies | pinned per version in [`envs/`](../envs), recorded in every `manifest.json` |
 | Models | Ollama with qwen2.5:3b for live runs, a scripted policy for controlled runs |
 
@@ -60,7 +60,7 @@ A home holds 17 SQLite databases after the first turn. All of them are snapshott
 | Sessions | "Supply a stable ID when calls should share continuity" | A stable `session_id` starts a new thread on every `run` ([T-02](findings.md#t-02)) |
 | Temperature | A provider setting, written by `config init` | Not sent to the model ([T-04](findings.md#t-04)) |
 | `task_update` | Optional in the tool schema | Needed on every thread that has a current task ([T-03](findings.md#t-03)) |
-| `storage verify` | Offered as a command, not mentioned in the upgrade guide | Fails without `--sqlite` ([T-07](findings.md#t-07)) |
+| `storage verify` | Offered as a command, not mentioned in the upgrade guide | Without `--sqlite` it does not look at the home ([T-07](findings.md#t-07)) |
 
 ## What already exists, and the gap
 
