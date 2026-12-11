@@ -1,0 +1,183 @@
+{
+ "agent_turns": [
+  {
+   "case": "ollama: temperature omitted",
+   "parsed": 0.2,
+   "dev": {
+    "sent": [
+     "absent",
+     "absent",
+     "absent"
+    ],
+    "error": ""
+   },
+   "one-line": {
+    "sent": [
+     0.2,
+     0.2,
+     0.2
+    ],
+    "error": ""
+   }
+  },
+  {
+   "case": "ollama: temperature null",
+   "parsed": 0.2,
+   "dev": {
+    "sent": [
+     "absent",
+     "absent",
+     "absent"
+    ],
+    "error": ""
+   },
+   "one-line": {
+    "sent": [
+     0.2,
+     0.2,
+     0.2
+    ],
+    "error": ""
+   }
+  },
+  {
+   "case": "ollama: temperature 0.0",
+   "parsed": 0.0,
+   "dev": {
+    "sent": [
+     "absent",
+     "absent",
+     "absent"
+    ],
+    "error": ""
+   },
+   "one-line": {
+    "sent": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "error": ""
+   }
+  },
+  {
+   "case": "ollama: temperature 0.9",
+   "parsed": 0.9,
+   "dev": {
+    "sent": [
+     "absent",
+     "absent",
+     "absent"
+    ],
+    "error": ""
+   },
+   "one-line": {
+    "sent": [
+     0.9,
+     0.9,
+     0.9
+    ],
+    "error": ""
+   }
+  },
+  {
+   "case": "ollama: provider 0.9, agent provider_config_overrides 0.5",
+   "parsed": 0.9,
+   "dev": {
+    "sent": [
+     "absent",
+     "absent",
+     "absent"
+    ],
+    "error": ""
+   },
+   "one-line": {
+    "sent": [
+     0.5,
+     0.5,
+     0.5
+    ],
+    "error": ""
+   }
+  },
+  {
+   "case": "anthropic: config init as written (claude-sonnet-5, 0.2)",
+   "parsed": 0.2,
+   "dev": {
+    "sent": [
+     "absent",
+     "absent",
+     "absent"
+    ],
+    "error": ""
+   },
+   "one-line": {
+    "sent": [],
+    "error": "raised ProviderError: INVALID_ARGUMENT: The configured model provider failed before it could return a decision (Claude Sonnet 5 does not accept sampling overrid"
+   }
+  },
+  {
+   "case": "anthropic: claude-haiku-4-5, 0.9",
+   "parsed": 0.9,
+   "dev": {
+    "sent": [
+     "absent",
+     "absent",
+     "absent"
+    ],
+    "error": ""
+   },
+   "one-line": {
+    "sent": [
+     0.9,
+     0.9,
+     0.9
+    ],
+    "error": ""
+   }
+  }
+ ],
+ "llm_client": {
+  "dev": {
+   "complete()": [
+    "absent"
+   ],
+   "complete(temperature=0.4)": [
+    0.4
+   ],
+   "complete(temperature=0.0)": [
+    0.0
+   ],
+   "call(LLMRequest(temperature=0.4))": [
+    0.4
+   ],
+   "stream()": [
+    "absent"
+   ],
+   "stream(temperature=0.4)": [
+    0.4
+   ]
+  },
+  "one-line": {
+   "complete()": [
+    0.9
+   ],
+   "complete(temperature=0.4)": [
+    0.4
+   ],
+   "complete(temperature=0.0)": [
+    0.0
+   ],
+   "call(LLMRequest(temperature=0.4))": [
+    0.4
+   ],
+   "stream()": [
+    "absent"
+   ],
+   "stream(temperature=0.4)": [
+    0.4
+   ]
+  }
+ },
+ "openminion": "0.1.26"
+}

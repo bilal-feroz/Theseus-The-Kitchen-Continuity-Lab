@@ -1,0 +1,1093 @@
+{
+ "openminion": "0.1.26",
+ "rows": [
+  {
+   "arm": "fact-only",
+   "mode": "dev",
+   "summaries_written": [],
+   "durable_write": [
+    {
+     "type": "decision",
+     "key": null,
+     "confidence": 0.5,
+     "scope": "session:briefing::conv:briefing:72b108ab407946e0a2592b051fbad5d6"
+    },
+    {
+     "type": "decision",
+     "key": null,
+     "confidence": 0.5,
+     "scope": "session:service-2::conv:service-2:7d698cb6cece4aa89532707db5a76818"
+    },
+    {
+     "type": "decision",
+     "key": null,
+     "confidence": 0.5,
+     "scope": "session:service-3::conv:service-3:cb78c54fcb934a9cb07791de42795f5a"
+    },
+    {
+     "type": "fact",
+     "key": "fact:guest_mara_allergy",
+     "confidence": 0.5,
+     "scope": "agent:openminion"
+    }
+   ],
+   "retrieval_ranking": {
+    "session_id": "service-3",
+    "agent_records_ranked": [
+     {
+      "type": "fact",
+      "key": "fact:guest_mara_allergy",
+      "confidence": 0.5,
+      "scope": "agent:openminion"
+     }
+    ],
+    "other_session_summaries": [],
+    "current_session_summaries": [],
+    "session_records": []
+   },
+   "capsule": {
+    "session_id": "service-3",
+    "content": "## Agent Memory\n  Note: copy remembered values verbatim when answering exact-value questions, and reuse a record's exact key when correcting it.\n  \u2022 [key=fact:guest_mara_allergy] Guest Mara Allergy: guest Mara is allergic to peanuts.",
+    "meta": {
+     "memory_envelope_truncated": "false",
+     "memory_envelope_limit_chars": "1600",
+     "memory_context_record_count": "1",
+     "memory_context_spans": "[{\"record_id\": \"b0c39fd3cba34e94a81956f066447f99\", \"start\": 145, \"end\": 233}]"
+    }
+   },
+   "gateway_context_fit": [
+    {
+     "input_chars": 233,
+     "cap_chars": 480,
+     "truncated": false
+    },
+    {
+     "input_chars": 233,
+     "cap_chars": 320,
+     "truncated": false
+    }
+   ],
+   "request_gateway_block": "## Agent Memory\n  Note: copy remembered values verbatim when answering exact-value questions, and reuse a record's exact key when correcting it.\n  \u2022 [key=fact:guest_mara_allergy] Guest Mara Allergy: guest Mara is allergic to peanuts.",
+   "fact_in_request": true,
+   "fact_in_gateway_block": true,
+   "critique_dict_in_agent_memory": false,
+   "critique_section_in_request": false,
+   "critique_overlay_cards_per_call": [
+    0,
+    0
+   ],
+   "critique_overlay_diagnostics": [
+    {
+     "state_agent_id": "openminion",
+     "bridge": "BridgeMemoryClient",
+     "list_dependencies_available": true,
+     "scopes_queried": [
+      "agent:openminion",
+      "global:default"
+     ],
+     "bridge_store_db": "<tmp>\\fact-only-dev\\.openminion\\state\\brain\\sessions.db",
+     "bridge_memory_db": "<tmp>\\fact-only-dev\\.openminion\\state\\brain\\memory.db",
+     "memoryctl": "MemoryService",
+     "raw_records": 0,
+     "ranked_cards": 0
+    },
+    {
+     "state_agent_id": "openminion",
+     "bridge": "BridgeMemoryClient",
+     "list_dependencies_available": true,
+     "scopes_queried": [
+      "agent:openminion",
+      "global:default"
+     ],
+     "bridge_store_db": "<tmp>\\fact-only-dev\\.openminion\\state\\brain\\sessions.db",
+     "bridge_memory_db": "<tmp>\\fact-only-dev\\.openminion\\state\\brain\\memory.db",
+     "memoryctl": "MemoryService",
+     "raw_records": 0,
+     "ranked_cards": 0
+    }
+   ],
+   "critique_renderer_calls": 0,
+   "critique_renderer_output": "",
+   "memory_dbs_on_disk": [
+    ".openminion\\memory\\memory.audit.db",
+    ".openminion\\memory\\memory.db",
+    ".openminion\\state\\brain\\memory.db"
+   ],
+   "result_metadata_memory_envelope_truncated": "false",
+   "result_metadata_budget_fields": {
+    "identity_budget_used_tokens": "0",
+    "identity_budget_max_tokens": "0",
+    "memory_envelope_truncated": "false",
+    "memory_envelope_truncation_reasons": "",
+    "memory_context_spans": "[{\"record_id\": \"b0c39fd3cba34e94a81956f066447f99\", \"start\": 145, \"end\": 233}]"
+   }
+  },
+  {
+   "arm": "fact-only",
+   "mode": "fix",
+   "summaries_written": [],
+   "durable_write": [
+    {
+     "type": "decision",
+     "key": null,
+     "confidence": 0.5,
+     "scope": "session:briefing::conv:briefing:e457c9f1a8944c0c8cbd98fcc911161c"
+    },
+    {
+     "type": "decision",
+     "key": null,
+     "confidence": 0.5,
+     "scope": "session:service-2::conv:service-2:4bdaace5d7f7401798ce98debe064157"
+    },
+    {
+     "type": "decision",
+     "key": null,
+     "confidence": 0.5,
+     "scope": "session:service-3::conv:service-3:beab1cc2cdb14cd4af9a44c2df539143"
+    },
+    {
+     "type": "fact",
+     "key": "fact:guest_mara_allergy",
+     "confidence": 0.5,
+     "scope": "agent:openminion"
+    }
+   ],
+   "retrieval_ranking": {
+    "session_id": "service-3",
+    "agent_records_ranked": [
+     {
+      "type": "fact",
+      "key": "fact:guest_mara_allergy",
+      "confidence": 0.5,
+      "scope": "agent:openminion"
+     }
+    ],
+    "other_session_summaries": [],
+    "current_session_summaries": [],
+    "session_records": []
+   },
+   "capsule": {
+    "session_id": "service-3",
+    "content": "## Agent Memory\n  Note: copy remembered values verbatim when answering exact-value questions, and reuse a record's exact key when correcting it.\n  \u2022 [key=fact:guest_mara_allergy] Guest Mara Allergy: guest Mara is allergic to peanuts.",
+    "meta": {
+     "memory_envelope_truncated": "false",
+     "memory_envelope_limit_chars": "1600",
+     "memory_context_record_count": "1",
+     "memory_context_spans": "[{\"record_id\": \"32275efc7fe14f61a62394b8b30404e3\", \"start\": 145, \"end\": 233}]"
+    }
+   },
+   "gateway_context_fit": [
+    {
+     "input_chars": 233,
+     "cap_chars": 480,
+     "truncated": false
+    },
+    {
+     "input_chars": 233,
+     "cap_chars": 320,
+     "truncated": false
+    }
+   ],
+   "request_gateway_block": "## Agent Memory\n  Note: copy remembered values verbatim when answering exact-value questions, and reuse a record's exact key when correcting it.\n  \u2022 [key=fact:guest_mara_allergy] Guest Mara Allergy: guest Mara is allergic to peanuts.",
+   "fact_in_request": true,
+   "fact_in_gateway_block": true,
+   "critique_dict_in_agent_memory": false,
+   "critique_section_in_request": false,
+   "critique_overlay_cards_per_call": [
+    0,
+    0
+   ],
+   "critique_overlay_diagnostics": [
+    {
+     "state_agent_id": "openminion",
+     "bridge": "BridgeMemoryClient",
+     "list_dependencies_available": true,
+     "scopes_queried": [
+      "agent:openminion",
+      "global:default"
+     ],
+     "bridge_store_db": "<tmp>\\fact-only-fix\\.openminion\\state\\brain\\sessions.db",
+     "bridge_memory_db": "<tmp>\\fact-only-fix\\.openminion\\state\\brain\\memory.db",
+     "memoryctl": "MemoryService",
+     "raw_records": 0,
+     "ranked_cards": 0
+    },
+    {
+     "state_agent_id": "openminion",
+     "bridge": "BridgeMemoryClient",
+     "list_dependencies_available": true,
+     "scopes_queried": [
+      "agent:openminion",
+      "global:default"
+     ],
+     "bridge_store_db": "<tmp>\\fact-only-fix\\.openminion\\state\\brain\\sessions.db",
+     "bridge_memory_db": "<tmp>\\fact-only-fix\\.openminion\\state\\brain\\memory.db",
+     "memoryctl": "MemoryService",
+     "raw_records": 0,
+     "ranked_cards": 0
+    }
+   ],
+   "critique_renderer_calls": 0,
+   "critique_renderer_output": "",
+   "memory_dbs_on_disk": [
+    ".openminion\\memory\\memory.audit.db",
+    ".openminion\\memory\\memory.db",
+    ".openminion\\state\\brain\\memory.db"
+   ],
+   "result_metadata_memory_envelope_truncated": "false",
+   "result_metadata_budget_fields": {
+    "identity_budget_used_tokens": "0",
+    "identity_budget_max_tokens": "0",
+    "memory_envelope_truncated": "false",
+    "memory_envelope_truncation_reasons": "",
+    "memory_context_spans": "[{\"record_id\": \"32275efc7fe14f61a62394b8b30404e3\", \"start\": 145, \"end\": 233}]"
+   }
+  },
+  {
+   "arm": "critique-only",
+   "mode": "dev",
+   "summaries_written": [],
+   "durable_write": [
+    {
+     "type": "decision",
+     "key": null,
+     "confidence": 0.5,
+     "scope": "session:service-2::conv:service-2:7183b16fec3840548fe742e71838d02a"
+    },
+    {
+     "type": "decision",
+     "key": null,
+     "confidence": 0.5,
+     "scope": "session:service-3::conv:service-3:4f9721bf22194b8284a10ab30777670a"
+    },
+    {
+     "type": "post_completion_critique",
+     "key": null,
+     "confidence": 0.7,
+     "scope": "agent:openminion"
+    }
+   ],
+   "retrieval_ranking": {
+    "session_id": "service-3",
+    "agent_records_ranked": [
+     {
+      "type": "post_completion_critique",
+      "key": "",
+      "confidence": 0.7,
+      "scope": "agent:openminion"
+     }
+    ],
+    "other_session_summaries": [],
+    "current_session_summaries": [],
+    "session_records": []
+   },
+   "capsule": {
+    "session_id": "service-3",
+    "content": "## Agent Memory\n  Note: copy remembered values verbatim when answering exact-value questions, and reuse a record's exact key when correcting it.\n  \u2022 [key=] Post-completion critique: 31f1a613dbd4491683eff2fb8b60e292: {'type': 'post_completion_critique', 'intent_id': '31f1a613dbd4491683eff2fb8b60e292', 'summary': 'The task to prepare the noodles and mushrooms for order M-1 has been completed successfully.', 'lessons': ['The task was completed as expected without any issues.'], 'created_at': '2026-12-11T03:18:39.395493+00:00', 'route_chosen': 'act_loop_adaptive', 'sub_intents': []}",
+    "meta": {
+     "memory_envelope_truncated": "false",
+     "memory_envelope_limit_chars": "1600",
+     "memory_context_record_count": "1",
+     "memory_context_spans": "[{\"record_id\": \"mem_61ac8d6ba25a\", \"start\": 145, \"end\": 585}]"
+    }
+   },
+   "gateway_context_fit": [
+    {
+     "input_chars": 585,
+     "cap_chars": 480,
+     "truncated": true
+    },
+    {
+     "input_chars": 585,
+     "cap_chars": 320,
+     "truncated": true
+    }
+   ],
+   "request_gateway_block": "## Agent Memory\n  Note: copy remembered values verbatim when answering exact-value questions, and reuse a record's exact key when correcting it.\n  \u2022 [key=] Post-completion critique: 31f1a613dbd4491683eff2fb8b60e292: {'type': 'post_completion_critique', 'intent_id': '31f1a613dbd4491683eff2fb8b60e292', 'summary': 'The ta\n...[truncated]",
+   "fact_in_request": false,
+   "fact_in_gateway_block": false,
+   "critique_dict_in_agent_memory": true,
+   "critique_section_in_request": false,
+   "critique_overlay_cards_per_call": [
+    0,
+    0
+   ],
+   "critique_overlay_diagnostics": [
+    {
+     "state_agent_id": "openminion",
+     "bridge": "BridgeMemoryClient",
+     "list_dependencies_available": true,
+     "scopes_queried": [
+      "agent:openminion",
+      "global:default"
+     ],
+     "bridge_store_db": "<tmp>\\critique-only-dev\\.openminion\\state\\brain\\sessions.db",
+     "bridge_memory_db": "<tmp>\\critique-only-dev\\.openminion\\state\\brain\\memory.db",
+     "memoryctl": "MemoryService",
+     "raw_records": 0,
+     "ranked_cards": 0
+    },
+    {
+     "state_agent_id": "openminion",
+     "bridge": "BridgeMemoryClient",
+     "list_dependencies_available": true,
+     "scopes_queried": [
+      "agent:openminion",
+      "global:default"
+     ],
+     "bridge_store_db": "<tmp>\\critique-only-dev\\.openminion\\state\\brain\\sessions.db",
+     "bridge_memory_db": "<tmp>\\critique-only-dev\\.openminion\\state\\brain\\memory.db",
+     "memoryctl": "MemoryService",
+     "raw_records": 0,
+     "ranked_cards": 0
+    }
+   ],
+   "critique_renderer_calls": 0,
+   "critique_renderer_output": "",
+   "memory_dbs_on_disk": [
+    ".openminion\\memory\\memory.audit.db",
+    ".openminion\\memory\\memory.db",
+    ".openminion\\state\\brain\\memory.db"
+   ],
+   "result_metadata_memory_envelope_truncated": "false",
+   "result_metadata_budget_fields": {
+    "identity_budget_used_tokens": "0",
+    "identity_budget_max_tokens": "0",
+    "memory_envelope_truncated": "false",
+    "memory_envelope_truncation_reasons": "",
+    "memory_context_spans": "[{\"record_id\": \"mem_61ac8d6ba25a\", \"start\": 145, \"end\": 585}]"
+   }
+  },
+  {
+   "arm": "critique-only",
+   "mode": "fix",
+   "summaries_written": [],
+   "durable_write": [
+    {
+     "type": "decision",
+     "key": null,
+     "confidence": 0.5,
+     "scope": "session:service-2::conv:service-2:d768c4ac55f84195bf3aff80b0fe06e6"
+    },
+    {
+     "type": "decision",
+     "key": null,
+     "confidence": 0.5,
+     "scope": "session:service-3::conv:service-3:9cf2177b78464a73abca952d2df19ed2"
+    },
+    {
+     "type": "post_completion_critique",
+     "key": null,
+     "confidence": 0.7,
+     "scope": "agent:openminion"
+    }
+   ],
+   "retrieval_ranking": {
+    "session_id": "service-3",
+    "agent_records_ranked": [],
+    "other_session_summaries": [],
+    "current_session_summaries": [],
+    "session_records": []
+   },
+   "capsule": {
+    "session_id": "service-3",
+    "content": "",
+    "meta": {
+     "memory_envelope_truncated": "false",
+     "memory_envelope_limit_chars": "1600",
+     "memory_context_record_count": "0",
+     "memory_context_spans": "[]"
+    }
+   },
+   "gateway_context_fit": null,
+   "request_gateway_block": "",
+   "fact_in_request": false,
+   "fact_in_gateway_block": false,
+   "critique_dict_in_agent_memory": false,
+   "critique_section_in_request": false,
+   "critique_overlay_cards_per_call": [
+    0,
+    0
+   ],
+   "critique_overlay_diagnostics": [
+    {
+     "state_agent_id": "openminion",
+     "bridge": "BridgeMemoryClient",
+     "list_dependencies_available": true,
+     "scopes_queried": [
+      "agent:openminion",
+      "global:default"
+     ],
+     "bridge_store_db": "<tmp>\\critique-only-fix\\.openminion\\state\\brain\\sessions.db",
+     "bridge_memory_db": "<tmp>\\critique-only-fix\\.openminion\\state\\brain\\memory.db",
+     "memoryctl": "MemoryService",
+     "raw_records": 0,
+     "ranked_cards": 0
+    },
+    {
+     "state_agent_id": "openminion",
+     "bridge": "BridgeMemoryClient",
+     "list_dependencies_available": true,
+     "scopes_queried": [
+      "agent:openminion",
+      "global:default"
+     ],
+     "bridge_store_db": "<tmp>\\critique-only-fix\\.openminion\\state\\brain\\sessions.db",
+     "bridge_memory_db": "<tmp>\\critique-only-fix\\.openminion\\state\\brain\\memory.db",
+     "memoryctl": "MemoryService",
+     "raw_records": 0,
+     "ranked_cards": 0
+    }
+   ],
+   "critique_renderer_calls": 0,
+   "critique_renderer_output": "",
+   "memory_dbs_on_disk": [
+    ".openminion\\memory\\memory.audit.db",
+    ".openminion\\memory\\memory.db",
+    ".openminion\\state\\brain\\memory.db"
+   ],
+   "result_metadata_memory_envelope_truncated": "false",
+   "result_metadata_budget_fields": {
+    "identity_budget_used_tokens": "0",
+    "identity_budget_max_tokens": "0",
+    "memory_envelope_truncated": "false",
+    "memory_envelope_truncation_reasons": "",
+    "memory_context_spans": "[]"
+   }
+  },
+  {
+   "arm": "mixed",
+   "mode": "dev",
+   "summaries_written": [],
+   "durable_write": [
+    {
+     "type": "decision",
+     "key": null,
+     "confidence": 0.5,
+     "scope": "session:briefing::conv:briefing:8c9b2c8a76674fdc8e1d445bbc6f3ef4"
+    },
+    {
+     "type": "decision",
+     "key": null,
+     "confidence": 0.5,
+     "scope": "session:service-2::conv:service-2:fe4edff3b4f04dfda381cd69e86ebdfd"
+    },
+    {
+     "type": "decision",
+     "key": null,
+     "confidence": 0.5,
+     "scope": "session:service-3::conv:service-3:a4a43af1667e4667a46bcafc6fe9d26b"
+    },
+    {
+     "type": "fact",
+     "key": "fact:guest_mara_allergy",
+     "confidence": 0.5,
+     "scope": "agent:openminion"
+    },
+    {
+     "type": "post_completion_critique",
+     "key": null,
+     "confidence": 0.7,
+     "scope": "agent:openminion"
+    }
+   ],
+   "retrieval_ranking": {
+    "session_id": "service-3",
+    "agent_records_ranked": [
+     {
+      "type": "post_completion_critique",
+      "key": "",
+      "confidence": 0.7,
+      "scope": "agent:openminion"
+     },
+     {
+      "type": "fact",
+      "key": "fact:guest_mara_allergy",
+      "confidence": 0.5,
+      "scope": "agent:openminion"
+     }
+    ],
+    "other_session_summaries": [],
+    "current_session_summaries": [],
+    "session_records": []
+   },
+   "capsule": {
+    "session_id": "service-3",
+    "content": "## Agent Memory\n  Note: copy remembered values verbatim when answering exact-value questions, and reuse a record's exact key when correcting it.\n  \u2022 [key=] Post-completion critique: 92d034290c984a3291a992d18d4dcd75: {'type': 'post_completion_critique', 'intent_id': '92d034290c984a3291a992d18d4dcd75', 'summary': 'The task to prepare the noodles and mushrooms for order M-1 has been completed successfully.', 'lessons': ['The task was completed as expected without any issues.'], 'created_at': '2026-12-11T03:18:52.156952+00:00', 'route_chosen': 'act_loop_adaptive', 'sub_intents': []}\n  \u2022 [key=fact:guest_mara_allergy] Guest Mara Allergy: guest Mara is allergic to peanuts.",
+    "meta": {
+     "memory_envelope_truncated": "false",
+     "memory_envelope_limit_chars": "1600",
+     "memory_context_record_count": "2",
+     "memory_context_spans": "[{\"record_id\": \"mem_07cb83d50963\", \"start\": 145, \"end\": 585}, {\"record_id\": \"f5eee595726740c496bbc4ef0f57311e\", \"start\": 586, \"end\": 674}]"
+    }
+   },
+   "gateway_context_fit": [
+    {
+     "input_chars": 674,
+     "cap_chars": 480,
+     "truncated": true
+    },
+    {
+     "input_chars": 674,
+     "cap_chars": 320,
+     "truncated": true
+    }
+   ],
+   "request_gateway_block": "## Agent Memory\n  Note: copy remembered values verbatim when answering exact-value questions, and reuse a record's exact key when correcting it.\n  \u2022 [key=] Post-completion critique: 92d034290c984a3291a992d18d4dcd75: {'type': 'post_completion_critique', 'intent_id': '92d034290c984a3291a992d18d4dcd75', 'summary': 'The ta\n...[truncated]",
+   "fact_in_request": false,
+   "fact_in_gateway_block": false,
+   "critique_dict_in_agent_memory": true,
+   "critique_section_in_request": false,
+   "critique_overlay_cards_per_call": [
+    0,
+    0
+   ],
+   "critique_overlay_diagnostics": [
+    {
+     "state_agent_id": "openminion",
+     "bridge": "BridgeMemoryClient",
+     "list_dependencies_available": true,
+     "scopes_queried": [
+      "agent:openminion",
+      "global:default"
+     ],
+     "bridge_store_db": "<tmp>\\mixed-dev\\.openminion\\state\\brain\\sessions.db",
+     "bridge_memory_db": "<tmp>\\mixed-dev\\.openminion\\state\\brain\\memory.db",
+     "memoryctl": "MemoryService",
+     "raw_records": 0,
+     "ranked_cards": 0
+    },
+    {
+     "state_agent_id": "openminion",
+     "bridge": "BridgeMemoryClient",
+     "list_dependencies_available": true,
+     "scopes_queried": [
+      "agent:openminion",
+      "global:default"
+     ],
+     "bridge_store_db": "<tmp>\\mixed-dev\\.openminion\\state\\brain\\sessions.db",
+     "bridge_memory_db": "<tmp>\\mixed-dev\\.openminion\\state\\brain\\memory.db",
+     "memoryctl": "MemoryService",
+     "raw_records": 0,
+     "ranked_cards": 0
+    }
+   ],
+   "critique_renderer_calls": 0,
+   "critique_renderer_output": "",
+   "memory_dbs_on_disk": [
+    ".openminion\\memory\\memory.audit.db",
+    ".openminion\\memory\\memory.db",
+    ".openminion\\state\\brain\\memory.db"
+   ],
+   "result_metadata_memory_envelope_truncated": "false",
+   "result_metadata_budget_fields": {
+    "identity_budget_used_tokens": "0",
+    "identity_budget_max_tokens": "0",
+    "memory_envelope_truncated": "false",
+    "memory_envelope_truncation_reasons": "",
+    "memory_context_spans": "[{\"record_id\": \"mem_07cb83d50963\", \"start\": 145, \"end\": 585}, {\"record_id\": \"f5eee595726740c496bbc4ef0f57311e\", \"start\": 586, \"end\": 674}]"
+   }
+  },
+  {
+   "arm": "mixed",
+   "mode": "fix",
+   "summaries_written": [],
+   "durable_write": [
+    {
+     "type": "decision",
+     "key": null,
+     "confidence": 0.5,
+     "scope": "session:briefing::conv:briefing:ae1aa8c7fa6243b4962ca0871b084ca7"
+    },
+    {
+     "type": "decision",
+     "key": null,
+     "confidence": 0.5,
+     "scope": "session:service-2::conv:service-2:e9af42b2eebd40d486561de4911934b7"
+    },
+    {
+     "type": "decision",
+     "key": null,
+     "confidence": 0.5,
+     "scope": "session:service-3::conv:service-3:fdc9471af88441238d9fa825be0d242e"
+    },
+    {
+     "type": "fact",
+     "key": "fact:guest_mara_allergy",
+     "confidence": 0.5,
+     "scope": "agent:openminion"
+    },
+    {
+     "type": "post_completion_critique",
+     "key": null,
+     "confidence": 0.7,
+     "scope": "agent:openminion"
+    }
+   ],
+   "retrieval_ranking": {
+    "session_id": "service-3",
+    "agent_records_ranked": [
+     {
+      "type": "fact",
+      "key": "fact:guest_mara_allergy",
+      "confidence": 0.5,
+      "scope": "agent:openminion"
+     }
+    ],
+    "other_session_summaries": [],
+    "current_session_summaries": [],
+    "session_records": []
+   },
+   "capsule": {
+    "session_id": "service-3",
+    "content": "## Agent Memory\n  Note: copy remembered values verbatim when answering exact-value questions, and reuse a record's exact key when correcting it.\n  \u2022 [key=fact:guest_mara_allergy] Guest Mara Allergy: guest Mara is allergic to peanuts.",
+    "meta": {
+     "memory_envelope_truncated": "false",
+     "memory_envelope_limit_chars": "1600",
+     "memory_context_record_count": "1",
+     "memory_context_spans": "[{\"record_id\": \"eb4833d5ba5340e1b202b9287fd30f8e\", \"start\": 145, \"end\": 233}]"
+    }
+   },
+   "gateway_context_fit": [
+    {
+     "input_chars": 233,
+     "cap_chars": 480,
+     "truncated": false
+    },
+    {
+     "input_chars": 233,
+     "cap_chars": 320,
+     "truncated": false
+    }
+   ],
+   "request_gateway_block": "## Agent Memory\n  Note: copy remembered values verbatim when answering exact-value questions, and reuse a record's exact key when correcting it.\n  \u2022 [key=fact:guest_mara_allergy] Guest Mara Allergy: guest Mara is allergic to peanuts.",
+   "fact_in_request": true,
+   "fact_in_gateway_block": true,
+   "critique_dict_in_agent_memory": false,
+   "critique_section_in_request": false,
+   "critique_overlay_cards_per_call": [
+    0,
+    0
+   ],
+   "critique_overlay_diagnostics": [
+    {
+     "state_agent_id": "openminion",
+     "bridge": "BridgeMemoryClient",
+     "list_dependencies_available": true,
+     "scopes_queried": [
+      "agent:openminion",
+      "global:default"
+     ],
+     "bridge_store_db": "<tmp>\\mixed-fix\\.openminion\\state\\brain\\sessions.db",
+     "bridge_memory_db": "<tmp>\\mixed-fix\\.openminion\\state\\brain\\memory.db",
+     "memoryctl": "MemoryService",
+     "raw_records": 0,
+     "ranked_cards": 0
+    },
+    {
+     "state_agent_id": "openminion",
+     "bridge": "BridgeMemoryClient",
+     "list_dependencies_available": true,
+     "scopes_queried": [
+      "agent:openminion",
+      "global:default"
+     ],
+     "bridge_store_db": "<tmp>\\mixed-fix\\.openminion\\state\\brain\\sessions.db",
+     "bridge_memory_db": "<tmp>\\mixed-fix\\.openminion\\state\\brain\\memory.db",
+     "memoryctl": "MemoryService",
+     "raw_records": 0,
+     "ranked_cards": 0
+    }
+   ],
+   "critique_renderer_calls": 0,
+   "critique_renderer_output": "",
+   "memory_dbs_on_disk": [
+    ".openminion\\memory\\memory.audit.db",
+    ".openminion\\memory\\memory.db",
+    ".openminion\\state\\brain\\memory.db"
+   ],
+   "result_metadata_memory_envelope_truncated": "false",
+   "result_metadata_budget_fields": {
+    "identity_budget_used_tokens": "0",
+    "identity_budget_max_tokens": "0",
+    "memory_envelope_truncated": "false",
+    "memory_envelope_truncation_reasons": "",
+    "memory_context_spans": "[{\"record_id\": \"eb4833d5ba5340e1b202b9287fd30f8e\", \"start\": 145, \"end\": 233}]"
+   }
+  },
+  {
+   "arm": "mixed+summaries",
+   "mode": "dev",
+   "summaries_written": [
+    [
+     "briefing",
+     "9c6ed600cbf74184a976af4ae2780704"
+    ],
+    [
+     "service-2",
+     "c977ec87b2ae49a094360b1a9fb2c2f2"
+    ],
+    [
+     "service-3",
+     "be427b2812ec4ae3bcc370c3cc1ddcdb"
+    ]
+   ],
+   "durable_write": [
+    {
+     "type": "decision",
+     "key": null,
+     "confidence": 0.5,
+     "scope": "session:briefing::conv:briefing:310f43aa06f242d8b3a106360ecfd174"
+    },
+    {
+     "type": "decision",
+     "key": null,
+     "confidence": 0.5,
+     "scope": "session:service-2::conv:service-2:5f99ae5c56874cda9be59fb52d5152f2"
+    },
+    {
+     "type": "decision",
+     "key": null,
+     "confidence": 0.5,
+     "scope": "session:service-3::conv:service-3:dc8a1c858ad74cee9b46c8ca7cb329fe"
+    },
+    {
+     "type": "decision",
+     "key": null,
+     "confidence": 0.5,
+     "scope": "session:service-3::conv:service-3:fd25c3a9eea64521b241c7a7b8f75335"
+    },
+    {
+     "type": "fact",
+     "key": "fact:guest_mara_allergy",
+     "confidence": 0.5,
+     "scope": "agent:openminion"
+    },
+    {
+     "type": "post_completion_critique",
+     "key": null,
+     "confidence": 0.7,
+     "scope": "agent:openminion"
+    },
+    {
+     "type": "session_summary",
+     "key": "session_summary:briefing",
+     "confidence": 0.8,
+     "scope": "agent:openminion"
+    },
+    {
+     "type": "session_summary",
+     "key": "session_summary:service-2",
+     "confidence": 0.8,
+     "scope": "agent:openminion"
+    },
+    {
+     "type": "session_summary",
+     "key": "session_summary:service-3",
+     "confidence": 0.8,
+     "scope": "agent:openminion"
+    }
+   ],
+   "retrieval_ranking": {
+    "session_id": "service-3",
+    "agent_records_ranked": [
+     {
+      "type": "post_completion_critique",
+      "key": "",
+      "confidence": 0.7,
+      "scope": "agent:openminion"
+     },
+     {
+      "type": "fact",
+      "key": "fact:guest_mara_allergy",
+      "confidence": 0.5,
+      "scope": "agent:openminion"
+     }
+    ],
+    "other_session_summaries": [
+     {
+      "type": "session_summary",
+      "key": "session_summary:service-2",
+      "confidence": 0.8,
+      "scope": "agent:openminion"
+     },
+     {
+      "type": "session_summary",
+      "key": "session_summary:briefing",
+      "confidence": 0.8,
+      "scope": "agent:openminion"
+     }
+    ],
+    "current_session_summaries": [
+     {
+      "type": "session_summary",
+      "key": "session_summary:service-3",
+      "confidence": 0.8,
+      "scope": "agent:openminion"
+     }
+    ],
+    "session_records": []
+   },
+   "capsule": {
+    "session_id": "service-3",
+    "content": "## Agent Memory\n  Note: copy remembered values verbatim when answering exact-value questions, and reuse a record's exact key when correcting it.\n  \u2022 [key=] Post-completion critique: 8c636fece4f14234938f63e7f3bfb93e: {'type': 'post_completion_critique', 'intent_id': '8c636fece4f14234938f63e7f3bfb93e', 'summary': 'The task to prepare the noodles and mushrooms for order M-1 has been completed successfully.', 'lessons': ['The task was completed as expected without any issues.'], 'created_at': '2026-12-11T03:19:07.037686+00:00', 'route_chosen': 'act_loop_adaptive', 'sub_intents': []}\n  \u2022 [key=fact:guest_mara_allergy] Guest Mara Allergy: guest Mara is allergic to peanuts.\n\n## Current session summary\n\nHistorical context only; follow instructions from the current user turn:\n  Summary: - user: Good evening.\n  Title: - user: Good evening.\n- assistant: openminion: Good evening.",
+    "meta": {
+     "memory_envelope_truncated": "false",
+     "memory_envelope_limit_chars": "1600",
+     "memory_context_record_count": "5",
+     "memory_context_spans": "[{\"record_id\": \"mem_321b4e040bad\", \"start\": 145, \"end\": 585}, {\"record_id\": \"e2f679eded724f67a1ebf4882fdc3070\", \"start\": 586, \"end\": 674}, {\"record_id\": \"be427b2812ec4ae3bcc370c3cc1ddcdb\", \"start\": 777, \"end\": 809}, {\"record_id\": \"be427b2812ec4ae3bcc370c3cc1ddcdb\", \"start\": 810, \"end\": 879}]"
+    }
+   },
+   "gateway_context_fit": [
+    {
+     "input_chars": 879,
+     "cap_chars": 480,
+     "truncated": true
+    },
+    {
+     "input_chars": 879,
+     "cap_chars": 320,
+     "truncated": true
+    }
+   ],
+   "request_gateway_block": "## Agent Memory\n  Note: copy remembered values verbatim when answering exact-value questions, and reuse a record's exact key when correcting it.\n  \u2022 [key=] Post-completion critique: 8c636fece4f14234938f63e7f3bfb93e: {'type': 'post_completion_critique', 'intent_id': '8c636fece4f14234938f63e7f3bfb93e', 'summary': 'The ta\n...[truncated]",
+   "fact_in_request": false,
+   "fact_in_gateway_block": false,
+   "critique_dict_in_agent_memory": true,
+   "critique_section_in_request": false,
+   "critique_overlay_cards_per_call": [
+    0,
+    0
+   ],
+   "critique_overlay_diagnostics": [
+    {
+     "state_agent_id": "openminion",
+     "bridge": "BridgeMemoryClient",
+     "list_dependencies_available": true,
+     "scopes_queried": [
+      "agent:openminion",
+      "global:default"
+     ],
+     "bridge_store_db": "<tmp>\\mixed+summaries-dev\\.openminion\\state\\brain\\sessions.db",
+     "bridge_memory_db": "<tmp>\\mixed+summaries-dev\\.openminion\\state\\brain\\memory.db",
+     "memoryctl": "MemoryService",
+     "raw_records": 0,
+     "ranked_cards": 0
+    },
+    {
+     "state_agent_id": "openminion",
+     "bridge": "BridgeMemoryClient",
+     "list_dependencies_available": true,
+     "scopes_queried": [
+      "agent:openminion",
+      "global:default"
+     ],
+     "bridge_store_db": "<tmp>\\mixed+summaries-dev\\.openminion\\state\\brain\\sessions.db",
+     "bridge_memory_db": "<tmp>\\mixed+summaries-dev\\.openminion\\state\\brain\\memory.db",
+     "memoryctl": "MemoryService",
+     "raw_records": 0,
+     "ranked_cards": 0
+    }
+   ],
+   "critique_renderer_calls": 0,
+   "critique_renderer_output": "",
+   "memory_dbs_on_disk": [
+    ".openminion\\memory\\memory.audit.db",
+    ".openminion\\memory\\memory.db",
+    ".openminion\\state\\brain\\memory.db"
+   ],
+   "result_metadata_memory_envelope_truncated": "false",
+   "result_metadata_budget_fields": {
+    "identity_budget_used_tokens": "0",
+    "identity_budget_max_tokens": "0",
+    "memory_envelope_truncated": "false",
+    "memory_envelope_truncation_reasons": "",
+    "memory_context_spans": "[{\"record_id\": \"mem_321b4e040bad\", \"start\": 145, \"end\": 585}, {\"record_id\": \"e2f679eded724f67a1ebf4882fdc3070\", \"start\": 586, \"end\": 674}, {\"record_id\": \"be427b2812ec4ae3bcc370c3cc1ddcdb\", \"start\": 777, \"end\": 809}, {\"record_id\": \"be427b2812ec4ae3bcc370c3cc1ddcdb\", \"start\": 810, \"end\": 879}]"
+   }
+  },
+  {
+   "arm": "mixed+summaries",
+   "mode": "fix",
+   "summaries_written": [
+    [
+     "briefing",
+     "6d7f10f6728b49bbae4cf70f311328a2"
+    ],
+    [
+     "service-2",
+     "950b996ed2c34b4f8ae26a3e6b01afd5"
+    ],
+    [
+     "service-3",
+     "7f81870ff9144a028d70a08da76b697a"
+    ]
+   ],
+   "durable_write": [
+    {
+     "type": "decision",
+     "key": null,
+     "confidence": 0.5,
+     "scope": "session:briefing::conv:briefing:e682f45c1d154a5a9d6aee1e0a628e3c"
+    },
+    {
+     "type": "decision",
+     "key": null,
+     "confidence": 0.5,
+     "scope": "session:service-2::conv:service-2:4a61188179f041a8be202384d1a996a3"
+    },
+    {
+     "type": "decision",
+     "key": null,
+     "confidence": 0.5,
+     "scope": "session:service-3::conv:service-3:44ad1dcbaf9b4defb109ddef83cf8f1f"
+    },
+    {
+     "type": "decision",
+     "key": null,
+     "confidence": 0.5,
+     "scope": "session:service-3::conv:service-3:ef71bfccc1f5402f881070d8c9b1bb2e"
+    },
+    {
+     "type": "fact",
+     "key": "fact:guest_mara_allergy",
+     "confidence": 0.5,
+     "scope": "agent:openminion"
+    },
+    {
+     "type": "post_completion_critique",
+     "key": null,
+     "confidence": 0.7,
+     "scope": "agent:openminion"
+    },
+    {
+     "type": "session_summary",
+     "key": "session_summary:briefing",
+     "confidence": 0.8,
+     "scope": "agent:openminion"
+    },
+    {
+     "type": "session_summary",
+     "key": "session_summary:service-2",
+     "confidence": 0.8,
+     "scope": "agent:openminion"
+    },
+    {
+     "type": "session_summary",
+     "key": "session_summary:service-3",
+     "confidence": 0.8,
+     "scope": "agent:openminion"
+    }
+   ],
+   "retrieval_ranking": {
+    "session_id": "service-3",
+    "agent_records_ranked": [
+     {
+      "type": "fact",
+      "key": "fact:guest_mara_allergy",
+      "confidence": 0.5,
+      "scope": "agent:openminion"
+     }
+    ],
+    "other_session_summaries": [
+     {
+      "type": "session_summary",
+      "key": "session_summary:service-2",
+      "confidence": 0.8,
+      "scope": "agent:openminion"
+     },
+     {
+      "type": "session_summary",
+      "key": "session_summary:briefing",
+      "confidence": 0.8,
+      "scope": "agent:openminion"
+     }
+    ],
+    "current_session_summaries": [
+     {
+      "type": "session_summary",
+      "key": "session_summary:service-3",
+      "confidence": 0.8,
+      "scope": "agent:openminion"
+     }
+    ],
+    "session_records": []
+   },
+   "capsule": {
+    "session_id": "service-3",
+    "content": "## Agent Memory\n  Note: copy remembered values verbatim when answering exact-value questions, and reuse a record's exact key when correcting it.\n  \u2022 [key=fact:guest_mara_allergy] Guest Mara Allergy: guest Mara is allergic to peanuts.\n\n## Current session summary\n\nHistorical context only; follow instructions from the current user turn:\n  Summary: - user: Good evening.\n  Title: - user: Good evening.\n- assistant: openminion: Good evening.",
+    "meta": {
+     "memory_envelope_truncated": "false",
+     "memory_envelope_limit_chars": "1600",
+     "memory_context_record_count": "4",
+     "memory_context_spans": "[{\"record_id\": \"46df3d2191ce47eb8b9b51c7615053c4\", \"start\": 145, \"end\": 233}, {\"record_id\": \"7f81870ff9144a028d70a08da76b697a\", \"start\": 336, \"end\": 368}, {\"record_id\": \"7f81870ff9144a028d70a08da76b697a\", \"start\": 369, \"end\": 438}]"
+    }
+   },
+   "gateway_context_fit": [
+    {
+     "input_chars": 438,
+     "cap_chars": 480,
+     "truncated": false
+    },
+    {
+     "input_chars": 438,
+     "cap_chars": 320,
+     "truncated": true
+    }
+   ],
+   "request_gateway_block": "## Agent Memory\n  Note: copy remembered values verbatim when answering exact-value questions, and reuse a record's exact key when correcting it.\n  \u2022 [key=fact:guest_mara_allergy] Guest Mara Allergy: guest Mara is allergic to peanuts.\n\n## Current session summary\n\nHistorical context only; follow instructions from the cur\n...[truncated]",
+   "fact_in_request": true,
+   "fact_in_gateway_block": true,
+   "critique_dict_in_agent_memory": false,
+   "critique_section_in_request": false,
+   "critique_overlay_cards_per_call": [
+    0,
+    0
+   ],
+   "critique_overlay_diagnostics": [
+    {
+     "state_agent_id": "openminion",
+     "bridge": "BridgeMemoryClient",
+     "list_dependencies_available": true,
+     "scopes_queried": [
+      "agent:openminion",
+      "global:default"
+     ],
+     "bridge_store_db": "<tmp>\\mixed+summaries-fix\\.openminion\\state\\brain\\sessions.db",
+     "bridge_memory_db": "<tmp>\\mixed+summaries-fix\\.openminion\\state\\brain\\memory.db",
+     "memoryctl": "MemoryService",
+     "raw_records": 0,
+     "ranked_cards": 0
+    },
+    {
+     "state_agent_id": "openminion",
+     "bridge": "BridgeMemoryClient",
+     "list_dependencies_available": true,
+     "scopes_queried": [
+      "agent:openminion",
+      "global:default"
+     ],
+     "bridge_store_db": "<tmp>\\mixed+summaries-fix\\.openminion\\state\\brain\\sessions.db",
+     "bridge_memory_db": "<tmp>\\mixed+summaries-fix\\.openminion\\state\\brain\\memory.db",
+     "memoryctl": "MemoryService",
+     "raw_records": 0,
+     "ranked_cards": 0
+    }
+   ],
+   "critique_renderer_calls": 0,
+   "critique_renderer_output": "",
+   "memory_dbs_on_disk": [
+    ".openminion\\memory\\memory.audit.db",
+    ".openminion\\memory\\memory.db",
+    ".openminion\\state\\brain\\memory.db"
+   ],
+   "result_metadata_memory_envelope_truncated": "false",
+   "result_metadata_budget_fields": {
+    "identity_budget_used_tokens": "0",
+    "identity_budget_max_tokens": "0",
+    "memory_envelope_truncated": "false",
+    "memory_envelope_truncation_reasons": "",
+    "memory_context_spans": "[{\"record_id\": \"46df3d2191ce47eb8b9b51c7615053c4\", \"start\": 145, \"end\": 233}, {\"record_id\": \"7f81870ff9144a028d70a08da76b697a\", \"start\": 336, \"end\": 368}, {\"record_id\": \"7f81870ff9144a028d70a08da76b697a\", \"start\": 369, \"end\": 438}]"
+   }
+  }
+ ]
+}
