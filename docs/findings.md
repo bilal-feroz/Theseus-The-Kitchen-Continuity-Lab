@@ -15,17 +15,17 @@ The last line of output is JSON with `"reproduced": true` or `false`. `pytest -m
 |---|---|---|---|---|---|---|---|
 | [T-05](#t-05) | The runtime's own note pushes a remembered fact out of the prompt | Memory | Confirmed reproducible bug | yes | yes | yes | reported, confirmed by the team: [#1080](https://github.com/openminion/openminion/issues/1080) |
 | [T-04](#t-04) | The configured temperature is never sent | Models | Confirmed reproducible bug | yes | yes | yes | reported, confirmed by the team: [#1081](https://github.com/openminion/openminion/issues/1081) |
-| [T-10](#t-10) | `storage verify` reports a failed check as passed | Diagnostics | Confirmed reproducible bug | yes | yes | yes | reported: [#1097](https://github.com/openminion/openminion/issues/1097) |
+| [T-10](#t-10) | `storage verify` reports a failed check as passed | Diagnostics | Confirmed reproducible bug | yes | yes | yes | confirmed: [#1097](https://github.com/openminion/openminion/issues/1097), fix in [#1102](https://github.com/openminion/openminion/pull/1102) |
 | [T-06](#t-06) | A copied home writes into the original's database | Sessions, storage | Confirmed reproducible bug | yes | yes | yes | not found, related to #766 |
 | [T-03](#t-03) | A resumed turn drops valid tool calls without `task_update` | Tools, tasks | Confirmed reproducible bug | yes | yes | yes | known: #895, #719 |
 | [T-01](#t-01) | Long `instructions` are cut and the caller is not told | Agent execution | Confirmed reproducible bug | yes | yes | yes | known: #811 |
 | [T-02](#t-02) | `session_id` alone does not continue a conversation | Sessions | Documentation gap | yes | yes | yes | known: #941 |
-| [T-07](#t-07) | `storage verify` does not look at the home it is given | Diagnostics | API usability limitation | yes | yes | yes | reported: [#1098](https://github.com/openminion/openminion/issues/1098) |
+| [T-07](#t-07) | `storage verify` does not look at the home it is given | Diagnostics | API usability limitation | yes | yes | yes | confirmed: [#1098](https://github.com/openminion/openminion/issues/1098) |
 | [T-08](#t-08) | A repeated call after a failure never reaches the tool | Tools | Expected limitation | yes | yes | yes | documented |
 | [T-09](#t-09) | The memory block has room for about two facts | Memory | API usability limitation | yes | yes | yes | not found |
 | [V-01 to V-07](#what-held) | What survived the upgrade | all five | Positive verification | | | | |
 
-"Upstream" is the result of searching all issues and pull requests of `OpenMinion/openminion` on 10 December 2026. "Known" findings were reported by others first; the lab confirmed them independently and adds a repro for all three versions. This project reported T-05 and T-04, for which no earlier report was found. Both also occur on `dev` at 04956e1e, and the OpenMinion team confirmed both as bugs on 11 December 2026. On the same day it also reported T-10 as [#1097](https://github.com/openminion/openminion/issues/1097) and T-07 as [#1098](https://github.com/openminion/openminion/issues/1098), after checking them on `dev` at 8b627058 and finding no earlier report.
+"Upstream" is the result of searching all issues and pull requests of `OpenMinion/openminion` on 10 December 2026. "Known" findings were reported by others first; the lab confirmed them independently and adds a repro for all three versions. This project reported T-05 and T-04, for which no earlier report was found. Both also occur on `dev` at 04956e1e, and the OpenMinion team confirmed both as bugs on 11 December 2026. On the same day it also reported T-10 as [#1097](https://github.com/openminion/openminion/issues/1097) and T-07 as [#1098](https://github.com/openminion/openminion/issues/1098), after checking them on `dev` at 8b627058 and finding no earlier report. The team confirmed both as bugs the same day. The fix for T-10 is open as [#1102](https://github.com/openminion/openminion/pull/1102).
 
 No finding is a regression. Every one behaves the same in 0.1.24, 0.1.25 and 0.1.26, which is itself a result: **neither upgrade broke any of the five workflows.**
 
@@ -121,7 +121,7 @@ This simple version is not safe on its own. `config init` writes 0.2 for every p
 | Building block | Diagnostics |
 | Classification | Confirmed reproducible bug |
 | Verification | Reproduced on all three versions and on `dev`. A one-line fix removes it |
-| Upstream | Reported as [#1097](https://github.com/openminion/openminion/issues/1097) on 11 December 2026 |
+| Upstream | Reported as [#1097](https://github.com/openminion/openminion/issues/1097) on 11 December 2026. Confirmed as a bug by the OpenMinion team the same day (labels `bug`, `status:maintainer-investigation`). Fix sent as [#1102](https://github.com/openminion/openminion/pull/1102) |
 
 **Expected.** When SQLite's `PRAGMA quick_check` finds a problem, `storage verify` says `failed` and exits with 1.
 
@@ -263,7 +263,7 @@ one turn in the copy     original 4, copy 2
 | Building block | Diagnostics |
 | Classification | API usability limitation |
 | Verification | Reproduced on all three versions, and on `dev` at 8b627058 |
-| Upstream | Reported as [#1098](https://github.com/openminion/openminion/issues/1098) on 11 December 2026 |
+| Upstream | Reported as [#1098](https://github.com/openminion/openminion/issues/1098) on 11 December 2026. Confirmed as a bug by the OpenMinion team the same day. The team asked for a written proposal before any code: [proposal](https://github.com/openminion/openminion/issues/1098#issuecomment-7628035964) |
 
 **Expected.** `openminion --home-root <home> storage verify` checks the databases of that home.
 
