@@ -33,7 +33,7 @@ OpenMinion 0.1.24 to 0.1.25, real model (qwen2.5:3b through Ollama), every scena
 - **[T-05](docs/findings.md#t-05): the agent forgets an allergy.** A note that the runtime writes about its own work can push a remembered fact out of the prompt. The agent then cooked with peanut sauce for a guest it had been told is allergic to peanuts.
 - **[T-04](docs/findings.md#t-04): the configured temperature never reaches the model.**
 
-Both have a repro that needs no model. I reported them as [#1080](https://github.com/openminion/openminion/issues/1080) and [#1081](https://github.com/openminion/openminion/issues/1081), and on 11 December 2026 the OpenMinion team checked their own code and confirmed both as bugs. My fix proposals are now waiting for their decision. All nine findings are in [docs/findings.md](docs/findings.md). A tenth is security-sensitive and held back for private disclosure.
+Both have a repro that needs no model. I reported them as [#1080](https://github.com/openminion/openminion/issues/1080) and [#1081](https://github.com/openminion/openminion/issues/1081), and on 11 December 2026 the OpenMinion team checked their own code and confirmed both as bugs. My fix proposals are now waiting for their decision. On 11 December I also reported two more: `storage verify` reports a failed check as passed ([#1097](https://github.com/openminion/openminion/issues/1097), T-10) and does not look at the home without `--sqlite` ([#1098](https://github.com/openminion/openminion/issues/1098), T-07). All ten findings are in [docs/findings.md](docs/findings.md). One more is security-sensitive and held back for private disclosure.
 
 ## Try it
 
@@ -113,7 +113,7 @@ More in [How the lab works](docs/how-it-works.md) and the [SDK capability audit]
 | Permissions | `auto` and `ask` rules, allow and deny, also after the upgrade | |
 | Sessions | Every message and event survived, threads continue | `session_id` alone does not continue a conversation (T-02). A copied home writes into the original (T-06) |
 | Memory | Records survive the upgrade and reach new sessions | The runtime's own note can displace them (T-05). Room for about two facts (T-09) |
-| Diagnostics | Migration on first open, from 0.1.19 too | `storage verify` does not check the home (T-07) |
+| Diagnostics | Migration on first open, from 0.1.19 too | `storage verify` does not check the home (T-07) and reports a failed check as passed (T-10) |
 
 Not tested: skills, delegation, scheduling, PostgreSQL, Cortensor Portal and Gemma 4. I had no access to Portal. Its provider is configured in the lab but has never been run.
 

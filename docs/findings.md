@@ -2,7 +2,7 @@
 
 What the lab and its probes showed about OpenMinion 0.1.24, 0.1.25 and 0.1.26, tested on Windows 11 with Python 3.11. The scripts and the scripted experiments also run on Linux in [CI](../.github/workflows/ci.yml).
 
-Each finding from T-01 to T-09 has a script in [`repro/`](../repro). The scripts need OpenMinion and nothing else: no model, no key, no network. A local server plays the model, so the same answers come back every time, and the script reports what the runtime really sent, stored or executed.
+Each finding from T-01 to T-10 has a script in [`repro/`](../repro). The scripts need OpenMinion and nothing else: no model, no key, no network. A local server plays the model, so the same answers come back every time, and the script reports what the runtime really sent, stored or executed.
 
 ```
 cd repro
@@ -15,16 +15,17 @@ The last line of output is JSON with `"reproduced": true` or `false`. `pytest -m
 |---|---|---|---|---|---|---|---|
 | [T-05](#t-05) | The runtime's own note pushes a remembered fact out of the prompt | Memory | Confirmed reproducible bug | yes | yes | yes | reported, confirmed by the team: [#1080](https://github.com/openminion/openminion/issues/1080) |
 | [T-04](#t-04) | The configured temperature is never sent | Models | Confirmed reproducible bug | yes | yes | yes | reported, confirmed by the team: [#1081](https://github.com/openminion/openminion/issues/1081) |
+| [T-10](#t-10) | `storage verify` reports a failed check as passed | Diagnostics | Confirmed reproducible bug | yes | yes | yes | reported: [#1097](https://github.com/openminion/openminion/issues/1097) |
 | [T-06](#t-06) | A copied home writes into the original's database | Sessions, storage | Confirmed reproducible bug | yes | yes | yes | not found, related to #766 |
 | [T-03](#t-03) | A resumed turn drops valid tool calls without `task_update` | Tools, tasks | Confirmed reproducible bug | yes | yes | yes | known: #895, #719 |
 | [T-01](#t-01) | Long `instructions` are cut and the caller is not told | Agent execution | Confirmed reproducible bug | yes | yes | yes | known: #811 |
 | [T-02](#t-02) | `session_id` alone does not continue a conversation | Sessions | Documentation gap | yes | yes | yes | known: #941 |
-| [T-07](#t-07) | `storage verify` does not look at the home it is given | Diagnostics | API usability limitation | yes | yes | yes | not found |
+| [T-07](#t-07) | `storage verify` does not look at the home it is given | Diagnostics | API usability limitation | yes | yes | yes | reported: [#1098](https://github.com/openminion/openminion/issues/1098) |
 | [T-08](#t-08) | A repeated call after a failure never reaches the tool | Tools | Expected limitation | yes | yes | yes | documented |
 | [T-09](#t-09) | The memory block has room for about two facts | Memory | API usability limitation | yes | yes | yes | not found |
 | [V-01 to V-07](#what-held) | What survived the upgrade | all five | Positive verification | | | | |
 
-"Upstream" is the result of searching all issues and pull requests of `OpenMinion/openminion` on 10 December 2026. "Known" findings were reported by others first; the lab confirmed them independently and adds a repro for all three versions. This project reported T-05 and T-04, for which no earlier report was found. Both also occur on `dev` at 04956e1e, and the OpenMinion team confirmed both as bugs on 11 December 2026.
+"Upstream" is the result of searching all issues and pull requests of `OpenMinion/openminion` on 10 December 2026. "Known" findings were reported by others first; the lab confirmed them independently and adds a repro for all three versions. This project reported T-05 and T-04, for which no earlier report was found. Both also occur on `dev` at 04956e1e, and the OpenMinion team confirmed both as bugs on 11 December 2026. On the same day it also reported T-10 as [#1097](https://github.com/openminion/openminion/issues/1097) and T-07 as [#1098](https://github.com/openminion/openminion/issues/1098), after checking them on `dev` at 8b627058 and finding no earlier report.
 
 No finding is a regression. Every one behaves the same in 0.1.24, 0.1.25 and 0.1.26, which is itself a result: **neither upgrade broke any of the five workflows.**
 
@@ -107,6 +108,40 @@ Critiques have their own `[POST-COMPLETION CRITIQUES]` section, but in a default
 **Suggestion.** Pass the provider's temperature as `generation_defaults` in `_runtime_llmctl_config`. `python repro/with_fix.py t04` does that, and the request then carries `{"temperature": 0.9}`.
 
 This simple version is not safe on its own. `config init` writes 0.2 for every provider, including Anthropic's default model `claude-sonnet-5`, which rejects any temperature, so every turn of a new Anthropic setup would fail. A missing value and `null` are also both read as 0.2. The corrected proposal passes the value only when it is set, makes "not set" possible, stops `config init` from writing 0.2, and applies the same defaults to streamed requests. It is in the [follow-up on #1081](https://github.com/openminion/openminion/issues/1081#issuecomment-7614860197), and [`repro/followup/temperature_1081.py`](../repro/followup/temperature_1081.py) measures each case.
+
+---
+
+## T-10
+
+**`openminion storage verify` reports a failed check as passed**
+
+| | |
+|---|---|
+| Versions | 0.1.24, 0.1.25 and 0.1.26, and `dev` at 8b627058 |
+| Building block | Diagnostics |
+| Classification | Confirmed reproducible bug |
+| Verification | Reproduced on all three versions and on `dev`. A one-line fix removes it |
+| Upstream | Reported as [#1097](https://github.com/openminion/openminion/issues/1097) on 11 December 2026 |
+
+**Expected.** When SQLite's `PRAGMA quick_check` finds a problem, `storage verify` says `failed` and exits with 1.
+
+**Actual.** It says `passed` and exits with 0. OpenMinion's own check function returns `ok=False` with a `quick_check_failed` finding for the same file:
+
+```
+PRAGMA quick_check        NULL value in t.a
+run_verification(...).ok  False
+storage verify            passed, exit code 0
+```
+
+It only fails when SQLite raises an error, for example when the file is not a database at all.
+
+**Cause.** `run_storage_verify` in `cli/commands/storage.py` reads `getattr(report, "passed", True)`. `VerificationReport` has no `passed` field, only `ok`, so the result is always `True`. The unit tests set `passed` on a mock, so they do not notice.
+
+**Reproduce.** `python repro/t10_verify_reports_pass.py` makes a small database whose `quick_check` fails and runs the command on it.
+
+**Impact.** `storage verify` is the check to run after an upgrade or a restore. A damaged database that SQLite can still open gets an all-clear.
+
+**Suggestion.** Read `report.ok`, and test with a real damaged database instead of a mock. That is one line; with it the command says `failed` and exits with 1.
 
 ---
 
@@ -227,7 +262,8 @@ one turn in the copy     original 4, copy 2
 | Versions | 0.1.24, 0.1.25 and 0.1.26 |
 | Building block | Diagnostics |
 | Classification | API usability limitation |
-| Verification | Reproduced on all three versions |
+| Verification | Reproduced on all three versions, and on `dev` at 8b627058 |
+| Upstream | Reported as [#1098](https://github.com/openminion/openminion/issues/1098) on 11 December 2026 |
 
 **Expected.** `openminion --home-root <home> storage verify` checks the databases of that home.
 
