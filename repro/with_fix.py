@@ -12,7 +12,10 @@ import harness  # noqa: F401  isolates the user profile before OpenMinion is imp
 
 
 def t04() -> None:
-    """Hand the configured temperature to the client, which already knows how to merge `generation_defaults`."""
+    """Hand the configured temperature to the client, which already knows how to merge `generation_defaults`.
+
+    This is the simple version. It is not safe on its own: see followup/temperature_1081.py and openminion#1081.
+    """
     from openminion.modules.llm.providers import factory
 
     build = factory._runtime_llmctl_config

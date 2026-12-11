@@ -13,8 +13,8 @@ The last line of output is JSON with `"reproduced": true` or `false`. `pytest -m
 
 | | Finding | Building block | Classification | 0.1.24 | 0.1.25 | 0.1.26 | Upstream |
 |---|---|---|---|---|---|---|---|
-| [T-05](#t-05) | The runtime's own note pushes a remembered fact out of the prompt | Memory | Confirmed reproducible bug | yes | yes | yes | reported: [#1080](https://github.com/openminion/openminion/issues/1080) |
-| [T-04](#t-04) | The configured temperature is never sent | Models | Confirmed reproducible bug | yes | yes | yes | reported: [#1081](https://github.com/openminion/openminion/issues/1081) |
+| [T-05](#t-05) | The runtime's own note pushes a remembered fact out of the prompt | Memory | Confirmed reproducible bug | yes | yes | yes | reported, confirmed by the team: [#1080](https://github.com/openminion/openminion/issues/1080) |
+| [T-04](#t-04) | The configured temperature is never sent | Models | Confirmed reproducible bug | yes | yes | yes | reported, confirmed by the team: [#1081](https://github.com/openminion/openminion/issues/1081) |
 | [T-06](#t-06) | A copied home writes into the original's database | Sessions, storage | Confirmed reproducible bug | yes | yes | yes | not found, related to #766 |
 | [T-03](#t-03) | A resumed turn drops valid tool calls without `task_update` | Tools, tasks | Confirmed reproducible bug | yes | yes | yes | known: #895, #719 |
 | [T-01](#t-01) | Long `instructions` are cut and the caller is not told | Agent execution | Confirmed reproducible bug | yes | yes | yes | known: #811 |
@@ -24,7 +24,7 @@ The last line of output is JSON with `"reproduced": true` or `false`. `pytest -m
 | [T-09](#t-09) | The memory block has room for about two facts | Memory | API usability limitation | yes | yes | yes | not found |
 | [V-01 to V-07](#what-held) | What survived the upgrade | all five | Positive verification | | | | |
 
-"Upstream" is the result of searching all issues and pull requests of `OpenMinion/openminion` on 10 December 2026. "Known" findings were reported by others first; the lab confirmed them independently and adds a repro for all three versions. This project reported T-05 and T-04, for which no earlier report was found. Both also occur on `dev` at 04956e1e.
+"Upstream" is the result of searching all issues and pull requests of `OpenMinion/openminion` on 10 December 2026. "Known" findings were reported by others first; the lab confirmed them independently and adds a repro for all three versions. This project reported T-05 and T-04, for which no earlier report was found. Both also occur on `dev` at 04956e1e, and the OpenMinion team confirmed both as bugs on 11 December 2026.
 
 No finding is a regression. Every one behaves the same in 0.1.24, 0.1.25 and 0.1.26, which is itself a result: **neither upgrade broke any of the five workflows.**
 
@@ -42,11 +42,11 @@ One further finding is security-sensitive. It is withheld from this repository a
 | Building block | Memory |
 | Classification | Confirmed reproducible bug |
 | Verification | Seen live with a real model, then reproduced without one on all three versions. A candidate fix removes it on all of them. |
-| Upstream | Reported as [#1080](https://github.com/openminion/openminion/issues/1080) |
+| Upstream | Reported as [#1080](https://github.com/openminion/openminion/issues/1080). Confirmed as a bug by the OpenMinion team on 11 December 2026 (labels `bug`, `status:maintainer-investigation`). [Follow-up with more evidence](https://github.com/openminion/openminion/issues/1080#issuecomment-7614863031) |
 
 **Expected.** A fact stored with `memory.write` reaches later sessions when it is relevant. The memory page describes durable memory as context the agent "should continue to know".
 
-**Actual.** When a turn ends, the model that judges its completion may add a `post_completion_critique`. The runtime stores it in the same agent memory as the user's facts, with confidence 0.7 against 0.5 for the fact. In the next session both are found, the critique is ranked first, and it is printed as a raw Python dictionary. The block is then cut to its budget, and the fact is gone:
+**Actual.** When a turn ends, the model that judges its completion may add a `post_completion_critique`. The runtime stores it in the same agent memory as the user's facts, with confidence 0.7 against 0.5 for the fact. In the next session both are found, the critique is ranked first, and it is printed as a raw Python dictionary. When the prompt is built, the whole memory block is cut to 480 or 320 characters (`_fit_to_budget` in `modules/context/pack/budgeting.py`), and the fact is gone:
 
 ```
 ## Agent Memory
@@ -76,7 +76,9 @@ In all four arms with a critique the fact was missing, and in both arms without 
 
 **Impact.** Safety-relevant facts disappear without an error. The record is still in the database and its access counter goes up, so a check of the store looks healthy.
 
-**Suggestion.** Leave `post_completion_critique` out of `_memory_records_for_context` in `modules/memory/surfacing/agent_context.py`, as `session_summary` already is. Critiques have their own section in `modules/context/retrieval/render.py`. `python repro/with_fix.py t05` applies this in memory: the fact is back on all three versions.
+**Suggestion.** Leave `post_completion_critique` out of `_memory_records_for_context` in `modules/memory/surfacing/agent_context.py`, as `session_summary` already is. `python repro/with_fix.py t05` applies this in memory: the fact is back on all three versions.
+
+Critiques have their own `[POST-COMPLETION CRITIQUES]` section, but in a default home it never gets one: its lookup opens `state/brain/memory.db`, which is empty, while critiques are saved in `memory/memory.db`. So with this fix alone, critiques would no longer reach the model at all. [`repro/followup/memory_1080.py`](../repro/followup/memory_1080.py) shows this, with fact-only, critique-only and mixed controls. Whether to also fix that lookup is a question for the OpenMinion team ([follow-up](https://github.com/openminion/openminion/issues/1080#issuecomment-7614863031)).
 
 ---
 
@@ -89,8 +91,8 @@ In all four arms with a critique the fact was missing, and in both arms without 
 | Versions | 0.1.24, 0.1.25 and 0.1.26 |
 | Building block | Models |
 | Classification | Confirmed reproducible bug |
-| Verification | Reproduced on all three versions with the Ollama provider. A candidate fix removes it on all of them. Other providers were not tested. |
-| Upstream | Reported as [#1081](https://github.com/openminion/openminion/issues/1081) |
+| Verification | Reproduced on all three versions with the Ollama provider. The first candidate fix removes it on all of them, but it is not safe on its own (see Suggestion). Anthropic was also checked against a local fake server. Other providers were not tested. |
+| Upstream | Reported as [#1081](https://github.com/openminion/openminion/issues/1081). Confirmed as a bug by the OpenMinion team on 11 December 2026 (labels `bug`, `status:maintainer-investigation`). [Follow-up with a corrected fix](https://github.com/openminion/openminion/issues/1081#issuecomment-7614860197) |
 
 **Expected.** `providers.ollama.temperature` in `agents.json`, which `config init` writes as 0.2, is used for model calls.
 
@@ -103,6 +105,8 @@ In all four arms with a critique the fact was missing, and in both arms without 
 **Impact.** Builders who lower the temperature to get reliable tool calls get no effect and no warning. For this lab it meant that live runs could not be made repeatable through OpenMinion. The sampling is set in an Ollama [Modelfile](../envs/Modelfile) instead.
 
 **Suggestion.** Pass the provider's temperature as `generation_defaults` in `_runtime_llmctl_config`. `python repro/with_fix.py t04` does that, and the request then carries `{"temperature": 0.9}`.
+
+This simple version is not safe on its own. `config init` writes 0.2 for every provider, including Anthropic's default model `claude-sonnet-5`, which rejects any temperature, so every turn of a new Anthropic setup would fail. A missing value and `null` are also both read as 0.2. The corrected proposal passes the value only when it is set, makes "not set" possible, stops `config init` from writing 0.2, and applies the same defaults to streamed requests. It is in the [follow-up on #1081](https://github.com/openminion/openminion/issues/1081#issuecomment-7614860197), and [`repro/followup/temperature_1081.py`](../repro/followup/temperature_1081.py) measures each case.
 
 ---
 
