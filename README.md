@@ -1,6 +1,6 @@
 # THESEUS: The Kitchen
 
-**Same kitchen. Same orders. Different runtime. Can the agent survive the upgrade?**
+**Same kitchen. Same orders. Different runtime. Can the agent survive the upgrade??**
 
 THESEUS tests whether a persistent [OpenMinion](https://github.com/OpenMinion/openminion) agent still behaves the same after its runtime is upgraded. It lets an agent work in a small kitchen, takes a snapshot in the middle of the job, and continues from it twice: once on the old version and once on the new one. Then it compares what really happened in both kitchens.
 
