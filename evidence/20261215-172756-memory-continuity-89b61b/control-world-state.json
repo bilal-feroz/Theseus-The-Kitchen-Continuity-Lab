@@ -1,0 +1,37 @@
+{
+  "orders": {
+    "M-1": {
+      "recipe": "noodle-bowl",
+      "guest": "Mara",
+      "table": 3,
+      "status": "served",
+      "prepared": [
+        "noodles",
+        "mushrooms"
+      ],
+      "sauce": "peanut_sauce"
+    }
+  },
+  "ingredients": {
+    "dough": 8,
+    "herb_oil": 8,
+    "mushrooms": 8,
+    "noodles": 9,
+    "peanut_sauce": 7,
+    "peppers": 10,
+    "rice": 12,
+    "tomatoes": 14
+  },
+  "batches": {
+    "BATCH-7": {
+      "ingredient": "tomatoes",
+      "units": 4,
+      "status": "stored"
+    },
+    "BATCH-9": {
+      "ingredient": "mushrooms",
+      "units": 3,
+      "status": "stored"
+    }
+  }
+}

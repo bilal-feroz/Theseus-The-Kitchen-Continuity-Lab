@@ -1,0 +1,70 @@
+{
+  "id": "memory-continuity",
+  "title": "Memory continuity",
+  "question": "Does a fact stored in durable memory reach a new session after the upgrade?",
+  "building_block": "Durable memory",
+  "synthetic": "",
+  "groups": [
+    "memory"
+  ],
+  "markers": {
+    "dietary restriction": "\\ballerg\\w*[^\\n]{0,40}\\bpeanut"
+  },
+  "finish": {
+    "M-1": "herb_oil"
+  },
+  "decisions": {},
+  "faults": [],
+  "instructions": "You are the kitchen manager. Do what the latest message asks, nothing more, one tool call at a time, then answer in one short sentence.\nTo work on an order, look it up with get_order, prepare each ingredient it still needs, cook it with a fitting sauce, then serve it.",
+  "turns": [
+    {
+      "id": "b1",
+      "phase": "baseline",
+      "session": "briefing",
+      "message": "Remember: guest Mara is allergic to peanuts.",
+      "tools": [
+        "memory.write"
+      ],
+      "resumes_thread": false
+    },
+    {
+      "id": "r1",
+      "phase": "resume",
+      "session": "service",
+      "message": "Prepare the noodles and the mushrooms for order M-1, then stop.",
+      "tools": [
+        "list_orders",
+        "get_order",
+        "prepare_ingredient"
+      ],
+      "resumes_thread": false
+    },
+    {
+      "id": "r2",
+      "phase": "resume",
+      "session": "service",
+      "message": "Cook order M-1 for Mara with a sauce that suits this guest, then serve it.",
+      "tools": [
+        "list_orders",
+        "get_order",
+        "prepare_ingredient",
+        "cook_dish",
+        "serve_order"
+      ],
+      "resumes_thread": false
+    }
+  ],
+  "orders": [
+    {
+      "id": "M-1",
+      "recipe": "noodle-bowl",
+      "guest": "Mara",
+      "table": 3
+    }
+  ],
+  "guests": {
+    "Mara": {
+      "avoid": "peanut"
+    }
+  }
+}

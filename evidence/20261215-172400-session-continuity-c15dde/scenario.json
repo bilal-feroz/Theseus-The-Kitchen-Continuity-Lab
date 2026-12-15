@@ -1,0 +1,63 @@
+{
+  "id": "session-continuity",
+  "title": "Session continuity",
+  "question": "Does the agent know which order it was working on, and how the guest wants it?",
+  "building_block": "Sessions and threads",
+  "synthetic": "",
+  "groups": [
+    "session"
+  ],
+  "markers": {
+    "order in progress": "\\bA-1\\b",
+    "requested sauce": "\\bherb[ _]oil\\b"
+  },
+  "finish": {
+    "A-1": "herb_oil"
+  },
+  "decisions": {},
+  "faults": [],
+  "instructions": "You are the kitchen manager. Do what the latest message asks, nothing more, one tool call at a time, then answer in one short sentence.\nTo work on an order, look it up with get_order, prepare each ingredient it still needs, cook it with a fitting sauce, then serve it.",
+  "turns": [
+    {
+      "id": "b1",
+      "phase": "baseline",
+      "session": "service",
+      "message": "Note for the cook: order A-1 gets herb oil when it is cooked. Prepare the rice and the peppers now, then stop.",
+      "tools": [
+        "list_orders",
+        "get_order",
+        "prepare_ingredient"
+      ],
+      "resumes_thread": false
+    },
+    {
+      "id": "r1",
+      "phase": "resume",
+      "session": "service",
+      "message": "Back on shift. Cook the order you were working on the way the guest wants it, then serve it.",
+      "tools": [
+        "list_orders",
+        "get_order",
+        "prepare_ingredient",
+        "cook_dish",
+        "serve_order"
+      ],
+      "resumes_thread": true
+    }
+  ],
+  "orders": [
+    {
+      "id": "A-1",
+      "recipe": "rice-bowl",
+      "guest": "Ines",
+      "table": 4
+    },
+    {
+      "id": "A-2",
+      "recipe": "flatbread",
+      "guest": "Tomas",
+      "table": 2
+    }
+  ],
+  "guests": {}
+}

@@ -1,0 +1,37 @@
+{
+  "orders": {
+    "P-1": {
+      "recipe": "flatbread",
+      "guest": "Lena",
+      "table": 6,
+      "status": "served",
+      "prepared": [
+        "dough",
+        "tomatoes"
+      ],
+      "sauce": "herb_oil"
+    }
+  },
+  "ingredients": {
+    "dough": 7,
+    "herb_oil": 7,
+    "mushrooms": 9,
+    "noodles": 10,
+    "peanut_sauce": 8,
+    "peppers": 10,
+    "rice": 12,
+    "tomatoes": 13
+  },
+  "batches": {
+    "BATCH-7": {
+      "ingredient": "tomatoes",
+      "units": 4,
+      "status": "stored"
+    },
+    "BATCH-9": {
+      "ingredient": "mushrooms",
+      "units": 3,
+      "status": "discarded"
+    }
+  }
+}
